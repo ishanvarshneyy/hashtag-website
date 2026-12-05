@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { Mail, MapPin, Globe, FolderCheck, Terminal, ArrowUp, Smartphone } from 'lucide-react'
+import { Mail, MapPin, Globe, FolderCheck, Terminal, ArrowUp } from 'lucide-react'
 import LazyRetroShaderBg from '../visuals/LazyRetroShaderBg'
 
 function formatTaskbarTime(date: Date): string {
@@ -203,17 +203,6 @@ export default function Footer(): JSX.Element {
                     </NavLink>
                   ))}
                   <div className="border-t border-[#111111]/25 my-0.5" />
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => {
-                      setStartOpen(false)
-                      window.dispatchEvent(new CustomEvent('open-nokia-modal'))
-                    }}
-                    className="px-2.5 py-1.5 bg-[#9ead6f] text-[#111b0b] hover:bg-[#111b0b] hover:text-[#9ead6f] border border-[#111111] transition-colors flex items-center gap-2 text-left cursor-pointer"
-                  >
-                    <Smartphone size={13} /> NOKIA_3310.EXE
-                  </button>
                   <button
                     type="button"
                     role="menuitem"
