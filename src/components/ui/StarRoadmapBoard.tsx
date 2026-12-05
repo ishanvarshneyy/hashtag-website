@@ -91,7 +91,7 @@ export default function StarRoadmapBoard(): JSX.Element {
       </div>
 
       {!questWin.isMinimized && (
-        <div className={`bg-halftone-blue p-5 sm:p-7 lg:p-8 relative overflow-hidden ${questWin.bodyClassName}`}>
+        <div className={`bg-halftone-blue p-4 sm:p-7 lg:p-8 relative overflow-hidden ${questWin.bodyClassName}`}>
           {/* Decorative Lime Connector Lines (matching insta-posts/core cover.png) */}
           <svg
             aria-hidden="true"
@@ -149,20 +149,21 @@ export default function StarRoadmapBoard(): JSX.Element {
           </div>
 
           {/* 4 Interactive Quest Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-5 pt-3 relative z-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-5 pt-3 relative z-10">
             {STAGES.map((item, idx) => {
               const isActive = idx === activeIdx
               const isCompleted = idx < activeIdx
+              const desktopRotate = item.rotate === '-rotate-1' ? 'sm:-rotate-1' : 'sm:rotate-1'
               return (
                 <button
                   key={item.stage}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
                   aria-pressed={isActive}
-                  className={`text-left border-2 border-[#111111] p-5 brutal-card hover:rotate-0 relative transition-all cursor-pointer flex flex-col justify-between ${
+                  className={`text-left border-2 border-[#111111] p-4 sm:p-5 brutal-card hover:rotate-0 relative transition-all cursor-pointer flex flex-col justify-between ${
                     isActive
                       ? 'bg-secondary text-[#111111] shadow-retro-lg rotate-0 -translate-y-1'
-                      : `bg-[#FFFDF5] text-[#111111] shadow-retro ${item.rotate}`
+                      : `bg-[#FFFDF5] text-[#111111] shadow-retro ${desktopRotate}`
                   }`}
                 >
                   <div>

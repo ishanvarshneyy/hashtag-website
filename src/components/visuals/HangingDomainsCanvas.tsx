@@ -506,8 +506,8 @@ export default function HangingDomainsCanvas(): JSX.Element {
       </div>
 
       {/* Accessible Interactive Track Selector + Live Detail Strip */}
-      <div className="bg-[#D4D0C8] border-t-2 border-[#111111] p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Core divisions">
+      <div className="bg-[#D4D0C8] border-t-2 border-[#111111] p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex sm:flex-wrap items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" role="tablist" aria-label="Core divisions">
           {DOMAINS.map((d) => {
             const active = d.id === activeDomain.id
             return (
@@ -517,7 +517,7 @@ export default function HangingDomainsCanvas(): JSX.Element {
                 role="tab"
                 aria-selected={active}
                 onClick={() => handleSelectDomain(d.id)}
-                className={`px-2.5 py-1 font-pixel text-[11px] border-2 border-[#111111] transition-all cursor-pointer ${
+                className={`px-2.5 py-1 font-pixel text-[11px] border-2 border-[#111111] transition-all cursor-pointer whitespace-nowrap flex-shrink-0 ${
                   active
                     ? 'bg-secondary text-[#111111] shadow-retro -translate-y-0.5'
                     : 'bg-white text-[#111111] hover:bg-[#FFFDF5]'

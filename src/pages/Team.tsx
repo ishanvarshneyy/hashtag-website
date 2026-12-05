@@ -268,7 +268,7 @@ export default function Team(): JSX.Element {
   )
 
   return (
-    <div className="w-full px-3 sm:px-6 py-5 sm:py-7 max-w-7xl mx-auto space-y-7">
+    <div className="w-full px-4 sm:px-6 py-5 sm:py-7 max-w-7xl mx-auto space-y-6 sm:space-y-7">
       {/* ── Hero Banner (Calm Cream with Coloured Title Bar) ── */}
       <section className="win95-window overflow-hidden">
         <div className="win95-titlebar bg-primary flex-shrink-0">
@@ -326,7 +326,7 @@ export default function Team(): JSX.Element {
               </button>
             )}
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className="flex sm:flex-wrap items-center sm:justify-center gap-2 overflow-x-auto pb-1 sm:pb-0">
             {DEPARTMENTS.map((dept) => {
               const active = selectedDept === dept
               const count = dept === 'All' ? TEAM.length : TEAM.filter((m) => m.department === dept).length
@@ -336,7 +336,7 @@ export default function Team(): JSX.Element {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedDept(dept)}
-                  className={`px-3 py-1.5 font-pixel text-xs uppercase border-2 border-[#111111] transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 font-pixel text-xs uppercase border-2 border-[#111111] transition-all cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 ${
                     active
                       ? 'bg-secondary text-[#111111] shadow-retro -translate-y-0.5'
                       : 'bg-white text-[#111111] hover:bg-[#F5F0DC]'

@@ -165,7 +165,7 @@ export default function Alumni(): JSX.Element {
   })
 
   return (
-    <div className="w-full px-3 sm:px-6 py-5 sm:py-7 max-w-7xl mx-auto space-y-7">
+    <div className="w-full px-4 sm:px-6 py-5 sm:py-7 max-w-7xl mx-auto space-y-6 sm:space-y-7">
       {/* Hero (Calm Cream with Coloured Title Bar) */}
       <section className="win95-window overflow-hidden">
         <div className="win95-titlebar bg-primary flex-shrink-0">
@@ -223,7 +223,7 @@ export default function Alumni(): JSX.Element {
               </button>
             )}
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className="flex sm:flex-wrap items-center sm:justify-center gap-2 overflow-x-auto pb-1 sm:pb-0">
             {BATCH_FILTERS.map((batch) => {
               const active = batchFilter === batch
               return (
@@ -231,7 +231,7 @@ export default function Alumni(): JSX.Element {
                   key={batch}
                   type="button"
                   onClick={() => setBatchFilter(batch)}
-                  className={`px-3.5 py-1.5 font-pixel text-xs uppercase border-2 border-[#111111] transition-all cursor-pointer ${
+                  className={`px-3.5 py-1.5 font-pixel text-xs uppercase border-2 border-[#111111] transition-all cursor-pointer whitespace-nowrap flex-shrink-0 ${
                     active
                       ? 'bg-secondary text-[#111111] shadow-retro -translate-y-0.5'
                       : 'bg-white text-[#111111] hover:bg-[#F5F0DC]'

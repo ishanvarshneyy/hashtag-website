@@ -194,7 +194,7 @@ export default function Home(): JSX.Element {
       {/* ════════════════════════════════════════════════════════
           HERO SECTION — Asymmetric Retro OS Desktop + Live Terminal
           ════════════════════════════════════════════════════════ */}
-      <section className="px-3 sm:px-6 py-3 sm:py-4 lg:min-h-[calc(100svh-88px)] flex flex-col justify-center">
+      <section className="px-4 sm:px-6 py-4 sm:py-5 lg:min-h-[calc(100svh-88px)] flex flex-col justify-center">
         <div className="max-w-7xl mx-auto w-full">
           <div className="win95-window overflow-hidden">
             {/* Window Title Bar */}
@@ -213,12 +213,12 @@ export default function Home(): JSX.Element {
 
               <div>
                 {/* Asymmetric Desktop Stage */}
-                <div className="bg-halftone-lime border-b-2 border-[#111111] p-4 sm:p-5 lg:p-6 relative overflow-hidden">
+                <div className="bg-halftone-lime border-b-2 border-[#111111] p-4 sm:p-6 lg:p-7 relative overflow-hidden">
                   <LazyRetroShaderBg variant="hero" className="absolute inset-0 z-0" />
 
-                  <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+                  <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-center">
                     {/* Left Column: Editorial Display + Manifesto + Terminal */}
-                    <div className="lg:col-span-7 space-y-3 sm:space-y-3.5">
+                    <div className="lg:col-span-7 space-y-4 sm:space-y-3.5">
                       <div className="flex flex-wrap items-center gap-2">
                         <button
                           type="button"
@@ -304,7 +304,7 @@ export default function Home(): JSX.Element {
                     <div className="lg:col-span-5 relative">
                       <div
                         ref={stickerStageRef}
-                        className="bg-halftone-blue border-2 border-[#111111] p-4 sm:pt-12 sm:px-6 sm:pb-16 shadow-retro-lg relative"
+                        className="bg-halftone-blue border-2 border-[#111111] p-3.5 sm:pt-12 sm:px-6 sm:pb-16 shadow-retro sm:shadow-retro-lg relative"
                       >
                         {/* Floating Die-Cut Stickers constrained inside Collage Stage */}
                         <DraggableSticker
@@ -344,7 +344,7 @@ export default function Home(): JSX.Element {
                         </DraggableSticker>
 
                         {/* Tilted Polaroid Win95 Window with Snapshot Switcher */}
-                        <div className="win95-window bg-white overflow-hidden rotate-1 hover:rotate-0 transition-transform duration-200 relative z-10">
+                        <div className="win95-window bg-white overflow-hidden sm:rotate-1 hover:rotate-0 transition-transform duration-200 relative z-10">
                           <div className="win95-titlebar bg-tertiary text-[#111111]">
                             <span className="truncate">{activeSnap.label}</span>
                             <div className="flex items-center gap-1 flex-shrink-0">
@@ -393,8 +393,8 @@ export default function Home(): JSX.Element {
                           </div>
                         </div>
 
-                        {/* Mini Quick-Jump Directory Strip inside Collage */}
-                        <div className="mt-2.5 bg-[#FFFDF5] border-2 border-[#111111] p-2 shadow-retro flex items-center justify-between gap-2 relative z-10">
+                        {/* Mini Quick-Jump Directory Strip inside Collage (Desktop/Tablet) */}
+                        <div className="hidden sm:flex mt-2.5 bg-[#FFFDF5] border-2 border-[#111111] p-2 shadow-retro items-center justify-between gap-2 relative z-10">
                           <span className="font-mono text-[11px] font-bold uppercase text-[#111111] truncate">
                             ★ DRAG STICKERS OR TYPE IN TERM
                           </span>
@@ -430,11 +430,11 @@ export default function Home(): JSX.Element {
                 </div>
 
                 {/* Compact Impact Stats Strip */}
-                <div className="bg-halftone-blue p-3 sm:p-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="bg-halftone-blue p-3.5 sm:p-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
                   {STATS.map((stat) => (
                     <div
                       key={stat.label}
-                      className="bg-[#111111]/95 border-2 border-[#111111] px-3 py-2 shadow-retro"
+                      className="bg-[#111111]/95 border-2 border-[#111111] px-3 py-2.5 sm:py-2 shadow-retro"
                     >
                       <StatCounter stat={stat} />
                     </div>
@@ -454,7 +454,7 @@ export default function Home(): JSX.Element {
       {/* ════════════════════════════════════════════════════════
           CORE DIVISIONS + WHAT WE BUILD — Unified Interactive Section
           ════════════════════════════════════════════════════════ */}
-      <section className="px-3 sm:px-6 py-6 sm:py-8">
+      <section className="px-4 sm:px-6 py-5 sm:py-8">
         <div className="max-w-7xl mx-auto">
           <div className={`win95-window bg-[#FFFDF5] overflow-hidden ${divisionsWin.windowClassName}`}>
             <div className="win95-titlebar bg-primary text-white flex-shrink-0">
@@ -517,7 +517,7 @@ export default function Home(): JSX.Element {
       {/* ════════════════════════════════════════════════════════
           CONNECTED STAR ROADMAP — Retro Progression System
           ════════════════════════════════════════════════════════ */}
-      <section className="px-3 sm:px-6 py-6 sm:py-8">
+      <section className="px-4 sm:px-6 py-5 sm:py-8">
         <div className="max-w-7xl mx-auto">
           <StarRoadmapBoard />
         </div>
@@ -526,7 +526,7 @@ export default function Home(): JSX.Element {
       {/* ════════════════════════════════════════════════════════
           EVENT MOMENTS — Retro File Explorer Gallery + Lightbox
           ════════════════════════════════════════════════════════ */}
-      <section className="px-3 sm:px-6 py-6 sm:py-8">
+      <section className="px-4 sm:px-6 py-5 sm:py-8">
         <div className="max-w-7xl mx-auto">
           <div className={`win95-window bg-[#FFFDF5] overflow-hidden ${explorerWin.windowClassName}`}>
             <div className="win95-titlebar bg-tertiary text-[#111111] flex-shrink-0">
@@ -543,8 +543,8 @@ export default function Home(): JSX.Element {
             {!explorerWin.isMinimized && (
               <div className={explorerWin.bodyClassName}>
                 {/* Win95 Explorer Toolbar: Folder Path + Filter Tabs + View Switch */}
-                <div className="bg-[#D4D0C8] border-b-2 border-[#111111] px-3 sm:px-5 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-                  <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Moment folders">
+                <div className="bg-[#D4D0C8] border-b-2 border-[#111111] px-3.5 sm:px-5 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+                  <div className="flex sm:flex-wrap items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" role="tablist" aria-label="Moment folders">
                     {EXPLORER_FOLDERS.map((folder) => {
                       const active = explorerFolder === folder
                       return (
@@ -554,7 +554,7 @@ export default function Home(): JSX.Element {
                           role="tab"
                           aria-selected={active}
                           onClick={() => setExplorerFolder(folder)}
-                          className={`px-2.5 py-1 font-mono text-[11px] font-bold border-2 border-[#111111] inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+                          className={`px-2.5 py-1 font-mono text-[11px] font-bold border-2 border-[#111111] inline-flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap flex-shrink-0 ${
                             active
                               ? 'bg-secondary text-[#111111] shadow-retro -translate-y-0.5'
                               : 'bg-white text-[#111111] hover:bg-[#FFFDF5]'
@@ -603,11 +603,11 @@ export default function Home(): JSX.Element {
                             whileInView={{ opacity: 1, scale: 1, y: 0 }}
                             viewport={{ once: true, amount: 0.12 }}
                             transition={{ duration: 0.16, delay: Math.min(idx * 0.03, 0.18), ease: 'easeOut' }}
-                            className={`group relative text-left border-2 border-[#111111] p-2 sm:p-3 shadow-retro brutal-card cursor-pointer ${
+                            className={`group relative text-left border-2 border-[#111111] p-2.5 sm:p-3 shadow-retro brutal-card cursor-pointer ${
                               isSelected ? 'bg-secondary/35' : 'bg-white'
                             } ${
                               idx === 0 && explorerFolder === 'ALL_FILES' ? 'sm:col-span-2 lg:col-span-2' : ''
-                            } ${idx % 2 === 0 ? '-rotate-1 hover:rotate-0' : 'rotate-1 hover:rotate-0'}`}
+                            } ${idx % 2 === 0 ? 'sm:-rotate-1 hover:rotate-0' : 'sm:rotate-1 hover:rotate-0'}`}
                           >
                             <span
                               aria-hidden="true"
@@ -660,7 +660,7 @@ export default function Home(): JSX.Element {
       {/* ════════════════════════════════════════════════════════
           RECRUITMENT // JOIN HASHTAG — JIMS GN Student Intake
           ════════════════════════════════════════════════════════ */}
-      <section className="px-3 sm:px-6 py-4 sm:py-6">
+      <section className="px-4 sm:px-6 py-5 sm:py-6">
         <div className="max-w-7xl mx-auto">
           <div className="win95-window bg-halftone-pink overflow-hidden">
             <div className="win95-titlebar bg-[#111111] text-secondary flex-shrink-0">
@@ -669,8 +669,8 @@ export default function Home(): JSX.Element {
                 <span className="bg-secondary text-[#111111] px-2 py-0.5 text-[10px] font-bold">JIMS GN</span>
               </div>
             </div>
-            <div className="p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="bg-[#FFFDF5] border-2 border-[#111111] p-5 shadow-retro max-w-2xl space-y-2.5">
+            <div className="p-4 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
+              <div className="bg-[#FFFDF5] border-2 border-[#111111] p-4 sm:p-5 shadow-retro max-w-2xl space-y-2.5">
                 <span className="inline-block bg-secondary text-[#111111] border border-[#111111] px-2.5 py-0.5 font-mono text-xs font-bold">
                   OPEN TO ALL JIMS GREATER NOIDA STUDENTS
                 </span>
@@ -706,7 +706,7 @@ export default function Home(): JSX.Element {
       {/* ════════════════════════════════════════════════════════
           QUICK_INTEL.FAQ — Interactive Row Hover Sweep
           ════════════════════════════════════════════════════════ */}
-      <section className="px-3 sm:px-6 py-6 sm:py-8">
+      <section className="px-4 sm:px-6 py-5 sm:py-8">
         <div className="max-w-7xl mx-auto">
           <FaqSweepSection />
         </div>

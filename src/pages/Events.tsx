@@ -63,7 +63,7 @@ export default function Events(): JSX.Element {
   }
 
   return (
-    <div className="w-full px-3 sm:px-6 py-5 sm:py-7 max-w-7xl mx-auto space-y-7">
+    <div className="w-full px-4 sm:px-6 py-5 sm:py-7 max-w-7xl mx-auto space-y-6 sm:space-y-7">
       {/* ── Hero Window (Calm Cream with Coloured Title Bar) ── */}
       <section className="win95-window overflow-hidden">
         <div className="win95-titlebar bg-tertiary text-[#111111] flex-shrink-0">
@@ -124,7 +124,7 @@ export default function Events(): JSX.Element {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className="flex sm:flex-wrap items-center sm:justify-center gap-2 overflow-x-auto pb-1 sm:pb-0">
             {STATUS_FILTERS.map((status) => {
               const active = filter === status
               return (
@@ -136,7 +136,7 @@ export default function Events(): JSX.Element {
                     setFilter(status)
                     if (status === 'All') setTagFilter('All')
                   }}
-                  className={`px-4 py-1.5 font-pixel text-xs uppercase border-2 border-[#111111] transition-all cursor-pointer ${
+                  className={`px-3.5 sm:px-4 py-1.5 font-pixel text-xs uppercase border-2 border-[#111111] transition-all cursor-pointer whitespace-nowrap flex-shrink-0 ${
                     active
                       ? 'bg-secondary text-[#111111] shadow-retro -translate-y-0.5'
                       : 'bg-white text-[#111111] hover:bg-[#F5F0DC]'
@@ -157,7 +157,7 @@ export default function Events(): JSX.Element {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setTagFilter(active ? 'All' : tag)}
-                    className={`px-2.5 py-1 font-mono text-[11px] font-bold uppercase border-2 border-[#111111] transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 font-mono text-[11px] font-bold uppercase border-2 border-[#111111] transition-all cursor-pointer whitespace-nowrap flex-shrink-0 ${
                       active
                         ? 'bg-primary text-white shadow-retro'
                         : 'bg-[#FFFDF5] text-[#111111] hover:bg-tertiary/30'

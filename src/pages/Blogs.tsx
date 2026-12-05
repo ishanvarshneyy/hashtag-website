@@ -17,7 +17,7 @@ export default function Blogs(): JSX.Element {
   const navigate = useNavigate()
 
   return (
-    <div className="w-full px-3 sm:px-6 py-5 sm:py-7 max-w-7xl mx-auto space-y-7">
+    <div className="w-full px-4 sm:px-6 py-5 sm:py-7 max-w-7xl mx-auto space-y-6 sm:space-y-7">
       {/* Hero */}
       <section className="win95-window overflow-hidden">
         <div className="win95-titlebar bg-tertiary text-[#111111] flex-shrink-0">

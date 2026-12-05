@@ -55,7 +55,7 @@ export default function About(): JSX.Element {
   const sponsorsWin = useWindowState(false, false, { maximize: false, close: false })
 
   return (
-    <div className="w-full px-3 sm:px-6 py-5 sm:py-7 space-y-7 sm:space-y-9 max-w-7xl mx-auto">
+    <div className="w-full px-4 sm:px-6 py-5 sm:py-7 space-y-6 sm:space-y-9 max-w-7xl mx-auto">
       {/* ── Hero Window ── */}
       <section className="win95-window overflow-hidden">
         <div className="win95-titlebar bg-primary flex-shrink-0">

@@ -413,7 +413,7 @@ export default function Navbar(): JSX.Element {
     <>
       <header className="fixed top-0 left-0 right-0 z-[100] border-b-2 border-[#111111] bg-[#D4D0C8] text-[#111111] shadow-retro">
         {/* 1. Menu + Navigation Bar */}
-        <div className="px-2.5 sm:px-6 py-1.5 flex items-center justify-between gap-2 border-b-2 border-[#111111] bg-[#D4D0C8]">
+        <div className="px-3 sm:px-6 py-1.5 flex items-center justify-between gap-2 md:border-b-2 border-[#111111] bg-[#D4D0C8]">
           <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0 min-w-0">
             <NavLink to="/" className="flex items-center gap-2 group flex-shrink-0" aria-label="Home">
               <div className="bg-[#111111] border-2 border-[#111111] px-2 sm:px-2.5 py-1 shadow-retro flex items-center gap-1.5 sm:gap-2 hover:bg-primary transition-colors whitespace-nowrap">
@@ -487,11 +487,11 @@ export default function Navbar(): JSX.Element {
           </div>
         </div>
 
-        {/* 2. Classic Interactive IE Address Bar with Autocomplete */}
+        {/* 2. Classic Interactive IE Address Bar with Autocomplete (Desktop/Tablet) */}
         <form
           ref={addressBoxRef}
           onSubmit={handleAddressSubmit}
-          className="relative px-3 sm:px-6 py-1 flex items-center gap-2 bg-[#D4D0C8] text-[#111111] text-xs font-mono"
+          className="hidden md:flex relative px-3 sm:px-6 py-1 items-center gap-2 bg-[#D4D0C8] text-[#111111] text-xs font-mono"
         >
           <label htmlFor="ie-address-bar" className="text-[#111111] font-bold hidden sm:inline cursor-pointer">
             Address
@@ -600,7 +600,7 @@ export default function Navbar(): JSX.Element {
             animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
             exit={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.9 }}
             transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[99] pt-[92px] px-4 pb-8 bg-halftone-blue flex flex-col justify-between overflow-y-auto gap-4"
+            className="fixed inset-0 z-[99] pt-[64px] md:pt-[92px] px-4 pb-8 bg-halftone-blue flex flex-col justify-between overflow-y-auto gap-4"
           >
             <div className="win95-window bg-[#FFFDF5] p-4 flex flex-col gap-2">
               <div className="win95-titlebar bg-tertiary text-text-primary mb-2 flex-shrink-0">
@@ -639,16 +639,30 @@ export default function Navbar(): JSX.Element {
                 <UserPlus size={16} />
                 JOIN HASHTAG
               </a>
-              <button
-                onClick={() => {
-                  setMobileOpen(false)
-                  setContactOpen(true)
-                }}
-                className="win95-btn w-full py-2.5 text-xs font-bold flex items-center justify-center gap-2"
-              >
-                <Mail size={15} />
-                CONTACT US
-              </button>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false)
+                    setContactOpen(true)
+                  }}
+                  className="win95-btn w-full py-2.5 text-xs font-bold flex items-center justify-center gap-1.5"
+                >
+                  <Mail size={14} />
+                  CONTACT
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false)
+                    setTerminalOpen(true)
+                  }}
+                  className="win95-btn w-full py-2.5 text-xs font-bold flex items-center justify-center gap-1.5"
+                >
+                  <Terminal size={14} />
+                  TERMINAL
+                </button>
+              </div>
               </div>
             </div>
 

@@ -56,7 +56,7 @@ export default function Footer(): JSX.Element {
       </div>
 
       {/* Main Footer Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-8 sm:py-10">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6">
           {/* Brand Window */}
           <div className="md:col-span-2 lg:col-span-5 win95-window bg-white p-4 sm:p-5 flex flex-col justify-between">
