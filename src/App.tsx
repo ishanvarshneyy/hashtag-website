@@ -6,6 +6,7 @@ import Navbar from './components/layout/Navbar'
 import CustomCursor from './components/ui/CustomCursor'
 import Footer from './components/layout/Footer'
 import PageLoader from './components/ui/PageLoader'
+import AmbientRetroLayer from './components/ui/AmbientRetroLayer'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { EventTransitionProvider } from './components/events/EventTransitionContext'
 
@@ -17,8 +18,6 @@ const Blogs = lazy(() => import('./pages/Blogs'))
 const Alumni = lazy(() => import('./pages/Alumni'))
 const EventDetail = lazy(() => import('./pages/EventDetail'))
 const BlogDetail = lazy(() => import('./pages/BlogDetail'))
-
-const INITIAL_PATH = typeof window !== 'undefined' ? window.location.pathname : '/'
 
 function ContactRoute(): JSX.Element {
   useEffect(() => {
@@ -212,19 +211,19 @@ function AppInner(): JSX.Element {
             </Routes>
           </Suspense>
         </main>
-        <Footer />
       </div>
     )
   }
 
   return (
     <div key="main-site-shell" className="w-full">
+      <AmbientRetroLayer />
       <a href="#main-content" className="skip-link">
         SKIP TO MAIN CONTENT
       </a>
       <div id="scroll-progress" />
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="relative z-10 w-full min-h-screen flex flex-col justify-between overflow-x-clip pt-[78px] md:pt-[84px] outline-none">
+      <main id="main-content" tabIndex={-1} className="relative z-10 w-full min-h-[100dvh] flex flex-col justify-between overflow-x-clip pt-[78px] md:pt-[84px] outline-none">
         <div className="flex-grow">
           <AnimatedRoutes />
         </div>

@@ -80,17 +80,28 @@ export function useSmoothScroll(): void {
         }
       }
 
+      const handleScrollLock = (event: Event) => {
+        const customEvent = event as CustomEvent<{ locked?: boolean }>
+        if (customEvent.detail?.locked) {
+          lenis.stop()
+        } else {
+          lenis.start()
+        }
+      }
+
       const onRevealed = () => {
         setTimeout(() => lenis.resize(), 100)
       }
 
       document.addEventListener('click', handleClick)
       window.addEventListener('horizontal-gallery-hijack', handleGalleryHijack as EventListener)
+      window.addEventListener('win95-scroll-lock', handleScrollLock as EventListener)
       window.addEventListener('site-revealed', onRevealed)
 
       cleanupListeners = () => {
         document.removeEventListener('click', handleClick)
         window.removeEventListener('horizontal-gallery-hijack', handleGalleryHijack as EventListener)
+        window.removeEventListener('win95-scroll-lock', handleScrollLock as EventListener)
         window.removeEventListener('site-revealed', onRevealed)
         cancelAnimationFrame(rafId)
         lenis.destroy()

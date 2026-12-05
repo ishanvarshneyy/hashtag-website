@@ -1,36 +1,3 @@
-interface LogoProps {
-  className?: string
-}
-
-/**
- * Crisp SVG pixel-art #HASHTAG mark so the header/footer emblem
- * stays razor-sharp on high-DPI displays.
- */
-export function HashtagPixelMark({ className = 'w-6 h-6' }: LogoProps): JSX.Element {
-  return (
-    <svg
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <rect width="32" height="32" fill="#111111" />
-      <rect x="2" y="2" width="28" height="28" stroke="#DCFF02" strokeWidth="1.5" />
-      {/* Pixel # glyph */}
-      <rect x="10" y="6" width="3" height="20" fill="#DCFF02" />
-      <rect x="19" y="6" width="3" height="20" fill="#DCFF02" />
-      <rect x="6" y="10" width="20" height="3" fill="#FF34B1" />
-      <rect x="6" y="19" width="20" height="3" fill="#FF34B1" />
-      {/* Intersection highlights */}
-      <rect x="10" y="10" width="3" height="3" fill="#FFFFFF" />
-      <rect x="19" y="10" width="3" height="3" fill="#FFFFFF" />
-      <rect x="10" y="19" width="3" height="3" fill="#FFFFFF" />
-      <rect x="19" y="19" width="3" height="3" fill="#FFFFFF" />
-    </svg>
-  )
-}
-
 /**
  * Retro Win95 blueprint cover for the "Welcome To Hashtag" blog post
  * featuring the official #HASHTAG logo.

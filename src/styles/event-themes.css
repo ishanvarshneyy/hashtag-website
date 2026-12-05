@@ -370,6 +370,7 @@
 
 .event-poster img {
   width: 100%;
+  max-height: min(56svh, 28rem);
   aspect-ratio: var(--event-art-ratio);
   object-fit: contain;
   border-radius: inherit;

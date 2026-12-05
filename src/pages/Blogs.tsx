@@ -1,5 +1,5 @@
 import { ArrowRight, PenSquare } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { BLOGS } from '../constants/data'
 import { WelcomeHashtagArtwork } from '../components/ui/BrandLogos'
 import { Win95WindowControls } from '../components/ui/Win95Controls'
@@ -14,18 +14,19 @@ import {
 } from '../components/ui/RetroStickers'
 
 export default function Blogs(): JSX.Element {
+  const navigate = useNavigate()
+
   return (
-    <div className="w-full px-3 sm:px-6 py-5 sm:py-8 max-w-7xl mx-auto space-y-8">
+    <div className="w-full px-3 sm:px-6 py-5 sm:py-7 max-w-7xl mx-auto space-y-7">
       {/* Hero */}
       <section className="win95-window overflow-hidden">
-        <div className="win95-titlebar bg-tertiary text-[#111111]">
+        <div className="win95-titlebar bg-tertiary text-[#111111] flex-shrink-0">
           <span className="truncate">THE_HASHTAG_JOURNAL.EXE</span>
           <div className="flex items-center gap-2 flex-shrink-0">
             <span>{BLOGS.length} ARTICLES</span>
-            <Win95WindowControls />
           </div>
         </div>
-        <div className="relative bg-[#FFFDF5] p-5 sm:p-10 text-center overflow-hidden">
+        <div className="relative bg-[#FFFDF5] p-5 sm:p-8 text-center overflow-hidden">
           <DraggableSticker rotate={-8} className="hidden md:block absolute top-4 left-6 z-10">
             <StarSticker color="lime" size={38} />
           </DraggableSticker>
@@ -39,13 +40,13 @@ export default function Blogs(): JSX.Element {
             <PixelCursorSticker />
           </DraggableSticker>
 
-          <span className="inline-block bg-secondary border-2 border-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase shadow-retro mb-3 sm:mb-4">
+          <span className="inline-block bg-secondary border-2 border-[#111111] px-3 py-0.5 font-mono text-xs font-bold uppercase shadow-retro mb-2.5">
             [ STORIES &amp; WRITE-UPS ]
           </span>
-          <h1 className="font-hero text-4xl sm:text-6xl text-primary drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]">
+          <h1 className="font-hero text-3xl sm:text-5xl text-primary drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]">
             THE HASHTAG JOURNAL
           </h1>
-          <p className="mt-3 sm:mt-4 max-w-2xl mx-auto font-body text-[15px] sm:text-base bg-white text-[#111111] border-2 border-[#111111] px-4 sm:px-5 py-3 shadow-retro">
+          <p className="mt-2.5 sm:mt-3 max-w-2xl mx-auto font-body text-sm sm:text-[15px] bg-white text-[#111111] border-2 border-[#111111] px-4 py-2.5 shadow-retro">
             Technical deep-dives, community culture, event recaps, and campus innovation.
           </p>
         </div>
@@ -58,24 +59,30 @@ export default function Blogs(): JSX.Element {
 
       {/* Posts Grid */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
-        {BLOGS.map((blog, idx) => (
+        {BLOGS.map((blog, idx) => {
+          return (
           <article
             key={blog.id}
             className="win95-window bg-white flex flex-col justify-between overflow-hidden brutal-card"
           >
-            <div>
-              <div className={`win95-titlebar ${idx % 2 === 0 ? 'bg-primary text-white' : 'bg-tertiary text-[#111111]'}`}>
+              <div className={`win95-titlebar flex-shrink-0 ${idx % 2 === 0 ? 'bg-primary text-white' : 'bg-tertiary text-[#111111]'}`}>
                 <span className="truncate">{blog.tag.toUpperCase()}</span>
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <span>{blog.readTime}</span>
-                  <Win95WindowControls />
+                  <Win95WindowControls
+                    windowName={blog.title}
+                    onMaximize={() => navigate(`/blogs/${blog.id}`)}
+                  />
                 </div>
               </div>
+
+            <div className="flex-1 flex flex-col justify-between">
+            <div>
 
               {blog.coverImage && (
                 <Link
                   to={`/blogs/${blog.id}`}
-                  className="group relative block border-b-2 border-[#111111] aspect-[16/10] overflow-hidden bg-[#111111]"
+                  className="group relative block border-b-2 border-[#111111] overflow-hidden bg-[#111111] aspect-[16/10]"
                 >
                   <span
                     aria-hidden="true"
@@ -97,16 +104,18 @@ export default function Blogs(): JSX.Element {
                 </Link>
               )}
 
-              <div className="p-6">
-                <span className="font-mono text-xs font-bold text-[#111111] uppercase">
-                  {blog.date}
-                </span>
-                <h2 className="font-pixel text-2xl text-[#111111] mt-1 mb-3 leading-snug">
-                  {blog.title}
-                </h2>
-                <p className="font-body text-[15px] text-[#111111] leading-relaxed">
-                  {blog.excerpt}
-                </p>
+              <div className="p-6 space-y-4">
+                <div>
+                  <span className="font-mono text-xs font-bold text-[#111111] uppercase">
+                    {blog.date}
+                  </span>
+                  <h2 className="font-pixel text-2xl text-[#111111] mt-1 mb-3 leading-snug">
+                    {blog.title}
+                  </h2>
+                  <p className="font-body text-[15px] text-[#111111] leading-relaxed">
+                    {blog.excerpt}
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -115,16 +124,17 @@ export default function Blogs(): JSX.Element {
                 READ STORY <ArrowRight size={14} />
               </Link>
             </div>
+            </div>
           </article>
-        ))}
+          )
+        })}
 
         {/* More Coming Soon / Pitch a Story Card */}
         <article className="md:col-span-2 win95-window bg-notebook overflow-hidden">
-          <div className="win95-titlebar bg-[#111111] text-secondary">
+          <div className="win95-titlebar bg-[#111111] text-secondary flex-shrink-0">
             <span className="truncate">COMING_SOON.TXT — EDITORIAL QUEUE</span>
             <div className="flex items-center gap-2 flex-shrink-0">
               <span className="hidden sm:inline">OPEN FOR SUBMISSIONS</span>
-              <Win95WindowControls />
             </div>
           </div>
           <div className="p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

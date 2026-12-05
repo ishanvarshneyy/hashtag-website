@@ -1,35 +1,49 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode, type RefObject } from 'react'
 import { motion } from 'framer-motion'
 
 interface DraggableStickerProps {
   children: ReactNode
   className?: string
   rotate?: number
+  constraintsRef?: RefObject<Element>
+  resetSignal?: number
+  ambient?: boolean
 }
 
 /**
  * Interactive die-cut sticker wrapper.
- * Visitors can drag stickers around within their section; respects reduced motion.
+ * Visitors can drag stickers around within their section; double-click snaps back.
  */
 export function DraggableSticker({
   children,
   className = '',
   rotate = 0,
+  constraintsRef,
+  resetSignal = 0,
+  ambient = true,
 }: DraggableStickerProps) {
+  const phaseDelay = `${((Math.abs(rotate) * 0.37) % 2.4).toFixed(2)}s`
   return (
     <motion.div
+      key={resetSignal}
       aria-hidden="true"
       drag
+      dragConstraints={constraintsRef}
       dragMomentum={false}
-      dragElastic={0.08}
-      initial={{ rotate }}
+      dragElastic={0.12}
+      initial={{ rotate, x: 0, y: 0 }}
       whileHover={{ scale: 1.08, rotate: rotate + (rotate >= 0 ? 3 : -3) }}
-      whileDrag={{ scale: 1.14, zIndex: 30 }}
+      whileDrag={{ scale: 1.14, zIndex: 30, filter: 'drop-shadow(6px 6px 0px #111111)' }}
       transition={{ type: 'spring', stiffness: 420, damping: 24 }}
       title="Drag sticker"
-      className={`select-none cursor-grab active:cursor-grabbing touch-none ${className}`}
+      className={`group select-none cursor-grab active:cursor-grabbing touch-none ${className}`}
     >
-      {children}
+      <div
+        className={ambient ? 'animate-ambient-bob' : undefined}
+        style={ambient ? { animationDelay: phaseDelay } : undefined}
+      >
+        {children}
+      </div>
     </motion.div>
   )
 }

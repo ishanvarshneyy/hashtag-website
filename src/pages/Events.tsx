@@ -1,10 +1,10 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, ExternalLink, Calendar, Clock, MapPin, Trophy, Users, Sparkles, Search, X } from 'lucide-react'
+import { ArrowRight, ExternalLink, Calendar, Clock, MapPin, Trophy, Users, Sparkles, Search, X, Radio } from 'lucide-react'
 import { EVENTS } from '../constants/data'
 import { getEventExperience } from '../components/events/eventMeta'
 import { useEventTransition } from '../components/events/EventTransitionContext'
-import { Win95WindowControls } from '../components/ui/Win95Controls'
+import { Win95WindowControls, useWindowState } from '../components/ui/Win95Controls'
 import {
   AsteriskPinSticker,
   CodingInProgressSticker,
@@ -24,6 +24,7 @@ export default function Events(): JSX.Element {
   const [filter, setFilter] = useState<StatusFilter>('All')
   const [tagFilter, setTagFilter] = useState<string>('All')
   const [query, setQuery] = useState<string>('')
+  const upcomingWin = useWindowState(false, false, { maximize: false, close: false })
   const { launchEvent } = useEventTransition()
 
   useEffect(() => {
@@ -62,18 +63,19 @@ export default function Events(): JSX.Element {
   }
 
   return (
-    <div className="w-full px-3 sm:px-6 py-5 sm:py-8 max-w-7xl mx-auto space-y-8">
+    <div className="w-full px-3 sm:px-6 py-5 sm:py-7 max-w-7xl mx-auto space-y-7">
       {/* ── Hero Window (Calm Cream with Coloured Title Bar) ── */}
       <section className="win95-window overflow-hidden">
-        <div className="win95-titlebar bg-tertiary text-[#111111]">
+        <div className="win95-titlebar bg-tertiary text-[#111111] flex-shrink-0">
           <span className="truncate">EVENTS_DIRECTORY.EXE</span>
           <div className="flex items-center gap-2 flex-shrink-0">
             <span>{EVENTS.length} EVENTS</span>
-            <Win95WindowControls />
           </div>
         </div>
 
-        <div className="relative bg-[#FFFDF5] text-[#111111] p-5 sm:p-10 text-center border-b-2 border-[#111111] overflow-hidden">
+        <div>
+
+        <div className="relative bg-[#FFFDF5] text-[#111111] p-5 sm:p-8 text-center border-b-2 border-[#111111] overflow-hidden">
           <DraggableSticker rotate={-9} className="hidden md:block absolute top-4 left-6 z-10">
             <StarSticker color="pink" size={38} />
           </DraggableSticker>
@@ -87,14 +89,14 @@ export default function Events(): JSX.Element {
             <PixelCursorSticker />
           </DraggableSticker>
 
-          <span className="inline-block bg-secondary text-[#111111] border-2 border-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase shadow-retro mb-3 sm:mb-4">
+          <span className="inline-block bg-secondary text-[#111111] border-2 border-[#111111] px-3 py-0.5 font-mono text-xs font-bold uppercase shadow-retro mb-2.5">
             [ HACKATHONS · WORKSHOPS · SESSIONS ]
           </span>
-          <h1 className="font-hero text-4xl sm:text-6xl text-primary drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]">
+          <h1 className="font-hero text-3xl sm:text-5xl text-primary drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]">
             EVENTS
           </h1>
-          <p className="mt-3 sm:mt-4 max-w-2xl mx-auto font-body text-[15px] sm:text-base text-[#111111] bg-white border-2 border-[#111111] px-4 sm:px-5 py-3 shadow-retro">
-            Explore our hackathons, technical workshops, ideathons, and gaming tournaments at JIMS Greater Noida. Each event launches into its own interactive world.
+          <p className="mt-2.5 sm:mt-3 max-w-2xl mx-auto font-body text-sm sm:text-[15px] text-[#111111] bg-white border-2 border-[#111111] px-4 py-2.5 shadow-retro">
+            From 36-hour offline hackathons and Microsoft-backed ideathons to coding relays and campus hunts — explore what Hashtag builds and hosts at JIMS Greater Noida.
           </p>
         </div>
 
@@ -167,6 +169,7 @@ export default function Events(): JSX.Element {
               })}
           </div>
         </div>
+        </div>
         <Win95StatusBar
           left="File Saved"
           center={`EVENTS DIRECTORY • ${filteredEvents.length} SHOWN`}
@@ -174,25 +177,71 @@ export default function Events(): JSX.Element {
         />
       </section>
 
-      {/* ── Upcoming Status Banner when no upcoming events are scheduled ── */}
-      {upcomingCount === 0 && filter !== 'past' && (
-        <section className="win95-window bg-secondary text-[#111111] p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="bg-[#111111] text-secondary font-pixel text-xs px-2.5 py-1 border border-[#111111] flex-shrink-0">
-              STATUS
+      {/* ── Dedicated Upcoming Events Window with Retro Empty State ── */}
+      {filter !== 'past' && (
+        <section className={`win95-window bg-[#FFFDF5] overflow-hidden ${upcomingWin.windowClassName}`}>
+          <div className="win95-titlebar bg-primary text-white flex-shrink-0">
+            <span className="flex items-center gap-2 truncate">
+              <Radio size={14} className="text-secondary flex-shrink-0" />
+              <span className="truncate">UPCOMING_EVENTS.SYS — LIVE RADAR</span>
             </span>
-            <p className="font-mono text-xs sm:text-sm font-bold text-[#111111]">
-              NEXT EVENT: ANNOUNCING SOON — Meanwhile, explore our {EVENTS.length} past flagship events below.
-            </p>
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <span className="bg-secondary text-[#111111] px-2 py-0.5 border border-[#111111] text-xs font-bold">
+                {upcomingCount} SCHEDULED
+              </span>
+              <Win95WindowControls
+                windowName="UPCOMING_EVENTS.SYS"
+                {...upcomingWin.controlsProps}
+              />
+            </div>
           </div>
-          <a
-            href="https://www.instagram.com/hashtag.jemtec"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="win95-btn px-3.5 py-1.5 text-xs font-bold flex-shrink-0"
-          >
-            GET UPDATES →
-          </a>
+
+          {!upcomingWin.isMinimized && (
+            <div className={upcomingWin.bodyClassName}>
+            {upcomingCount === 0 ? (
+              <div className="bg-halftone-lime p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div className="bg-[#FFFDF5] border-2 border-[#111111] p-4 sm:p-5 shadow-retro max-w-2xl space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="bg-[#111111] text-secondary font-pixel text-[11px] px-2.5 py-0.5 border border-[#111111]">
+                      RADAR // STANDBY
+                    </span>
+                    <span className="font-mono text-xs font-bold text-primary uppercase">
+                      NEXT DROP ANNOUNCING SOON
+                    </span>
+                  </div>
+                  <h2 className="font-pixel text-lg sm:text-2xl text-[#111111]">
+                    NO UPCOMING EVENTS SCHEDULED YET
+                  </h2>
+                  <p className="font-body text-sm sm:text-[15px] text-[#111111] leading-relaxed">
+                    Our next hackathons, workshops, and ideathons at JIMS Greater Noida are announced each semester. Follow our official Instagram or explore our {EVENTS.length} past flagship events below.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap sm:flex-nowrap lg:flex-col gap-2.5 flex-shrink-0">
+                  <a
+                    href="https://www.instagram.com/hashtag.jemtec"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary px-4 py-2.5 text-xs justify-center"
+                  >
+                    GET EVENT UPDATES →
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setFilter('past')}
+                    className="win95-btn px-4 py-2.5 text-xs font-bold justify-center"
+                  >
+                    BROWSE {EVENTS.length} PAST EVENTS
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="p-5 bg-secondary/30 font-mono text-xs font-bold text-[#111111]">
+                {upcomingCount} UPCOMING EVENT{upcomingCount > 1 ? 'S' : ''} LISTED BELOW
+              </div>
+            )}
+            </div>
+          )}
         </section>
       )}
 
@@ -215,24 +264,29 @@ export default function Events(): JSX.Element {
               data-event-theme={event.id}
               className={`win95-window bg-white flex flex-col justify-between overflow-hidden event-directory-card brutal-card ${exp.cardMotionClass}`}
             >
-              <div>
                 {/* Card Titlebar */}
-                <div className="win95-titlebar event-card-titlebar">
+                <div className="win95-titlebar event-card-titlebar flex-shrink-0">
                   <span className="uppercase text-xs truncate">{event.tag}</span>
                   <div className="flex items-center gap-2 flex-shrink-0">
                     <span className="px-2 py-0.5 bg-white text-[#111111] border border-[#111111] text-xs font-bold">
                       {event.status === 'upcoming' ? 'UPCOMING' : 'PAST'}
                     </span>
-                    <Win95WindowControls />
+                    <Win95WindowControls
+                      windowName={event.title}
+                      onMaximize={(e) => handleLaunch(e, event.id, event.title)}
+                    />
                   </div>
                 </div>
 
-                {/* Uniform 16:10 Poster Crop */}
+                <div className="flex-1 flex flex-col justify-between">
+                <div>
+
+                {/* Full Poster Frame (natural aspect ratio, zero crop & zero side bars) */}
                 {event.poster && (
                   <a
                     href={`/events/${event.id}`}
                     onClick={(e) => handleLaunch(e, event.id, event.title)}
-                    className="relative block border-b-2 border-[#111111] bg-[#D4D0C8] aspect-[16/10] overflow-hidden event-directory-poster-wrap group"
+                    className="relative block border-b-2 border-[#111111] bg-[#111111] overflow-hidden event-directory-poster-wrap group"
                     aria-label={`Enter ${event.title} experience`}
                   >
                     <span
@@ -247,7 +301,7 @@ export default function Events(): JSX.Element {
                     <img
                       src={event.poster}
                       alt={`${event.title} event poster`}
-                      className="w-full h-full object-cover object-center motion-safe:group-hover:scale-105 motion-safe:transition-transform duration-300"
+                      className="w-full h-auto block motion-safe:group-hover:scale-[1.03] motion-safe:transition-transform duration-300"
                       loading="lazy"
                       decoding="async"
                     />
@@ -302,7 +356,7 @@ export default function Events(): JSX.Element {
                     )}
                   </div>
                 </div>
-              </div>
+                </div>
 
               {/* Footer Actions */}
               <div className="p-4 pt-0 flex items-center gap-2">
@@ -326,6 +380,7 @@ export default function Events(): JSX.Element {
                   </a>
                 )}
               </div>
+              </div>
             </motion.article>
           )
         })}
@@ -333,11 +388,10 @@ export default function Events(): JSX.Element {
 
       {filteredEvents.length === 0 && (
         <section className="win95-window bg-white overflow-hidden max-w-xl mx-auto">
-          <div className="win95-titlebar bg-primary">
+          <div className="win95-titlebar bg-primary flex-shrink-0">
             <span className="truncate">STATUS_REPORT.TXT</span>
             <div className="flex items-center gap-2 flex-shrink-0">
               <span>0 RESULTS</span>
-              <Win95WindowControls />
             </div>
           </div>
           <div className="p-6 sm:p-8 text-center space-y-4">

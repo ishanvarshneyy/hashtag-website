@@ -23,7 +23,7 @@ export function setGameMuted(next: boolean): void {
   muted = next
 }
 
-export function playTone(
+function playTone(
   freq: number,
   duration = 0.08,
   type: OscillatorType = 'sine',

@@ -153,7 +153,7 @@ export default function EventDetail(): JSX.Element {
                   rel="noopener noreferrer"
                   aria-label={`View ${event.title} poster in a new tab`}
                 >
-                  <img src={event.poster} alt="" decoding="async" fetchPriority="high" />
+                  <img src={event.poster} alt="" decoding="async" />
                   <span>View poster <ArrowUpRight size={15} aria-hidden="true" /></span>
                 </a>
               </motion.figure>

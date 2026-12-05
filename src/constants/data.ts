@@ -429,16 +429,16 @@ export const EVENTS: Event[] = [
         description: 'Submit your project idea presentation for evaluation. Window open from Jun 1 at 12:00 AM to Aug 26 at 11:59 PM.'
       },
       {
-        date: 'To Be Announced',
+        date: 'Sep 2026',
         location: 'Online',
         title: 'Online Presentation Round 🖥️',
-        description: 'Selected teams will showcase their ideas online to our panel of judges. Date and details to be announced soon.'
+        description: 'Shortlisted teams pitched their prototypes and problem statements online to our judging panel.'
       },
       {
-        date: 'To Be Announced',
+        date: 'Sep 2026',
         location: 'Online',
         title: 'Shortlisted Teams Announced 🎉',
-        description: 'Teams selected for the offline hackathon at JIMSEMTC, Greater Noida are revealed. Date to be announced soon.'
+        description: 'Top teams selected for the 36-hour offline finale at JIMSEMTC, Greater Noida were announced.'
       },
       {
         date: '11–12 Sep 2026',
@@ -452,7 +452,7 @@ export const EVENTS: Event[] = [
     id: 'troubleshoot',
     title: 'TroubleShoot Ideathon',
     description:
-      'A flagship ideathon hosted with Microsoft where students pitched real product ideas to industry experts. Attendees sharpened their problem framing, delivery, and presentation skills under professional mentorship.',
+      'A flagship ideathon hosted with Microsoft where students pitched real product ideas to industry mentors. Participants sharpened problem framing, product thinking, and stage delivery under professional guidance.',
     tag: 'Ideathon',
     status: 'past',
     date: '2025',
@@ -466,7 +466,7 @@ export const EVENTS: Event[] = [
     id: 'hack-battle',
     title: 'Hack Battle',
     description:
-      'A high-energy Valorant tournament that brought competitive tech culture to campus. The event reinforced teamwork, strategy, and community spirit while celebrating the energy of student gaming culture.',
+      'A high-energy Valorant tournament that brought competitive esports culture to campus—reinforcing teamwork, tactical comms, and community spirit.',
     tag: 'Gaming',
     status: 'past',
     date: 'Mar 2025',
@@ -479,7 +479,7 @@ export const EVENTS: Event[] = [
     id: 'ideautsav',
     title: 'IdeaUtsav',
     description:
-      'Our flagship innovation festival where teams turned insights into solutions. Participants pitched creative technology concepts and received expert feedback, recognition, and growth opportunities.',
+      'Our flagship innovation festival where cross-department teams turned raw insights into working concepts—earning expert feedback, recognition, and mentorship.',
     tag: 'Ideathon',
     status: 'past',
     date: '2024',
@@ -492,7 +492,7 @@ export const EVENTS: Event[] = [
     id: 'brand-brawl',
     title: 'Brand Brawl',
     description:
-      'A design-driven build challenge where students created websites with bold themes and strong brand storytelling. Teams were evaluated on usability, visual polish, and creativity under tight timelines.',
+      'A design-driven web build challenge where students crafted bold, story-first websites under tight deadlines—judged on usability, visual polish, and creativity.',
     tag: 'Design',
     status: 'past',
     date: '2024',
@@ -505,7 +505,7 @@ export const EVENTS: Event[] = [
     id: 'cryptic-hunt',
     title: 'Cryptic Hunt',
     description:
-      'A strategic puzzle challenge that tested logic, teamwork, and problem solving. Participants decoded clues across multiple rounds, sharpening analytical thinking and rapid decision-making.',
+      'A multi-round puzzle and cipher challenge testing logic, pattern recognition, and rapid team decision-making under pressure.',
     tag: 'Hunt',
     status: 'past',
     date: '2024',
@@ -518,7 +518,7 @@ export const EVENTS: Event[] = [
     id: 'treasure-hunt',
     title: 'Treasure Hunt',
     description:
-      'A campus adventure designed around suspense and clever challenges. Teams navigated hidden clues, collaborated under pressure, and competed for the final prize with sharp problem solving.',
+      'Our debut campus adventure built around hidden clues, suspense, and team problem-solving—sparking the culture that grew into Hashtag Official.',
     tag: 'Hunt',
     status: 'past',
     date: '2019',
@@ -531,7 +531,7 @@ export const EVENTS: Event[] = [
     id: 'relay-coding',
     title: 'Relay Coding',
     description:
-      'CodeTrek 25 challenged participants with relay-style coding rounds. Teams collaborated to solve timed problems, balancing speed, clarity, and accuracy under event pressure.',
+      'A fast-paced relay coding competition under CodeTrek ’25 where teammates tagged in to solve timed algorithmic challenges with speed and precision.',
     tag: 'Coding',
     status: 'past',
     date: '2025',
@@ -544,7 +544,7 @@ export const EVENTS: Event[] = [
     id: 'codetrek',
     title: 'CodeTrek',
     description:
-      'A flagship coding competition where teams raced through real-time algorithmic challenges. The event highlighted technical skill, teamwork, and a strong drive to deliver polished solutions.',
+      'A flagship coding competition where teams raced through real-time algorithmic problems—spotlighting technical depth, teamwork, and clean execution.',
     tag: 'Coding',
     status: 'past',
     date: '2024',
@@ -607,40 +607,33 @@ export const MILESTONES: Milestone[] = [
   {
     year: '2019',
     title: 'Founded',
-    description: 'Hashtag Official was born at JIMS Greater Noida with a vision to bridge the gap between academics and industry.',
+    description: 'Hashtag Official launched at JIMS Greater Noida to bridge academics and real-world tech.',
   },
   {
     year: '2019',
     title: 'First Event — Treasure Hunt',
-    description: 'Our debut event was a mystery-filled adventure that set the tone for everything that followed.',
+    description: 'Our debut campus event — a fast-paced mystery hunt that sparked a new student community.',
   },
   {
     year: '2024',
     title: 'CodeTrek & Brand Brawl',
-    description: 'Expanded into technical events — coding challenges, web design competitions, and collaboration with industry.',
+    description: 'Expanded into competitive programming and web-design sprints with industry collaboration.',
   },
   {
     year: '2024',
     title: 'IdeaUtsav',
-    description: 'Hosted our flagship ideation festival, celebrating innovation and problem-solving across departments.',
+    description: 'Hosted our flagship campus innovation festival celebrating cross-department problem solving.',
   },
   {
     year: '2025',
     title: 'Microsoft Partnership',
-    description: 'Partnered with Microsoft for the TroubleShoot Ideathon — students pitching live at Microsoft Office Noida.',
+    description: 'Hosted TroubleShoot Ideathon with Microsoft — students pitched product ideas live at Microsoft Office, Noida.',
   },
-]
-
-// ── Marquee Events (for scrolling banner) ─────────────────────
-export const MARQUEE_EVENTS: string[] = [
-  'TroubleShoot Ideathon',
-  'Brand Brawl',
-  'IdeaUtsav',
-  'CodeTrek',
-  'Cryptic Hunt',
-  'Relay Coding',
-  'Hack Battle',
-  'Treasure Hunt',
+  {
+    year: '2026',
+    title: 'Hacktivate 2.0',
+    description: 'Scaled to a 36-hour national offline hackathon at JIMS Greater Noida with ₹15L+ in prize pools and 10+ tracks.',
+  },
 ]
 
 // ── Departments ────────────────────────────────────────────────
@@ -659,8 +652,8 @@ export type Department = (typeof DEPARTMENTS)[number]
 
 // ── About Content ──────────────────────────────────────────────
 
-export const ABOUT_CONTENT = `Hashtag Society is a student-run technical community at JIMS Greater Noida that stands for hands-on learning, collaborative problem-solving, and inclusive tech leadership. We are committed to empowering members through workshops, projects, and partnerships that make technology education more accessible and career-ready.
+export const ABOUT_CONTENT = `Founded in 2019 at JIMS Greater Noida, Hashtag Official is a student-run technical society built on hands-on learning, peer collaboration, and inclusive tech leadership.
 
-Our mission is to bridge the gap between academic learning and industry standards, empowering students to build real-world projects, host exciting hackathons, and foster a thriving community of tech enthusiasts.`
+We exist to close the gap between classroom theory and industry practice — empowering students to ship real projects, compete in national hackathons, and lead initiatives across engineering, design, and management.`
 
-export const JIMS_RELATION = `Hashtag is JIMS Greater Noida's premier technical society, dedicated to cultivating a thriving community of developers, designers, and innovators. We work closely with the institution to provide students with opportunities to learn cutting-edge technologies, collaborate on meaningful projects, and prepare for successful careers in the tech industry.`
+export const JIMS_RELATION = `Hashtag is JIMS Greater Noida's premier technical society, partnering closely with the institution to bring hackathons, industry workshops, and cross-departmental tech culture to campus — preparing students for impactful careers in engineering, design, and product.`

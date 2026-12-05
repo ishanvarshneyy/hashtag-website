@@ -138,11 +138,39 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 6px 6px 0px #111111;
   }
 
-  .win95-panel {
-    background-color: #D4D0C8;
-    color: #111111;
-    border: 2px solid #111111;
-    box-shadow: inset -2px -2px 0px #808080, inset 2px 2px 0px #FFFFFF;
+  .win95-window-maximized {
+    position: fixed !important;
+    top: 5.5rem !important;
+    left: 0.75rem !important;
+    right: 0.75rem !important;
+    bottom: auto !important;
+    z-index: 110 !important;
+    max-width: none !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: calc(100dvh - 6.25rem) !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    transform: none !important;
+    box-shadow: 8px 8px 0px #111111, 0 0 0 9999px rgba(17, 17, 17, 0.58) !important;
+  }
+
+  @media (min-width: 640px) {
+    .win95-window-maximized {
+      top: 6rem !important;
+      left: 1.5rem !important;
+      right: 1.5rem !important;
+      max-height: calc(100dvh - 7.5rem) !important;
+    }
+  }
+
+  .win95-window-body-maximized {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
   }
 
   .win95-titlebar {
@@ -182,20 +210,6 @@ h1, h2, h3, h4, h5, h6 {
     background-color: var(--secondary);
     background-image: radial-gradient(rgba(17, 17, 17, 0.12) 1.5px, transparent 1.5px);
     background-size: 12px 12px;
-  }
-
-  .bg-halftone-dark {
-    background-color: #111111;
-    background-image: radial-gradient(rgba(220, 255, 2, 0.14) 1.5px, transparent 1.5px);
-    background-size: 14px 14px;
-  }
-
-  .bg-blueprint {
-    background-color: #111111;
-    background-image:
-      linear-gradient(to right, rgba(49, 22, 228, 0.25) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(49, 22, 228, 0.25) 1px, transparent 1px);
-    background-size: 24px 24px;
   }
 
   .bg-notebook {
@@ -299,14 +313,6 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(-4px);
     box-shadow: 8px 8px 0px #111111;
   }
-
-  .stat-number {
-    font-family: var(--font-pixel);
-    font-size: clamp(2.4rem, 5vw, 4rem);
-    font-weight: 700;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
 }
 
 /* ── Marquee Ticker ─────────────────────────────────────────── */
@@ -316,16 +322,8 @@ h1, h2, h3, h4, h5, h6 {
   animation: marquee 26s linear infinite;
 }
 
-.animate-marquee-reverse {
-  display: flex;
-  width: max-content;
-  animation: marqueeRev 28s linear infinite;
-}
-
 .marquee-wrap:hover .animate-marquee,
-.marquee-wrap:hover .animate-marquee-reverse,
-.animate-marquee:hover,
-.animate-marquee-reverse:hover {
+.animate-marquee:hover {
   animation-play-state: paused;
 }
 
@@ -334,18 +332,59 @@ h1, h2, h3, h4, h5, h6 {
   100% { transform: translateX(-50%); }
 }
 
-@keyframes marqueeRev {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
+/* ── Subtle Ambient Motion (Win95 + Neo-Brutalist) ──────────── */
+@keyframes ambientBob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -11px, 0) rotate(2deg); }
 }
 
-@keyframes digitTick {
-  0% { opacity: 0.45; transform: translateY(-2px); }
-  100% { opacity: 1; transform: translateY(0); }
+@keyframes ambientDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25% { transform: translate3d(12px, -22px, 0) rotate(10deg); }
+  50% { transform: translate3d(-8px, -32px, 0) rotate(-8deg); }
+  75% { transform: translate3d(-14px, -12px, 0) rotate(6deg); }
 }
 
-.digit-tick {
-  animation: digitTick 140ms ease-out;
+@keyframes ambientPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.5; }
+}
+
+@keyframes ambientBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+@keyframes ambientSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-ambient-bob {
+  animation: ambientBob 2.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.group:hover .animate-ambient-bob,
+.animate-ambient-bob:hover {
+  animation-play-state: paused;
+}
+
+.animate-ambient-drift {
+  animation: ambientDrift 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ambient-pulse {
+  animation: ambientPulse 2s ease-in-out infinite;
+}
+
+.animate-ambient-blink {
+  animation: ambientBlink 1.1s steps(2, start) infinite;
+}
+
+.animate-ambient-spin-slow {
+  animation: ambientSpinSlow 24s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -353,10 +392,11 @@ h1, h2, h3, h4, h5, h6 {
     scroll-behavior: auto;
   }
   .animate-marquee,
-  .animate-marquee-reverse,
-  .animate-float,
-  .animate-float-slow,
-  .animate-bounce-arrow {
+  .animate-ambient-bob,
+  .animate-ambient-drift,
+  .animate-ambient-pulse,
+  .animate-ambient-blink,
+  .animate-ambient-spin-slow {
     animation: none !important;
   }
   .brutal-card:hover,
@@ -364,9 +404,6 @@ h1, h2, h3, h4, h5, h6 {
   .btn-primary:hover,
   .btn-ghost:hover {
     transform: none !important;
-  }
-  .digit-tick {
-    animation: none !important;
   }
 }
 

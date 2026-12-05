@@ -1,9 +1,37 @@
-import { useState, useEffect, useRef } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { useState, useEffect, useRef, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Menu, Mail, Send, CheckCircle, AlertCircle, Globe, ArrowRight, UserPlus, Terminal } from 'lucide-react'
 import { Win95WindowControls } from '../ui/Win95Controls'
 import HashtagTerminal from '../ui/HashtagTerminal'
+import { EVENTS, BLOGS } from '../../constants/data'
+
+interface AddressSuggestion {
+  path: string
+  label: string
+  kind: string
+}
+
+const ADDRESS_SUGGESTIONS: AddressSuggestion[] = [
+  { path: '/', label: 'Home', kind: 'PAGE' },
+  { path: '/about', label: 'About Society', kind: 'PAGE' },
+  { path: '/events', label: 'Events Directory', kind: 'PAGE' },
+  { path: '/team', label: 'Core Team', kind: 'PAGE' },
+  { path: '/blogs', label: 'Journal & Blogs', kind: 'PAGE' },
+  { path: '/alumni', label: 'Alumni Archive', kind: 'PAGE' },
+  { path: '/contact', label: 'Contact Us (Modal)', kind: 'APP' },
+  { path: '/terminal', label: 'Hashtag Terminal', kind: 'APP' },
+  ...EVENTS.map((ev) => ({
+    path: `/events/${ev.id}`,
+    label: ev.title,
+    kind: ev.tag.toUpperCase(),
+  })),
+  ...BLOGS.map((b) => ({
+    path: `/blogs/${b.id}`,
+    label: b.title,
+    kind: 'BLOG',
+  })),
+]
 
 interface NavItem {
   label: string
@@ -96,26 +124,15 @@ function ContactModal({ onClose }: { onClose: () => void }) {
         className="win95-window w-full max-w-[520px] max-h-[90vh] flex flex-col overflow-hidden bg-[#FFFDF5]"
       >
         {/* Title bar */}
-        <div className="win95-titlebar bg-primary">
+        <div className="win95-titlebar bg-primary flex-shrink-0">
           <span className="flex items-center gap-2">
             <Mail size={14} />
             CONTACT_US.EXE — Send Message
           </span>
-          <div className="flex items-center gap-1 flex-shrink-0">
-            <span aria-hidden="true" className="w-5 h-5 bg-[#D4D0C8] text-[#111111] border border-[#111111] flex items-center justify-center font-mono text-xs font-bold shadow-win95 leading-none select-none">
-              _
-            </span>
-            <span aria-hidden="true" className="w-5 h-5 bg-[#D4D0C8] text-[#111111] border border-[#111111] flex items-center justify-center font-mono text-[10px] font-bold shadow-win95 leading-none select-none">
-              □
-            </span>
-            <button
-              onClick={onClose}
-              aria-label="Close contact form"
-              className="w-5 h-5 bg-[#D92B04] text-white border border-[#111111] flex items-center justify-center text-xs font-bold hover:brightness-110 cursor-pointer shadow-win95 leading-none"
-            >
-              ×
-            </button>
-          </div>
+          <Win95WindowControls
+            windowName="CONTACT_US.EXE"
+            onClose={onClose}
+          />
         </div>
 
         <div className="p-6 overflow-y-auto">
@@ -235,6 +252,128 @@ export default function Navbar(): JSX.Element {
   const [contactOpen, setContactOpen] = useState(false)
   const [terminalOpen, setTerminalOpen] = useState(false)
   const location = useLocation()
+  const navigate = useNavigate()
+  const canonicalUrl = `http://www.HASHTAG.com${location.pathname === '/' ? '/' : `${location.pathname}/`}`
+  const [addressInput, setAddressInput] = useState(canonicalUrl)
+  const [addressOpen, setAddressOpen] = useState(false)
+  const [addressHighlight, setAddressHighlight] = useState(-1)
+  const addressBoxRef = useRef<HTMLFormElement>(null)
+
+  useEffect(() => {
+    setAddressInput(`http://www.HASHTAG.com${location.pathname === '/' ? '/' : `${location.pathname}/`}`)
+    setAddressOpen(false)
+    setAddressHighlight(-1)
+  }, [location.pathname])
+
+  useEffect(() => {
+    if (!addressOpen) return
+    const onOutside = (e: MouseEvent) => {
+      if (addressBoxRef.current && !addressBoxRef.current.contains(e.target as Node)) {
+        setAddressOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', onOutside)
+    return () => document.removeEventListener('mousedown', onOutside)
+  }, [addressOpen])
+
+  const normalizedAddrQuery = addressInput
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\/(www\.)?hashtag\.com/, '')
+    .replace(/^\/+|\/+$/g, '')
+
+  const isShowingCanonical = addressInput.trim().toLowerCase() === canonicalUrl.toLowerCase()
+
+  const filteredSuggestions = (
+    isShowingCanonical || !normalizedAddrQuery
+      ? ADDRESS_SUGGESTIONS.slice(0, 8)
+      : ADDRESS_SUGGESTIONS.filter(
+          (item) =>
+            item.path.toLowerCase().includes(normalizedAddrQuery) ||
+            item.label.toLowerCase().includes(normalizedAddrQuery) ||
+            item.kind.toLowerCase().includes(normalizedAddrQuery)
+        )
+  ).slice(0, 8)
+
+  const navigateToSuggestion = (item: AddressSuggestion) => {
+    setAddressOpen(false)
+    setAddressHighlight(-1)
+    if (item.path === '/contact') {
+      setContactOpen(true)
+      setAddressInput(canonicalUrl)
+      return
+    }
+    if (item.path === '/terminal') {
+      setTerminalOpen(true)
+      setAddressInput(canonicalUrl)
+      return
+    }
+    navigate(item.path)
+  }
+
+  const handleAddressKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (!addressOpen && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      setAddressOpen(true)
+      setAddressHighlight(0)
+      return
+    }
+    if (!addressOpen || filteredSuggestions.length === 0) return
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      setAddressHighlight((i) => (i + 1) % filteredSuggestions.length)
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      setAddressHighlight((i) => (i <= 0 ? filteredSuggestions.length - 1 : i - 1))
+    } else if (e.key === 'Tab') {
+      const target = filteredSuggestions[addressHighlight >= 0 ? addressHighlight : 0]
+      if (target) {
+        e.preventDefault()
+        setAddressInput(`http://www.HASHTAG.com${target.path === '/' ? '/' : `${target.path}/`}`)
+      }
+    } else if (e.key === 'Escape') {
+      setAddressOpen(false)
+      setAddressHighlight(-1)
+    }
+  }
+
+  const handleAddressSubmit = (e: FormEvent) => {
+    e.preventDefault()
+    if (addressOpen && addressHighlight >= 0 && filteredSuggestions[addressHighlight]) {
+      navigateToSuggestion(filteredSuggestions[addressHighlight])
+      return
+    }
+    setAddressOpen(false)
+    const raw = addressInput
+      .trim()
+      .toLowerCase()
+      .replace(/^https?:\/\/(www\.)?hashtag\.com/, '')
+      .replace(/^\/+|\/+$/g, '')
+    const routeMap: Record<string, string> = {
+      '': '/',
+      home: '/',
+      about: '/about',
+      events: '/events',
+      team: '/team',
+      blogs: '/blogs',
+      alumni: '/alumni',
+    }
+    if (raw === 'contact') {
+      setContactOpen(true)
+      setAddressInput(canonicalUrl)
+      return
+    }
+    if (raw === 'term' || raw === 'terminal') {
+      setTerminalOpen(true)
+      setAddressInput(canonicalUrl)
+      return
+    }
+    if (routeMap[raw]) {
+      navigate(routeMap[raw])
+    } else {
+      navigate(`/${raw}`)
+    }
+  }
 
   useEffect(() => {
     const onOpenContact = () => setContactOpen(true)
@@ -270,8 +409,6 @@ export default function Navbar(): JSX.Element {
     }
   }, [mobileOpen])
 
-  const addressUrl = `http://www.HASHTAG.com${location.pathname === '/' ? '/' : `${location.pathname}/`}`
-
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-[100] border-b-2 border-[#111111] bg-[#D4D0C8] text-[#111111] shadow-retro">
@@ -282,7 +419,7 @@ export default function Navbar(): JSX.Element {
               <div className="bg-[#111111] border-2 border-[#111111] px-2.5 py-1 shadow-retro flex items-center gap-2 hover:bg-primary transition-colors whitespace-nowrap">
                 <img src="/hashtag-logo.png" alt="Hashtag Official" className="h-7 w-auto object-contain flex-shrink-0" />
                 <span className="font-pixel text-xs sm:text-sm font-bold text-secondary hidden sm:inline whitespace-nowrap">
-                  #HASHTAG
+                  #HASHTAG<span aria-hidden="true" className="animate-ambient-blink">_</span>
                 </span>
               </div>
             </NavLink>
@@ -349,12 +486,88 @@ export default function Navbar(): JSX.Element {
           </div>
         </div>
 
-        {/* 2. Classic IE Address Bar */}
-        <div className="px-3 sm:px-6 py-1 flex items-center gap-2 bg-[#D4D0C8] text-[#111111] text-xs font-mono">
-          <span className="text-[#111111] font-bold hidden sm:inline">Address</span>
-          <div className="flex-1 flex items-center gap-2 bg-white border-2 border-[#111111] px-2.5 py-0.5 shadow-win95-in min-w-0">
-            <Globe size={13} className="text-primary flex-shrink-0" />
-            <span className="text-[#111111] truncate select-all">{addressUrl}</span>
+        {/* 2. Classic Interactive IE Address Bar with Autocomplete */}
+        <form
+          ref={addressBoxRef}
+          onSubmit={handleAddressSubmit}
+          className="relative px-3 sm:px-6 py-1 flex items-center gap-2 bg-[#D4D0C8] text-[#111111] text-xs font-mono"
+        >
+          <label htmlFor="ie-address-bar" className="text-[#111111] font-bold hidden sm:inline cursor-pointer">
+            Address
+          </label>
+          <div className="relative flex-1 min-w-0">
+            <div className="flex items-center gap-2 bg-white border-2 border-[#111111] px-2.5 py-0.5 shadow-win95-in min-w-0 focus-within:border-primary">
+              <Globe size={13} className="text-primary flex-shrink-0" aria-hidden="true" />
+              <input
+                id="ie-address-bar"
+                type="text"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded={addressOpen && filteredSuggestions.length > 0}
+                aria-controls="ie-address-suggestions"
+                autoComplete="off"
+                value={addressInput}
+                onChange={(e) => {
+                  setAddressInput(e.target.value)
+                  setAddressOpen(true)
+                  setAddressHighlight(-1)
+                }}
+                onFocus={(e) => {
+                  e.currentTarget.select()
+                  setAddressOpen(true)
+                }}
+                onKeyDown={handleAddressKeyDown}
+                aria-label="Internet Explorer address bar"
+                title="Type a route like /events, /team, /about, or /blogs and press Enter"
+                className="w-full bg-transparent text-[#111111] outline-none font-mono text-xs min-w-0"
+              />
+            </div>
+
+            {addressOpen && filteredSuggestions.length > 0 && (
+              <ul
+                id="ie-address-suggestions"
+                role="listbox"
+                aria-label="Address bar suggestions"
+                className="absolute left-0 right-0 top-full mt-1 bg-white border-2 border-[#111111] shadow-retro z-[120] max-h-64 overflow-y-auto divide-y divide-[#D4D0C8]"
+              >
+                {filteredSuggestions.map((item, idx) => {
+                  const isHighlighted = idx === addressHighlight
+                  const fullDisplay = `http://www.HASHTAG.com${item.path === '/' ? '/' : `${item.path}/`}`
+                  return (
+                    <li key={item.path} role="option" aria-selected={isHighlighted}>
+                      <button
+                        type="button"
+                        onMouseDown={(e) => {
+                          e.preventDefault()
+                          navigateToSuggestion(item)
+                        }}
+                        onMouseEnter={() => setAddressHighlight(idx)}
+                        className={`w-full text-left px-2.5 py-1.5 flex items-center justify-between gap-2 text-xs font-mono cursor-pointer transition-colors ${
+                          isHighlighted
+                            ? 'bg-primary text-white'
+                            : 'bg-white text-[#111111] hover:bg-secondary'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2 min-w-0">
+                          <Globe size={12} className="flex-shrink-0 opacity-75" aria-hidden="true" />
+                          <span className="font-bold truncate">{fullDisplay}</span>
+                          <span className={`truncate text-[11px] ${isHighlighted ? 'text-secondary' : 'text-[#555555]'}`}>
+                            — {item.label}
+                          </span>
+                        </span>
+                        <span
+                          className={`px-1.5 py-0.5 border border-[#111111] text-[10px] font-bold flex-shrink-0 ${
+                            isHighlighted ? 'bg-secondary text-[#111111]' : 'bg-[#F5F0DC] text-[#111111]'
+                          }`}
+                        >
+                          {item.kind}
+                        </span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
           </div>
           <button
             type="button"
@@ -366,14 +579,15 @@ export default function Navbar(): JSX.Element {
             <Terminal size={12} />
             <span className="hidden sm:inline">TERM</span>
           </button>
-          <NavLink
-            to="/events"
+          <button
+            type="submit"
             className="win95-btn px-2.5 py-0.5 text-xs font-bold flex items-center gap-1 flex-shrink-0"
+            aria-label="Go to address"
           >
             <span>GO</span>
             <ArrowRight size={11} />
-          </NavLink>
-        </div>
+          </button>
+        </form>
       </header>
 
       {/* Mobile Menu Drawer — Clip-Path Reveal + Featured Society Card */}
@@ -388,13 +602,17 @@ export default function Navbar(): JSX.Element {
             className="fixed inset-0 z-[99] pt-[92px] px-4 pb-8 bg-halftone-blue flex flex-col justify-between overflow-y-auto gap-4"
           >
             <div className="win95-window bg-[#FFFDF5] p-4 flex flex-col gap-2">
-              <div className="win95-titlebar bg-tertiary text-text-primary mb-2">
+              <div className="win95-titlebar bg-tertiary text-text-primary mb-2 flex-shrink-0">
                 <span>NAVIGATION.DIR</span>
                 <div className="flex items-center gap-2">
                   <span>6 ITEMS</span>
-                  <Win95WindowControls />
+                  <Win95WindowControls
+                    windowName="navigation menu"
+                    onClose={() => setMobileOpen(false)}
+                  />
                 </div>
               </div>
+              <div className="flex flex-col gap-2">
               {NAV_ITEMS.map(({ label, path }) => (
                 <NavLink
                   key={path}
@@ -430,6 +648,7 @@ export default function Navbar(): JSX.Element {
                 <Mail size={15} />
                 CONTACT US
               </button>
+              </div>
             </div>
 
             {/* Featured Live Society Card */}
@@ -492,7 +711,10 @@ export default function Navbar(): JSX.Element {
                   <X size={13} /> CLOSE [ESC]
                 </button>
               </div>
-              <HashtagTerminal onNavigate={() => setTerminalOpen(false)} />
+              <HashtagTerminal
+                onNavigate={() => setTerminalOpen(false)}
+                onClose={() => setTerminalOpen(false)}
+              />
             </motion.div>
           </motion.div>
         )}

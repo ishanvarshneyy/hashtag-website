@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Mail, Search, X } from 'lucide-react'
-import { Win95WindowControls } from '../components/ui/Win95Controls'
 import {
   AsteriskPinSticker,
   DraggableSticker,
@@ -79,7 +78,6 @@ const ALUMNI: AlumniMember[] = [
     photo: '/images/Alumni/Akshat_Tyagi.png',
     social: {
       github: 'https://github.com/DastroG/',
-      linkedin: 'https://www.linkedin.com/in/xyz/',
       instagram: 'https://www.instagram.com/akshattyagi_17/',
     },
   },
@@ -138,18 +136,18 @@ const ALUMNI: AlumniMember[] = [
       instagram: 'https://www.instagram.com/sanskriti_bishnoi/',
     },
   },
-  { name: 'Nishit Mehta', role: 'Application Engineer @Quadrafort', batch: '2024', photo: '/images/Alumni/Nishit.png', email: 'nishit@example.com', linkedin: 'https://linkedin.com/in/nishit' },
-  { name: 'Manav Sharma', role: 'Software Engineer @ Irdeto', batch: '2024', photo: '/images/Alumni/Manav.jpeg', email: 'manav@example.com', linkedin: 'https://linkedin.com/in/manav' },
-  { name: 'Agamjot Singh', role: 'Full Stack Developer @ Mojo Web', batch: '2024', photo: '/images/Alumni/Agamjot.jpg', email: 'agamjot@example.com', linkedin: 'https://linkedin.com/in/agamjot' },
-  { name: 'Divyanshu S', role: 'Founder @2ByteCode', batch: '2024', photo: '/images/Alumni/Divyanshu.jpeg', email: 'divyanshu@example.com', linkedin: 'https://linkedin.com/in/divyanshu' },
-  { name: 'Satyajeet Sau', role: 'Engineer @IUS Digital Solutions', batch: '2024', photo: '/images/Alumni/satya.jpg', email: 'satyajeet@example.com', linkedin: 'https://linkedin.com/in/satyajeet' },
-  { name: 'Mayank Pruthi', role: 'Frontend Dev @White Light IT', batch: '2024', photo: '/images/Alumni/Mayank.jpg', email: 'mayank@example.com', linkedin: 'https://linkedin.com/in/mayank' },
-  { name: 'Mehul Anand', role: 'Intern @IIT Delhi', batch: '2023', photo: '/images/Alumni/Mehul.jpeg', email: 'mehul@example.com', linkedin: 'https://linkedin.com/in/mehul' },
-  { name: 'Harsh Nainwaya', role: 'Intern @BirchStreet Systems', batch: '2023', photo: '/images/Alumni/Harsh_Nainwaya.jpg', email: 'harsh@example.com', linkedin: 'https://linkedin.com/in/harsh' },
-  { name: 'Tanuja Pujari', role: 'Ex Software Dev Intern @SUEZ', batch: '2023', photo: '/images/Alumni/Tanuja.jpg', email: 'tanuja@example.com', linkedin: 'https://linkedin.com/in/tanuja' },
-  { name: 'Charu Aggarwal', role: 'System Engineer @TCS', batch: '2023', photo: '/images/Alumni/charu.jpeg', email: 'charu@example.com', linkedin: 'https://linkedin.com/in/charu' },
-  { name: 'Nikhil Aswal', role: 'Frontend Dev @Staar Payout', batch: '2023', photo: '/images/Alumni/Nikhil.jpg', email: 'nikhil@example.com', linkedin: 'https://linkedin.com/in/nikhil' },
-  { name: 'Kunal Singh', role: 'Tech Intern @ Spay India', batch: '2023', photo: '/images/Alumni/Kunal.jpg', email: 'kunal@example.com', linkedin: 'https://linkedin.com/in/kunal' },
+  { name: 'Nishit Mehta', role: 'Application Engineer @Quadrafort', batch: '2024', photo: '/images/Alumni/Nishit.png', linkedin: 'https://linkedin.com/in/nishit' },
+  { name: 'Manav Sharma', role: 'Software Engineer @ Irdeto', batch: '2024', photo: '/images/Alumni/Manav.jpeg', linkedin: 'https://linkedin.com/in/manav' },
+  { name: 'Agamjot Singh', role: 'Full Stack Developer @ Mojo Web', batch: '2024', photo: '/images/Alumni/Agamjot.jpg', linkedin: 'https://linkedin.com/in/agamjot' },
+  { name: 'Divyanshu S', role: 'Founder @2ByteCode', batch: '2024', photo: '/images/Alumni/Divyanshu.jpeg', linkedin: 'https://linkedin.com/in/divyanshu' },
+  { name: 'Satyajeet Sau', role: 'Engineer @IUS Digital Solutions', batch: '2024', photo: '/images/Alumni/satya.jpg', linkedin: 'https://linkedin.com/in/satyajeet' },
+  { name: 'Mayank Pruthi', role: 'Frontend Dev @White Light IT', batch: '2024', photo: '/images/Alumni/Mayank.jpg', linkedin: 'https://linkedin.com/in/mayank' },
+  { name: 'Mehul Anand', role: 'Intern @IIT Delhi', batch: '2023', photo: '/images/Alumni/Mehul.jpeg', linkedin: 'https://linkedin.com/in/mehul' },
+  { name: 'Harsh Nainwaya', role: 'Intern @BirchStreet Systems', batch: '2023', photo: '/images/Alumni/Harsh_Nainwaya.jpg', linkedin: 'https://linkedin.com/in/harsh' },
+  { name: 'Tanuja Pujari', role: 'Ex Software Dev Intern @SUEZ', batch: '2023', photo: '/images/Alumni/Tanuja.jpg', linkedin: 'https://linkedin.com/in/tanuja' },
+  { name: 'Charu Aggarwal', role: 'System Engineer @TCS', batch: '2023', photo: '/images/Alumni/charu.jpeg', linkedin: 'https://linkedin.com/in/charu' },
+  { name: 'Nikhil Aswal', role: 'Frontend Dev @Staar Payout', batch: '2023', photo: '/images/Alumni/Nikhil.jpg', linkedin: 'https://linkedin.com/in/nikhil' },
+  { name: 'Kunal Singh', role: 'Tech Intern @ Spay India', batch: '2023', photo: '/images/Alumni/Kunal.jpg', linkedin: 'https://linkedin.com/in/kunal' },
 ]
 
 export default function Alumni(): JSX.Element {
@@ -167,17 +165,17 @@ export default function Alumni(): JSX.Element {
   })
 
   return (
-    <div className="w-full px-3 sm:px-6 py-5 sm:py-8 max-w-7xl mx-auto space-y-8">
+    <div className="w-full px-3 sm:px-6 py-5 sm:py-7 max-w-7xl mx-auto space-y-7">
       {/* Hero (Calm Cream with Coloured Title Bar) */}
       <section className="win95-window overflow-hidden">
-        <div className="win95-titlebar bg-primary">
+        <div className="win95-titlebar bg-primary flex-shrink-0">
           <span className="truncate">ALUMNI_ARCHIVE.EXE</span>
           <div className="flex items-center gap-2 flex-shrink-0">
             <span>{filteredAlumni.length} / {ALUMNI.length} RECORDS</span>
-            <Win95WindowControls />
           </div>
         </div>
-        <div className="relative bg-[#FFFDF5] text-[#111111] p-5 sm:p-10 text-center border-b-2 border-[#111111] overflow-hidden">
+        <div>
+        <div className="relative bg-[#FFFDF5] text-[#111111] p-5 sm:p-8 text-center border-b-2 border-[#111111] overflow-hidden">
           <DraggableSticker rotate={-8} className="hidden md:block absolute top-4 left-6 z-10">
             <StarSticker color="pink" size={36} />
           </DraggableSticker>
@@ -191,14 +189,14 @@ export default function Alumni(): JSX.Element {
             <PixelCursorSticker />
           </DraggableSticker>
 
-          <span className="inline-block bg-secondary text-[#111111] border-2 border-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase shadow-retro mb-3 sm:mb-4">
+          <span className="inline-block bg-secondary text-[#111111] border-2 border-[#111111] px-3 py-0.5 font-mono text-xs font-bold uppercase shadow-retro mb-2.5">
             [ HALL OF FAME ]
           </span>
-          <h1 className="font-hero text-4xl sm:text-6xl text-primary drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]">
+          <h1 className="font-hero text-3xl sm:text-5xl text-primary drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]">
             OUR ALUMNI
           </h1>
-          <p className="mt-3 sm:mt-4 max-w-2xl mx-auto font-body text-[15px] sm:text-base bg-white text-[#111111] border-2 border-[#111111] px-4 sm:px-5 py-3 shadow-retro">
-            Former leaders and builders of Hashtag Official now making waves across the tech industry.
+          <p className="mt-2.5 sm:mt-3 max-w-2xl mx-auto font-body text-sm sm:text-[15px] bg-white text-[#111111] border-2 border-[#111111] px-4 py-2.5 shadow-retro">
+            The builders and past Core leaders who shaped Hashtag — now engineering, designing, and founding across the tech industry.
           </p>
         </div>
 
@@ -245,6 +243,7 @@ export default function Alumni(): JSX.Element {
             })}
           </div>
         </div>
+        </div>
       </section>
 
       {/* Grid */}
@@ -254,11 +253,25 @@ export default function Alumni(): JSX.Element {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {filteredAlumni.map((person, idx) => {
               const isLongName = person.name.length > 15
+              const serialId = `#AL-${String(idx + 1).padStart(2, '0')}`
               return (
                 <div
                   key={person.name}
-                  className="group bg-white border-2 border-[#111111] p-3 shadow-retro brutal-card flex flex-col justify-between"
+                  className="group bg-[#FFFDF5] border-2 border-[#111111] shadow-retro brutal-card flex flex-col justify-between overflow-hidden"
                 >
+                  <div className="bg-[#D4D0C8] border-b-2 border-[#111111] px-2.5 py-1.5 flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] font-bold text-[#111111] tracking-wider">
+                      {serialId}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="w-10 h-2 bg-[#111111] rounded-full border border-[#808080]"
+                    />
+                    <span className="font-mono text-[10px] font-bold text-primary uppercase">
+                      BATCH &apos;{person.batch.slice(2)}
+                    </span>
+                  </div>
+                  <div className="p-3 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="relative aspect-square overflow-hidden border-2 border-[#111111] bg-[#E8E4D8] mb-3">
                       <img
@@ -272,6 +285,10 @@ export default function Alumni(): JSX.Element {
                         aria-hidden="true"
                         className="absolute inset-0 bg-primary/25 mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none"
                       />
+                      <span aria-hidden="true" className="absolute top-1.5 left-1.5 w-3 h-3 border-t-2 border-l-2 border-secondary pointer-events-none" />
+                      <span aria-hidden="true" className="absolute top-1.5 right-1.5 w-3 h-3 border-t-2 border-r-2 border-secondary pointer-events-none" />
+                      <span aria-hidden="true" className="absolute bottom-1.5 left-1.5 w-3 h-3 border-b-2 border-l-2 border-secondary pointer-events-none" />
+                      <span aria-hidden="true" className="absolute bottom-1.5 right-1.5 w-3 h-3 border-b-2 border-r-2 border-secondary pointer-events-none" />
                       <RoleHierarchySticker
                         roleTitle={person.role}
                         isAlumni
@@ -279,9 +296,6 @@ export default function Alumni(): JSX.Element {
                       />
                       <span className="absolute bottom-2 right-2 pointer-events-none transition-transform duration-150 group-hover:rotate-12 group-hover:scale-110">
                         <AsteriskPinSticker color={getRoleTier(person.role, true).pinColor} size={18} />
-                      </span>
-                      <span className="absolute top-2 right-2 bg-[#111111] text-secondary border border-secondary px-2 py-0.5 font-mono text-xs font-bold">
-                        &apos;{person.batch.slice(2)}
                       </span>
                     </div>
                     <div
@@ -300,27 +314,37 @@ export default function Alumni(): JSX.Element {
                     <p className="font-mono text-xs font-bold text-[#111111] mb-3">{person.role}</p>
                   </div>
 
-                  <div className="flex items-center gap-2 pt-2 border-t-2 border-[#111111]/20">
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t-2 border-[#111111]/20">
+                    <div className="flex items-center gap-1.5">
                     {person.social?.github && (
-                      <a href={person.social.github} target="_blank" rel="noopener noreferrer" className="win95-btn p-1.5" aria-label="GitHub">
+                      <a href={person.social.github} target="_blank" rel="noopener noreferrer" className="win95-btn p-1.5" aria-label={`${person.name} GitHub`}>
                         <GitHubIcon />
                       </a>
                     )}
                     {(person.social?.linkedin || person.linkedin) && (
-                      <a href={person.social?.linkedin || person.linkedin} target="_blank" rel="noopener noreferrer" className="win95-btn p-1.5" aria-label="LinkedIn">
+                      <a href={person.social?.linkedin || person.linkedin} target="_blank" rel="noopener noreferrer" className="win95-btn p-1.5" aria-label={`${person.name} LinkedIn`}>
                         <LinkedInIcon />
                       </a>
                     )}
                     {person.social?.instagram && (
-                      <a href={person.social.instagram} target="_blank" rel="noopener noreferrer" className="win95-btn p-1.5" aria-label="Instagram">
+                      <a href={person.social.instagram} target="_blank" rel="noopener noreferrer" className="win95-btn p-1.5" aria-label={`${person.name} Instagram`}>
                         <InstagramIcon />
                       </a>
                     )}
                     {person.email && (
-                      <a href={`mailto:${person.email}`} className="win95-btn p-1.5" aria-label="Email">
+                      <a href={`mailto:${person.email}`} className="win95-btn p-1.5" aria-label={`Email ${person.name}`}>
                         <Mail size={14} />
                       </a>
                     )}
+                    </div>
+                    <div aria-hidden="true" className="flex items-center gap-[2px] h-4 opacity-70">
+                      <span className="w-[2px] h-full bg-[#111111]" />
+                      <span className="w-[1px] h-full bg-[#111111]" />
+                      <span className="w-[3px] h-full bg-[#111111]" />
+                      <span className="w-[1px] h-full bg-[#111111]" />
+                      <span className="w-[2px] h-full bg-[#111111]" />
+                    </div>
+                  </div>
                   </div>
                 </div>
               )

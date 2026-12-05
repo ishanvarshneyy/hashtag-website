@@ -1,4 +1,4 @@
-export type EventTransitionKind =
+type EventTransitionKind =
   | 'portal-boom'
   | 'blueprint-scan'
   | 'cyber-slash'
@@ -9,7 +9,7 @@ export type EventTransitionKind =
   | 'hyper-streak'
   | 'arcade-drop'
 
-export interface EventExperienceProfile {
+interface EventExperienceProfile {
   id: string
   ctaLabel: string
   modeCode: string
@@ -22,17 +22,17 @@ export interface EventExperienceProfile {
   cardMotionClass: string
 }
 
-export const EVENT_EXPERIENCES: Record<string, EventExperienceProfile> = {
+const EVENT_EXPERIENCES: Record<string, EventExperienceProfile> = {
   hacktivate2: {
     id: 'hacktivate2',
     ctaLabel: 'ENTER PORTAL',
-    modeCode: 'PORTAL // 24H HACKATHON',
+    modeCode: 'PORTAL // 36H HACKATHON',
     tagline: 'BREACH THE MAINFRAME',
     transition: 'portal-boom',
     accentHex: '#ffc446',
     bgHex: '#1b112b',
     inkHex: '#fff4dd',
-    hudStatus: 'PORTAL CHARGED · 24H SPRINT',
+    hudStatus: 'PORTAL CHARGED · 36H SPRINT',
     cardMotionClass: 'event-card-anim--portal',
   },
   troubleshoot: {
