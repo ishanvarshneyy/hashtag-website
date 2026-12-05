@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X, Menu, Mail, Send, CheckCircle, AlertCircle, Globe, ArrowRight, UserPlus, Terminal } from 'lucide-react'
 import { Win95WindowControls } from '../ui/Win95Controls'
 import HashtagTerminal from '../ui/HashtagTerminal'
+import NokiaMobileShell from './NokiaMobileShell'
 import { EVENTS, BLOGS } from '../../constants/data'
 
 interface AddressSuggestion {
@@ -111,7 +112,7 @@ function ContactModal({ onClose }: { onClose: () => void }) {
       onClick={(e) => {
         if (e.target === overlayRef.current) onClose()
       }}
-      className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      className="nokia-shell fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
     >
       <motion.div
         role="dialog"
@@ -411,7 +412,17 @@ export default function Navbar(): JSX.Element {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-[100] border-b-2 border-[#111111] bg-[#D4D0C8] text-[#111111] shadow-retro">
+      <NokiaMobileShell
+        onOpenContact={() => setContactOpen(true)}
+        onOpenTerminal={() => setTerminalOpen(true)}
+        isModalOpen={contactOpen || terminalOpen}
+        onCloseModals={() => {
+          setContactOpen(false)
+          setTerminalOpen(false)
+        }}
+      />
+
+      <header className="hidden md:block fixed top-0 left-0 right-0 z-[100] border-b-2 border-[#111111] bg-[#D4D0C8] text-[#111111] shadow-retro">
         {/* 1. Menu + Navigation Bar */}
         <div className="px-3 sm:px-6 py-1.5 flex items-center justify-between gap-2 md:border-b-2 border-[#111111] bg-[#D4D0C8]">
           <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0 min-w-0">
@@ -705,7 +716,7 @@ export default function Navbar(): JSX.Element {
             onClick={(e) => {
               if (e.target === e.currentTarget) setTerminalOpen(false)
             }}
-            className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            className="nokia-shell fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
           >
             <motion.div
               role="dialog"

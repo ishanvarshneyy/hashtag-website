@@ -38,11 +38,13 @@ export default function Footer(): JSX.Element {
   }, [startOpen])
 
   return (
-    <footer className="relative mt-10 sm:mt-14 border-t-4 border-[#111111] bg-[#FFFDF5] overflow-visible">
-      <LazyRetroShaderBg variant="footer" className="absolute inset-0 z-0 overflow-hidden" />
+    <footer className="relative mt-10 sm:mt-14 border-t-4 border-[#111111] bg-[#FFFDF5] max-md:bg-[var(--nokia-lcd)] max-md:border-[var(--nokia-ink)] overflow-visible">
+      <div className="hidden md:block">
+        <LazyRetroShaderBg variant="footer" className="absolute inset-0 z-0 overflow-hidden" />
+      </div>
       {/* Acid Lime Ticker Strip (pauses on hover) */}
-      <div className="marquee-wrap bg-secondary border-b-2 border-[#111111] py-1.5 sm:py-2 overflow-hidden">
-        <div className="animate-marquee font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-[#111111]">
+      <div className="marquee-wrap bg-secondary border-b-2 border-[#111111] max-md:bg-[var(--nokia-ink)] max-md:border-[var(--nokia-ink)] py-1.5 sm:py-2 overflow-hidden">
+        <div className="animate-marquee font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-[#111111] max-md:text-[var(--nokia-lcd)]">
           {[...Array(8)].map((_, i) => (
             <span key={i} className="mx-6 flex items-center gap-6">
               <span>24/7 TECH SOCIETY</span>
@@ -150,8 +152,8 @@ export default function Footer(): JSX.Element {
         </div>
       </div>
 
-      {/* Classic Win95 Bottom Taskbar */}
-      <div className="relative z-20 bg-[#D4D0C8] border-t-2 border-[#111111] px-3 sm:px-6 py-2 flex items-center justify-between gap-3 flex-wrap">
+      {/* Classic Win95 Bottom Taskbar (Desktop/Tablet) */}
+      <div className="hidden md:flex relative z-20 bg-[#D4D0C8] border-t-2 border-[#111111] px-3 sm:px-6 py-2 items-center justify-between gap-3 flex-wrap">
         <div ref={startMenuRef} className="relative flex items-center gap-3">
           {startOpen && (
             <div

@@ -53,7 +53,22 @@
   --font-pixel:      'Silkscreen', monospace;
   --font-copy:       'JetBrains Mono', monospace;
 
+  /* Nokia 3310-era LCD Tokens (used on < 768px) */
+  --nokia-lcd:       #C7D3A7;
+  --nokia-lcd-panel: #D4DFB8;
+  --nokia-lcd-hi:    #B4C38F;
+  --nokia-ink:       #0F1F0B;
+  --nokia-ink-muted: #263B1E;
+
   --ease-expo:        cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-nokia-theme="ice"] {
+  --nokia-lcd:       #A6CFE2;
+  --nokia-lcd-panel: #BCE0F0;
+  --nokia-lcd-hi:    #8ABBD2;
+  --nokia-ink:       #0A1926;
+  --nokia-ink-muted: #1E3548;
 }
 
 html {
@@ -428,4 +443,70 @@ h1, h2, h3, h4, h5, h6 {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--tertiary);
+}
+
+/* ── Mobile Nokia Classic LCD Mode (< 768px) ────────────────── */
+@media (max-width: 767px) {
+  body:has(.nokia-shell) {
+    background-color: var(--nokia-lcd);
+    color: var(--nokia-ink);
+    background-image:
+      linear-gradient(to right, rgba(15, 31, 11, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 31, 11, 0.06) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+
+  .nokia-shell .win95-window {
+    background-color: var(--nokia-lcd-panel) !important;
+    color: var(--nokia-ink) !important;
+    border: 2px solid var(--nokia-ink) !important;
+    box-shadow: 2px 2px 0px var(--nokia-ink) !important;
+  }
+
+  .nokia-shell .win95-titlebar {
+    background-color: var(--nokia-ink) !important;
+    color: var(--nokia-lcd) !important;
+    border-bottom: 2px solid var(--nokia-ink) !important;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .nokia-shell .win95-btn {
+    background-color: var(--nokia-lcd-hi) !important;
+    color: var(--nokia-ink) !important;
+    border: 2px solid var(--nokia-ink) !important;
+    box-shadow: 2px 2px 0px var(--nokia-ink) !important;
+  }
+
+  .nokia-shell .win95-btn:active {
+    background-color: var(--nokia-ink) !important;
+    color: var(--nokia-lcd) !important;
+    transform: translate(2px, 2px);
+    box-shadow: none !important;
+  }
+
+  .nokia-shell .btn-primary {
+    background-color: var(--nokia-ink) !important;
+    color: var(--nokia-lcd) !important;
+    border: 2px solid var(--nokia-ink) !important;
+    box-shadow: 2px 2px 0px var(--nokia-ink-muted) !important;
+  }
+
+  .nokia-shell .btn-ghost {
+    background-color: var(--nokia-lcd-panel) !important;
+    color: var(--nokia-ink) !important;
+    border: 2px solid var(--nokia-ink) !important;
+    box-shadow: 2px 2px 0px var(--nokia-ink) !important;
+  }
+
+  .nokia-shell .bg-notebook {
+    background-color: var(--nokia-lcd-panel) !important;
+    color: var(--nokia-ink) !important;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 27px,
+      rgba(15, 31, 11, 0.14) 28px
+    );
+  }
 }
