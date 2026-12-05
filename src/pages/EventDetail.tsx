@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigationType, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowDown, ArrowLeft, ArrowUpRight, Calendar, Clock, Gamepad2, Globe, MapPin, Target, Trophy, Users } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowUpRight, Calendar, Clock, Globe, MapPin, Target, Trophy, Users } from 'lucide-react'
 import { EVENTS } from '../constants/data'
 import EventProgram from '../components/ui/EventProgram'
 import EventImmersiveBackdrop from '../components/events/EventImmersiveBackdrop'
-import { EventGameLauncher, hasEventGame, useEventGameModal } from '../components/events/games/EventMiniGame'
 import { getEventExperience } from '../components/events/eventMeta'
 import '../styles/event-themes.css'
 import '../styles/event-experience.css'
@@ -18,7 +17,6 @@ export default function EventDetail(): JSX.Element {
   const event = EVENTS.find((entry) => entry.id === id)
   const [playEntrance] = useState(() => !hash)
   const titleRef = useRef<HTMLHeadingElement>(null)
-  const { open: gameOpen, openGame, closeGame } = useEventGameModal()
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
@@ -72,7 +70,6 @@ export default function EventDetail(): JSX.Element {
       aria-labelledby="event-title"
     >
       <EventImmersiveBackdrop eventId={event.id} />
-      <EventGameLauncher eventId={event.id} open={gameOpen} onOpen={openGame} onClose={closeGame} />
       {playEntrance && <div className="event-entry" aria-hidden="true"><span /><span /><span /></div>}
 
       <div className="event-toolbar">
@@ -111,13 +108,8 @@ export default function EventDetail(): JSX.Element {
               </div>
               <p className="event-description">{event.description}</p>
 
-              {(event.officialWebsite || event.registerUrl || event.timeline?.length || hasEventGame(event.id)) && (
+              {(event.officialWebsite || event.registerUrl || event.timeline?.length) && (
                 <div className="event-actions">
-                  {hasEventGame(event.id) && (
-                    <button type="button" onClick={openGame} className="event-button cursor-pointer">
-                      Play mini-game <Gamepad2 size={16} aria-hidden="true" />
-                    </button>
-                  )}
                   {event.officialWebsite && (
                     <a className="event-button" href={event.officialWebsite} target="_blank" rel="noopener noreferrer">
                       Official website <Globe size={16} aria-hidden="true" />
