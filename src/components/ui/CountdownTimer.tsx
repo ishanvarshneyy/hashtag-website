@@ -37,7 +37,7 @@ export default function CountdownTimer({ targetDate, label }: CountdownTimerProp
 
   if (isExpired) {
     return (
-      <div className="font-mono-custom text-text-faint text-sm tracking-widest">
+      <div className="font-mono-custom text-[#555555] text-sm tracking-widest">
         EVENT STARTED
       </div>
     )
@@ -53,7 +53,7 @@ export default function CountdownTimer({ targetDate, label }: CountdownTimerProp
   return (
     <div>
       {label && (
-        <p className="text-xs font-label tracking-[0.3em] text-text-faint uppercase mb-3">
+        <p className="text-xs font-label tracking-[0.3em] text-[#555555] uppercase mb-3">
           {label}
         </p>
       )}
@@ -67,7 +67,7 @@ export default function CountdownTimer({ targetDate, label }: CountdownTimerProp
               >
                 {value}
               </span>
-              <span className="text-[9px] font-label tracking-[0.2em] text-text-faint mt-0.5">
+              <span className="text-[9px] font-label tracking-[0.2em] text-[#555555] mt-0.5">
                 {unit}
               </span>
             </div>

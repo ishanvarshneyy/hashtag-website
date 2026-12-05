@@ -39,6 +39,7 @@ export interface Event {
   description: string
   tag: 'Hackathon' | 'Workshop' | 'Ideathon' | 'Gaming' | 'Coding' | 'Design' | 'Hunt'
   status: 'upcoming' | 'past'
+  date: string
   poster?: string
   registerUrl?: string
   gradientFrom: string
@@ -377,6 +378,7 @@ export const EVENTS: Event[] = [
     description: '36 hours. One Venue. Filled with talented builders. Hacktivate 2.0 is a 36-hour offline hackathon organized by Hashtag Technical Society, where students, developers and tech enthusiasts from across India come together to stop talking about ideas and actually build them.',
     tag: 'Hackathon',
     status: 'past',
+    date: '11–12 Sep 2026',
     registerUrl: 'https://hackculture.io/hackathons/hacktivate-2-0',
     officialWebsite: 'https://hacktivate-2-0-sigma.vercel.app/',
     poster: '/images/Events/posters/poster.png',
@@ -453,6 +455,8 @@ export const EVENTS: Event[] = [
       'A flagship ideathon hosted with Microsoft where students pitched real product ideas to industry experts. Attendees sharpened their problem framing, delivery, and presentation skills under professional mentorship.',
     tag: 'Ideathon',
     status: 'past',
+    date: '2025',
+    venue: 'Microsoft Office, Noida',
     poster: '/images/Events/posters/troubleshoot.jpg',
     registerUrl: 'https://reskilll.com/hack/troubleshoot',
     gradientFrom: '#8ff5ff',
@@ -465,6 +469,8 @@ export const EVENTS: Event[] = [
       'A high-energy Valorant tournament that brought competitive tech culture to campus. The event reinforced teamwork, strategy, and community spirit while celebrating the energy of student gaming culture.',
     tag: 'Gaming',
     status: 'past',
+    date: 'Mar 2025',
+    venue: 'JIMS Greater Noida',
     poster: '/images/Events/posters/hack-battle.jpg',
     gradientFrom: '#ac89ff',
     gradientTo: '#ff6b9b',
@@ -476,6 +482,8 @@ export const EVENTS: Event[] = [
       'Our flagship innovation festival where teams turned insights into solutions. Participants pitched creative technology concepts and received expert feedback, recognition, and growth opportunities.',
     tag: 'Ideathon',
     status: 'past',
+    date: '2024',
+    venue: 'JIMS Greater Noida',
     poster: '/images/Events/posters/ideautsav.jpg',
     gradientFrom: '#00fc40',
     gradientTo: '#8ff5ff',
@@ -487,6 +495,8 @@ export const EVENTS: Event[] = [
       'A design-driven build challenge where students created websites with bold themes and strong brand storytelling. Teams were evaluated on usability, visual polish, and creativity under tight timelines.',
     tag: 'Design',
     status: 'past',
+    date: '2024',
+    venue: 'JIMS Greater Noida',
     poster: '/images/Events/posters/brand-brawl.jpg',
     gradientFrom: '#ac89ff',
     gradientTo: '#8ff5ff',
@@ -498,6 +508,8 @@ export const EVENTS: Event[] = [
       'A strategic puzzle challenge that tested logic, teamwork, and problem solving. Participants decoded clues across multiple rounds, sharpening analytical thinking and rapid decision-making.',
     tag: 'Hunt',
     status: 'past',
+    date: '2024',
+    venue: 'JIMS Greater Noida',
     poster: '/images/Events/posters/cryptic-hunt.jpg',
     gradientFrom: '#ff6b9b',
     gradientTo: '#ac89ff',
@@ -509,6 +521,8 @@ export const EVENTS: Event[] = [
       'A campus adventure designed around suspense and clever challenges. Teams navigated hidden clues, collaborated under pressure, and competed for the final prize with sharp problem solving.',
     tag: 'Hunt',
     status: 'past',
+    date: '2019',
+    venue: 'JIMS Greater Noida',
     poster: '/images/Events/posters/treasure-hunt.jpg',
     gradientFrom: '#8ff5ff',
     gradientTo: '#ac89ff',
@@ -520,6 +534,8 @@ export const EVENTS: Event[] = [
       'CodeTrek 25 challenged participants with relay-style coding rounds. Teams collaborated to solve timed problems, balancing speed, clarity, and accuracy under event pressure.',
     tag: 'Coding',
     status: 'past',
+    date: '2025',
+    venue: 'JIMS Greater Noida',
     poster: '/images/Events/posters/relay-coding.jpg',
     gradientFrom: '#00fc40',
     gradientTo: '#ac89ff',
@@ -531,6 +547,8 @@ export const EVENTS: Event[] = [
       'A flagship coding competition where teams raced through real-time algorithmic challenges. The event highlighted technical skill, teamwork, and a strong drive to deliver polished solutions.',
     tag: 'Coding',
     status: 'past',
+    date: '2024',
+    venue: 'JIMS Greater Noida',
     poster: '/images/Events/posters/codetrek.jpg',
     gradientFrom: '#ac89ff',
     gradientTo: '#00fc40',
@@ -578,9 +596,10 @@ export const BLOGS: Blog[] = [
 
 // ── Stats ──────────────────────────────────────────────────────
 export const STATS: Stat[] = [
-  { value: 24, suffix: '', label: 'Members' },
-  { value: 5, suffix: '+', label: 'Events' },
-  { value: 10, suffix: '+', label: 'Industry Partners' },
+  { value: 7, suffix: '+ YRS', label: 'Active Since 2019' },
+  { value: 500, suffix: '+', label: 'Participants Reached' },
+  { value: 15, suffix: 'L+', label: 'Prize Pool Hosted (₹)' },
+  { value: 17, suffix: '+', label: 'Industry Partners' },
 ]
 
 // ── Timeline Milestones ────────────────────────────────────────

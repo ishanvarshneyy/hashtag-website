@@ -1,70 +1,111 @@
-import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
-import { BLOGS } from '../constants/data'
+import { ArrowRight, PenSquare } from 'lucide-react'
 import { Link } from 'react-router-dom'
-
-import AcertinityCard3D from "../components/visuals/AcertinityCard3D"
-
+import { BLOGS } from '../constants/data'
+import { WelcomeHashtagArtwork } from '../components/ui/BrandLogos'
 
 export default function Blogs(): JSX.Element {
-
-  const allPosts = BLOGS
-  const featuredPost = allPosts.find(p => p.featured) || allPosts[0]
-  const otherPosts = allPosts.filter(p => p.id !== featuredPost.id)
-
   return (
-    <div className="relative z-10 pt-20 bg-[#020617]">
-      {/* ── HERO ──────────────────────────────────────────────── */}
-      <section className="section px-6 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 blur-[150px] rounded-full -z-10 animate-pulse" />
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/10 blur-[130px] rounded-full -z-10" />
-
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-center md:text-left mb-12 md:mb-16"
-          >
-            <motion.span
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2 }}
-              className="pill pill-cyan mb-6 inline-flex"
-            >
-              The Hashtag Journal
-            </motion.span>
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-bold leading-[1.0] mb-6 tracking-tight">
-              Stories from the<br />
-              <span className="text-gradient">Frontier</span>
-            </h1>
-            <p className="text-text-muted text-base md:text-lg max-w-2xl font-body leading-relaxed opacity-70 mx-auto md:mx-0">
-              Technical deep-dives, community culture, and campus innovation.
-            </p>
-          </motion.div>
-
-          {/* Posts Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-20">
-            {allPosts.map((blog, idx) => (
-              <motion.div
-                key={blog.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1, duration: 0.8 }}
-                className="h-full flex justify-center"
-              >
-                <AcertinityCard3D
-                  id={blog.id}
-                  image={blog.coverImage}
-                  header={blog.title}
-                  readTime={blog.readTime}
-                  desc={blog.excerpt}
-                />
-              </motion.div>
-            ))}
-          </div>
+    <div className="w-full px-3 sm:px-6 py-5 sm:py-8 max-w-7xl mx-auto space-y-8">
+      {/* Hero */}
+      <section className="win95-window overflow-hidden">
+        <div className="win95-titlebar bg-tertiary text-[#111111]">
+          <span>THE_HASHTAG_JOURNAL.EXE</span>
+          <span>{BLOGS.length} ARTICLES</span>
         </div>
+        <div className="bg-[#FFFDF5] p-5 sm:p-10 text-center">
+          <span className="inline-block bg-secondary border-2 border-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase shadow-retro mb-3 sm:mb-4">
+            [ STORIES &amp; WRITE-UPS ]
+          </span>
+          <h1 className="font-hero text-4xl sm:text-6xl text-primary drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]">
+            THE HASHTAG JOURNAL
+          </h1>
+          <p className="mt-3 sm:mt-4 max-w-2xl mx-auto font-body text-[15px] sm:text-base bg-white text-[#111111] border-2 border-[#111111] px-4 sm:px-5 py-3 shadow-retro">
+            Technical deep-dives, community culture, event recaps, and campus innovation.
+          </p>
+        </div>
+      </section>
+
+      {/* Posts Grid */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
+        {BLOGS.map((blog, idx) => (
+          <article
+            key={blog.id}
+            className="win95-window bg-white flex flex-col justify-between overflow-hidden brutal-card"
+          >
+            <div>
+              <div className={`win95-titlebar ${idx % 2 === 0 ? 'bg-primary text-white' : 'bg-tertiary text-[#111111]'}`}>
+                <span>{blog.tag.toUpperCase()}</span>
+                <span>{blog.readTime}</span>
+              </div>
+
+              {blog.coverImage && (
+                <Link
+                  to={`/blogs/${blog.id}`}
+                  className="block border-b-2 border-[#111111] aspect-[16/10] overflow-hidden bg-[#111111]"
+                >
+                  {blog.id === 'welcome-to-hashtag' ? (
+                    <WelcomeHashtagArtwork />
+                  ) : (
+                    <img
+                      src={blog.coverImage}
+                      alt={blog.title}
+                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                </Link>
+              )}
+
+              <div className="p-6">
+                <span className="font-mono text-xs font-bold text-[#111111] uppercase">
+                  {blog.date}
+                </span>
+                <h2 className="font-pixel text-2xl text-[#111111] mt-1 mb-3 leading-snug">
+                  {blog.title}
+                </h2>
+                <p className="font-body text-[15px] text-[#111111] leading-relaxed">
+                  {blog.excerpt}
+                </p>
+              </div>
+            </div>
+
+            <div className="px-6 pb-6">
+              <Link to={`/blogs/${blog.id}`} className="btn-primary w-full py-2.5 text-xs">
+                READ STORY <ArrowRight size={14} />
+              </Link>
+            </div>
+          </article>
+        ))}
+
+        {/* More Coming Soon / Pitch a Story Card */}
+        <article className="md:col-span-2 win95-window bg-notebook overflow-hidden">
+          <div className="win95-titlebar bg-[#111111] text-secondary">
+            <span>COMING_SOON.TXT — EDITORIAL QUEUE</span>
+            <span>OPEN FOR SUBMISSIONS</span>
+          </div>
+          <div className="p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="space-y-1.5">
+              <span className="inline-block bg-secondary text-[#111111] border border-[#111111] px-2.5 py-0.5 font-mono text-xs font-bold">
+                MORE ARTICLES COMING SOON
+              </span>
+              <h2 className="font-pixel text-xl sm:text-2xl text-[#111111]">
+                GOT A TECH STORY OR EVENT RECAP TO SHARE?
+              </h2>
+              <p className="font-body text-[15px] text-[#111111] max-w-2xl">
+                Our Content &amp; Technical teams publish student tutorials, Hacktivate 2.0 breakdowns, and project spotlights. Pitch your article idea!
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('open-contact-modal'))}
+              className="btn-primary px-5 py-3 text-xs flex-shrink-0"
+            >
+              <PenSquare size={15} />
+              PITCH A STORY IDEA
+            </button>
+          </div>
+        </article>
       </section>
     </div>
   )

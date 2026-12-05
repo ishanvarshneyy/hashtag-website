@@ -1,0 +1,289 @@
+.event-entry {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .event-entry {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+    animation: event-entry-clear var(--entry-time, 760ms) step-end both;
+  }
+
+  .event-entry > span {
+    position: absolute;
+    inset: 0;
+  }
+
+  .event-detail[data-entering] .event-intro {
+    animation: event-scene-arrival 620ms var(--entry-ease, cubic-bezier(.16, 1, .3, 1)) 220ms backwards;
+    --scene-start: var(--entry-copy, translateY(1.2rem));
+  }
+
+  .event-detail[data-entering] .event-artwork {
+    animation: event-scene-arrival 720ms var(--entry-ease, cubic-bezier(.16, 1, .3, 1)) 195ms backwards;
+    --scene-start: var(--entry-art, translateY(1.5rem));
+  }
+
+  .event-detail[data-entering] .event-hero-art {
+    animation: event-poster-light 1s ease-out backwards;
+  }
+
+  /* Hacktivate: two opposing gold-lined doors. */
+  .event-detail[data-event-theme='hacktivate2'] {
+    --entry-time: 785ms;
+    --entry-copy: translateY(2rem);
+    --entry-art: scale(.85);
+  }
+
+  [data-event-theme='hacktivate2'] .event-entry span:nth-child(-n + 2) {
+    inset-inline-end: 50%;
+    background: repeating-linear-gradient(127deg, transparent 0 54px, #ffc44628 55px 56px, transparent 57px 78px), #21122f;
+    border-inline-end: 3px solid var(--event-accent);
+    animation: event-gate-open 760ms cubic-bezier(.7, .04, .25, 1) both;
+    --gate-direction: -1;
+  }
+
+  [data-event-theme='hacktivate2'] .event-entry span:nth-child(2) {
+    inset-inline: 50% 0;
+    border-inline-start: 3px solid var(--event-accent);
+    border-inline-end: 0;
+    --gate-direction: 1;
+  }
+
+  /* TroubleShoot: a scanner pulls a drafting sheet upward. */
+  .event-detail[data-event-theme='troubleshoot'] {
+    --entry-time: 850ms;
+    --entry-copy: translateY(-1rem);
+    --entry-art: translateY(.75rem) scale(.98);
+  }
+
+  [data-event-theme='troubleshoot'] .event-entry span:first-child {
+    background: linear-gradient(90deg, #424c482b 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(#424c482b 1px, transparent 1px) 0 0 / 28px 28px, #c4c9c2;
+    border-block-end: 3px solid var(--event-accent);
+    animation: event-draft-scan 810ms cubic-bezier(.63, .05, .24, 1) both;
+  }
+
+  /* Hack Battle: angled arena panels break apart. */
+  .event-detail[data-event-theme='hack-battle'] {
+    --entry-time: 680ms;
+    --entry-copy: translateX(-2.6rem) skewX(-3deg);
+    --entry-art: translateX(3rem);
+  }
+
+  [data-event-theme='hack-battle'] .event-entry span:nth-child(-n + 2) {
+    inset-inline: -8%;
+    background: repeating-linear-gradient(0deg, transparent 0 6px, #99f4d827 7px 8px), #25373a;
+    clip-path: polygon(0 0, 100% 0, 100% 37%, 0 66%);
+    animation: event-arena-cut 650ms cubic-bezier(.66, .02, .25, 1) both;
+    --arena-direction: -1;
+  }
+
+  [data-event-theme='hack-battle'] .event-entry span:nth-child(2) {
+    clip-path: polygon(0 65%, 100% 36%, 100% 100%, 0 100%);
+    background-color: #102124;
+    --arena-direction: 1;
+  }
+
+  /* IdeaUtsav: a soft radial bloom and two expanding rings. */
+  .event-detail[data-event-theme='ideautsav'] {
+    --entry-time: 980ms;
+    --entry-copy: scale(.94);
+    --entry-art: scale(.88) translateY(1.25rem);
+  }
+
+  [data-event-theme='ideautsav'] .event-entry span:first-child {
+    background: radial-gradient(circle at 50% 42%, #17495b, #081d25 68%);
+    animation: event-bloom-veil 740ms ease-out both;
+  }
+
+  [data-event-theme='ideautsav'] .event-entry span:nth-child(n + 2) {
+    inset: 42% auto auto 50%;
+    width: 30vmin;
+    aspect-ratio: 1;
+    border: 2px solid #6ed7ff91;
+    border-radius: 50%;
+    animation: event-bloom-ring 900ms ease-out both;
+  }
+
+  [data-event-theme='ideautsav'] .event-entry span:nth-child(3) {
+    animation-delay: 60ms;
+  }
+
+  /* Brand Brawl: a taped sheet peels off the paste-up board. */
+  .event-detail[data-event-theme='brand-brawl'] {
+    --entry-time: 815ms;
+    --entry-copy: translate(1.3rem, 1rem) rotate(2deg);
+    --entry-art: translate(-1.4rem, .75rem) rotate(-5deg);
+  }
+
+  [data-event-theme='brand-brawl'] .event-entry span:first-child {
+    inset: -12%;
+    transform-origin: right top;
+    background:
+      linear-gradient(9deg, transparent 0 57%, #dab75b 57% 62%, transparent 62%),
+      radial-gradient(#47686660 1px, transparent 1px) 0 0 / 9px 9px,
+      #d2c7a8;
+    box-shadow: -.7rem 1.1rem #092e31a6;
+    animation: event-paper-peel 790ms cubic-bezier(.68, .04, .22, 1) both;
+  }
+
+  /* Cryptic Hunt: separated channels resolve in sequence, without flashing. */
+  .event-detail[data-event-theme='cryptic-hunt'] {
+    --entry-time: 755ms;
+    --entry-copy: translateY(.4rem) scaleX(.94);
+    --entry-art: translateY(.6rem) scale(.94);
+  }
+
+  [data-event-theme='cryptic-hunt'] .event-entry span {
+    inset-block: 0 66%;
+    background: linear-gradient(90deg, #1b2546, #191321 75%);
+    border-block-end: 2px solid #9c6d98;
+    animation: event-code-strip 565ms cubic-bezier(.55, .03, .27, 1) both;
+    --strip-direction: 1;
+  }
+
+  [data-event-theme='cryptic-hunt'] .event-entry span:nth-child(2) {
+    inset-block: 33% 33%;
+    background: linear-gradient(90deg, #191321, #4c282b);
+    animation-delay: 70ms;
+    --strip-direction: -1;
+  }
+
+  [data-event-theme='cryptic-hunt'] .event-entry span:nth-child(3) {
+    inset-block: 65% 0;
+    animation-delay: 140ms;
+  }
+
+  /* Treasure Hunt: two terrain map folds swing open. */
+  .event-detail[data-event-theme='treasure-hunt'] {
+    --entry-time: 885ms;
+    --entry-copy: translateX(-.85rem) rotate(-2deg);
+    --entry-art: translateY(1.7rem) rotate(4deg);
+  }
+
+  [data-event-theme='treasure-hunt'] .event-entry span:nth-child(-n + 2) {
+    inset-inline-end: 50%;
+    transform-origin: left center;
+    background: repeating-radial-gradient(ellipse at 40% 24%, transparent 0 13px, #67452052 14px 15px, transparent 16px 33px), #c7a16b;
+    border-inline-end: 2px solid #775332;
+    animation: event-map-fold 850ms cubic-bezier(.67, .02, .28, 1) both;
+    --fold-direction: 1;
+  }
+
+  [data-event-theme='treasure-hunt'] .event-entry span:nth-child(2) {
+    inset-inline: 50% 0;
+    transform-origin: right center;
+    border-inline-start: 2px solid #775332;
+    border-inline-end: 0;
+    background-color: #d0ae79;
+    --fold-direction: -1;
+  }
+
+  /* Relay Coding: lanes follow a cyan streak across the screen. */
+  .event-detail[data-event-theme='relay-coding'] {
+    --entry-time: 690ms;
+    --entry-copy: translateX(-2.3rem);
+    --entry-art: translateX(-1.1rem) scale(.97);
+  }
+
+  [data-event-theme='relay-coding'] .event-entry span:nth-child(-n + 2) {
+    inset-block-end: 49%;
+    background: repeating-linear-gradient(0deg, transparent 0 59px, #88ebff35 60px 61px), #102642;
+    border-inline-start: .45rem solid #88ebff;
+    animation: event-lane-pass 530ms cubic-bezier(.66, .02, .32, .99) both;
+  }
+
+  [data-event-theme='relay-coding'] .event-entry span:nth-child(2) {
+    inset-block: 50% 0;
+    animation-delay: 115ms;
+    background-color: #153150;
+  }
+
+  /* CodeTrek: a blocky arcade wipe drops in deliberate steps. */
+  .event-detail[data-event-theme='codetrek'] {
+    --entry-time: 760ms;
+    --entry-ease: steps(6, end);
+    --entry-copy: translateY(.75rem) scale(.98);
+    --entry-art: translateY(.9rem) scale(.95);
+  }
+
+  [data-event-theme='codetrek'] .event-entry span:first-child {
+    inset-block-start: -54%;
+    background:
+      linear-gradient(90deg, #e4baff26 1px, transparent 1px) 0 0 / 8vmin 8vmin,
+      linear-gradient(#e4baff26 1px, transparent 1px) 0 0 / 8vmin 8vmin,
+      linear-gradient(#201336, #482176);
+    clip-path: polygon(0 30%, 13% 30%, 13% 24%, 29% 24%, 29% 18%, 46% 18%, 46% 12%, 63% 12%, 63% 6%, 83% 6%, 83% 0, 100% 0, 100% 100%, 0 100%);
+    animation: event-arcade-drop 690ms steps(9, end) both;
+  }
+
+  @keyframes event-entry-clear {
+    to { visibility: hidden; }
+  }
+
+  @keyframes event-scene-arrival {
+    from { opacity: 0; transform: var(--scene-start); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes event-poster-light {
+    from { opacity: 0; }
+    to { opacity: var(--art-opacity, .17); }
+  }
+
+  @keyframes event-gate-open {
+    0%, 13% { transform: translateX(0); }
+    100% { transform: translateX(calc(102% * var(--gate-direction))); }
+  }
+
+  @keyframes event-draft-scan {
+    0%, 10% { transform: translateY(0); }
+    100% { transform: translateY(-102%); }
+  }
+
+  @keyframes event-arena-cut {
+    0%, 10% { transform: translate(0); }
+    100% { transform: translate(calc(100% * var(--arena-direction)), calc(26% * var(--arena-direction))); }
+  }
+
+  @keyframes event-bloom-veil {
+    0%, 8% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes event-bloom-ring {
+    from { opacity: .7; transform: translate(-50%, -50%) scale(.3); }
+    to { opacity: 0; transform: translate(-50%, -50%) scale(7); }
+  }
+
+  @keyframes event-paper-peel {
+    0%, 10% { transform: translate(0) rotate(0); }
+    100% { transform: translate(43%, -98%) rotate(-13deg); }
+  }
+
+  @keyframes event-code-strip {
+    0%, 10% { transform: translateX(0); }
+    100% { transform: translateX(calc(101% * var(--strip-direction))); }
+  }
+
+  @keyframes event-map-fold {
+    0%, 10% { transform: perspective(1100px) rotateY(0); opacity: 1; }
+    75% { opacity: .96; }
+    100% { transform: perspective(1100px) rotateY(calc(95deg * var(--fold-direction))); opacity: 0; }
+  }
+
+  @keyframes event-lane-pass {
+    0%, 6% { transform: translateX(0); }
+    100% { transform: translateX(101%); }
+  }
+
+  @keyframes event-arcade-drop {
+    0%, 9% { transform: translateY(0); }
+    100% { transform: translateY(102%); }
+  }
+}

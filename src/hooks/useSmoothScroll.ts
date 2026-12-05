@@ -1,10 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
-import Lenis from 'lenis'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import type Lenis from 'lenis'
 
 // Detect touch-primary devices — on these we skip Lenis and use native scroll
 const isTouchDevice = () => {
@@ -21,15 +17,13 @@ export function useSmoothScroll(): void {
   const lenisRef = useRef<Lenis | null>(null)
 
   useEffect(() => {
-    // Only set scrollRestoration to manual if Lenis is active
-    // Otherwise keep it 'auto' so native scroll works as expected
     const isTouch = isTouchDevice()
 
     if (!isTouch && 'scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual'
     }
 
-    // Skip Lenis on touch/mobile — native scroll is better there
+    // Skip Lenis on touch/mobile — native scroll is smoother and avoids extra JS
     if (isTouch) {
       if ('scrollRestoration' in window.history) {
         window.history.scrollRestoration = 'auto'
@@ -37,76 +31,84 @@ export function useSmoothScroll(): void {
       return
     }
 
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.5,
-    })
+    let cancelled = false
+    let rafId = 0
+    let cleanupListeners: (() => void) | undefined
 
-    lenisRef.current = lenis
+    import('lenis').then(({ default: LenisCtor }) => {
+      if (cancelled) return
 
-    // Sync Lenis scroll updates with GSAP ScrollTrigger
-    lenis.on('scroll', () => {
-      ScrollTrigger.update()
-    })
+      const lenis = new LenisCtor({
+        duration: 1.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1.0,
+        touchMultiplier: 1.5,
+      })
 
-    // Align Lenis rendering cycles with GSAP ticker loop
-    const updateTicker = (time: number) => {
-      lenis.raf(time * 1000)
-    }
-    gsap.ticker.add(updateTicker)
-    gsap.ticker.lagSmoothing(0)
+      lenisRef.current = lenis
 
-    const handleClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement
-      const anchor = target.closest('a[href^="#"]') as HTMLAnchorElement | null
-      if (!anchor) return
-
-      e.preventDefault()
-      const id = anchor.getAttribute('href')?.slice(1)
-      if (!id) return
-
-      const element = document.getElementById(id)
-      if (!element) return
-
-      lenis.scrollTo(element, { offset: -50 })
-    }
-
-    const handleGalleryHijack = (event: Event) => {
-      const customEvent = event as CustomEvent<{ active?: boolean }>
-      const active = Boolean(customEvent.detail?.active)
-      if (active) {
-        lenis.stop()
-      } else {
-        lenis.start()
+      const raf = (time: number) => {
+        lenis.raf(time)
+        rafId = requestAnimationFrame(raf)
       }
-    }
+      rafId = requestAnimationFrame(raf)
 
-    const onRevealed = () => {
-      // Small delay to allow DOM to settle
-      setTimeout(() => lenis.resize(), 100)
-    }
+      const handleClick = (e: MouseEvent) => {
+        const target = e.target as HTMLElement
+        const anchor = target.closest('a[href^="#"]') as HTMLAnchorElement | null
+        if (!anchor) return
 
-    document.addEventListener('click', handleClick)
-    window.addEventListener('horizontal-gallery-hijack', handleGalleryHijack as EventListener)
-    window.addEventListener('site-revealed', onRevealed)
+        e.preventDefault()
+        const id = anchor.getAttribute('href')?.slice(1)
+        if (!id) return
+
+        const element = document.getElementById(id)
+        if (!element) return
+
+        lenis.scrollTo(element, { offset: -50 })
+      }
+
+      const handleGalleryHijack = (event: Event) => {
+        const customEvent = event as CustomEvent<{ active?: boolean }>
+        if (customEvent.detail?.active) {
+          lenis.stop()
+        } else {
+          lenis.start()
+        }
+      }
+
+      const onRevealed = () => {
+        setTimeout(() => lenis.resize(), 100)
+      }
+
+      document.addEventListener('click', handleClick)
+      window.addEventListener('horizontal-gallery-hijack', handleGalleryHijack as EventListener)
+      window.addEventListener('site-revealed', onRevealed)
+
+      cleanupListeners = () => {
+        document.removeEventListener('click', handleClick)
+        window.removeEventListener('horizontal-gallery-hijack', handleGalleryHijack as EventListener)
+        window.removeEventListener('site-revealed', onRevealed)
+        cancelAnimationFrame(rafId)
+        lenis.destroy()
+        lenisRef.current = null
+      }
+    })
 
     return () => {
-      document.removeEventListener('click', handleClick)
-      window.removeEventListener('horizontal-gallery-hijack', handleGalleryHijack as EventListener)
-      window.removeEventListener('site-revealed', onRevealed)
-      gsap.ticker.remove(updateTicker)
-      lenis.destroy()
-      lenisRef.current = null
+      cancelled = true
+      cleanupListeners?.()
     }
   }, [])
 
   // Reset scroll on route change
   useEffect(() => {
+    // Event sections are available after the lazy-loaded detail page mounts.
+    if (pathname.startsWith('/events/') && window.location.hash.startsWith('#event-')) return
+
     // If Lenis is active, use it to reset
     if (lenisRef.current) {
       lenisRef.current.stop()

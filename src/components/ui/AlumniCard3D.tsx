@@ -151,7 +151,7 @@ const AlumniCard: React.FC<AlumniCardProps> = ({ member }) => {
 
         {/* ── Info ── */}
         <div style={{ transform: 'translateZ(40px)' }} className="relative z-20 flex flex-col gap-1 sm:gap-2 md:gap-3">
-          <h3 className="text-sm min-[400px]:text-base sm:text-lg md:text-xl font-display font-bold text-white tracking-tight">
+          <h3 className="text-sm min-[400px]:text-base sm:text-lg md:text-xl font-pixel font-bold text-white tracking-tight">
             {name}
           </h3>
 

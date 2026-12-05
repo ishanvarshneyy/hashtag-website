@@ -1,315 +1,295 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useSpring } from 'framer-motion'
-import { TEAM, DEPARTMENTS } from '../constants/data'
-import TeamCard3D, { TeamMember } from '../components/ui/TeamCard3D'
+import { useState } from 'react'
+import { Search } from 'lucide-react'
+import { TEAM, DEPARTMENTS, TeamMember } from '../constants/data'
 
-const DEPT_ACCENTS: Record<string, { color: string; glow: string; tag: string }> = {
-  Leadership:   { color: '#60a5fa', glow: 'rgba(96,165,250,0.15)',  tag: 'bg-blue-500/10 text-blue-300' },
-  Technical:    { color: '#38bdf8', glow: 'rgba(56,189,248,0.15)',  tag: 'bg-sky-500/10 text-sky-300' },
-  Graphics:     { color: '#818cf8', glow: 'rgba(129,140,248,0.15)', tag: 'bg-indigo-500/10 text-indigo-300' },
-  Management:   { color: '#f472b6', glow: 'rgba(244,114,182,0.15)', tag: 'bg-pink-500/10 text-pink-300' },
-  Content:      { color: '#fbbf24', glow: 'rgba(251,191,36,0.15)',  tag: 'bg-yellow-500/10 text-yellow-300' },
-  Social:       { color: '#60a5fa', glow: 'rgba(96,165,250,0.15)',  tag: 'bg-blue-500/10 text-blue-300' },
-  'Social Media': { color: '#60a5fa', glow: 'rgba(96,165,250,0.15)', tag: 'bg-blue-500/10 text-blue-300' },
-  Member:       { color: '#94a3b8', glow: 'rgba(148,163,184,0.15)', tag: 'bg-slate-500/10 text-slate-300' },
+const GitHubIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+    <path d="M9 18c-4.51 2-5-2-7-2" />
+  </svg>
+)
+
+const LinkedInIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect width="4" height="12" x="2" y="9" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+)
+
+const InstagramIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+  </svg>
+)
+
+const DEPT_STYLES: Record<
+  string,
+  { surface: string; titleBg: string; badgeBg: string; ticker: string }
+> = {
+  Leadership: {
+    surface: 'bg-halftone-blue',
+    titleBg: 'bg-primary text-white',
+    badgeBg: 'bg-secondary text-[#111111]',
+    ticker: 'CORE • LEADERSHIP • HASHTAG',
+  },
+  Technical: {
+    surface: 'bg-halftone-red',
+    titleBg: 'bg-[#B80F0A] text-white',
+    badgeBg: 'bg-secondary text-[#111111]',
+    ticker: '24/7 • TECH • WEBSITE • TEAM',
+  },
+  Management: {
+    surface: 'bg-halftone-lime',
+    titleBg: 'bg-primary text-white',
+    badgeBg: 'bg-tertiary text-[#111111]',
+    ticker: '24/7 • MANAGEMENT • EVENTS • TEAM',
+  },
+  Graphics: {
+    surface: 'bg-halftone-pink',
+    titleBg: 'bg-tertiary text-[#111111]',
+    badgeBg: 'bg-secondary text-[#111111]',
+    ticker: '24/7 • GRAPHICS • LOCKEDIN • DESIGNS',
+  },
+  Content: {
+    surface: 'bg-notebook',
+    titleBg: 'bg-primary text-white',
+    badgeBg: 'bg-secondary text-[#111111]',
+    ticker: '24/7 • CONTENT • EDITORIAL • TEAM',
+  },
+  'Social Media': {
+    surface: 'bg-halftone-blue',
+    titleBg: 'bg-tertiary text-[#111111]',
+    badgeBg: 'bg-secondary text-[#111111]',
+    ticker: '24/7 • SOCIALS • OUTREACH • TEAM',
+  },
+  Member: {
+    surface: 'bg-notebook',
+    titleBg: 'bg-primary text-white',
+    badgeBg: 'bg-secondary text-[#111111]',
+    ticker: '24/7 • NEW • CREATIVE • MEMBERS',
+  },
 }
 
-function SpotlightCard({ children }: { children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null)
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = ref.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`)
-    el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`)
-  }
-
-  const handleMouseLeave = () => {
-    const el = ref.current
-    if (!el) return
-    el.style.setProperty('--mouse-x', '-999px')
-    el.style.setProperty('--mouse-y', '-999px')
-  }
+function MemberRetroCard({
+  member,
+  badgeBg,
+}: {
+  member: TeamMember
+  badgeBg: string
+}) {
+  const isLongName = member.name.length > 15
 
   return (
-    <div
-      ref={ref}
-      className="team-spotlight-card h-full w-full"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-    >
-      {children}
+    <div className="group bg-white border-2 border-[#111111] p-3 shadow-retro brutal-card flex flex-col justify-between">
+      <div>
+        {/* Portrait Frame with consistent head-and-shoulders crop & uniform blue duotone hover */}
+        <div className="relative aspect-square overflow-hidden border-2 border-[#111111] bg-[#E8E4D8] mb-3">
+          <img
+            src={member.avatarUrl}
+            alt={member.name}
+            className="w-full h-full object-cover object-[50%_18%] grayscale-[15%] contrast-[1.04] transition-all duration-150 group-hover:grayscale-0 group-hover:contrast-110"
+            loading="lazy"
+            decoding="async"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-primary/25 mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none"
+          />
+          {member.isLeader && (
+            <span className="absolute top-2 left-2 bg-secondary text-[#111111] border-2 border-[#111111] px-2 py-0.5 font-pixel text-xs font-bold shadow-retro">
+              ★ LEAD
+            </span>
+          )}
+        </div>
+
+        {/* Pixel Nameplate (no clipping on long names) */}
+        <div className={`${badgeBg} border-2 border-[#111111] px-2.5 py-1.5 mb-2`}>
+          <h3 className={`font-pixel leading-snug break-words ${isLongName ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'}`}>
+            {member.name}
+          </h3>
+        </div>
+
+        <p className="font-mono text-xs font-bold uppercase text-[#111111] mb-3">
+          [ {member.title} ]
+        </p>
+      </div>
+
+      {/* Social Links */}
+      <div className="flex items-center gap-2 pt-2 border-t-2 border-[#111111]/20">
+        {member.social.github && (
+          <a
+            href={member.social.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${member.name} GitHub`}
+            className="win95-btn p-1.5"
+          >
+            <GitHubIcon />
+          </a>
+        )}
+        {member.social.linkedin && (
+          <a
+            href={member.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${member.name} LinkedIn`}
+            className="win95-btn p-1.5"
+          >
+            <LinkedInIcon />
+          </a>
+        )}
+        {member.social.instagram && (
+          <a
+            href={member.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${member.name} Instagram`}
+            className="win95-btn p-1.5"
+          >
+            <InstagramIcon />
+          </a>
+        )}
+      </div>
     </div>
   )
 }
 
-function useResponsiveColumns() {
-  const [cols, setCols] = useState(4);
-  
-  useEffect(() => {
-    const check = () => {
-      const w = window.innerWidth;
-      if (w < 640) setCols(1);
-      else if (w < 1024) setCols(2);
-      else if (w < 1280) setCols(3);
-      else setCols(4);
-    };
-    check(); // Initial
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, []);
-  
-  return cols;
-}
-
-type NodeType = 'header' | 'member';
-interface TimelineNode {
-  type: NodeType;
-  id: string;
-  data: string | TeamMember;
-  dept: string;
-  y: number;
-  colPercent: number;
-}
-
 export default function Team(): JSX.Element {
-  const cols = useResponsiveColumns();
-  const activeDepartments = DEPARTMENTS.filter(d => d !== 'All')
+  const [selectedDept, setSelectedDept] = useState<string>('All')
+  const [query, setQuery] = useState<string>('')
+  const normalizedQuery = query.trim().toLowerCase()
 
-  // Layout Constants — smaller on mobile
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 640
-  const DEPARTMENT_GAP = isMobile ? 300 : 500;
-  const HEADER_TO_CARDS_GAP = isMobile ? 200 : 280;
-  const ROW_HEIGHT = isMobile ? 340 : 440; 
+  const activeDepartments = DEPARTMENTS.filter((d) => d !== 'All').filter(
+    (d) => selectedDept === 'All' || d === selectedDept
+  )
 
-  // Generate Timeline Nodes
-  const timelineNodes: TimelineNode[] = [];
-  let currentY = 0;
-
-  activeDepartments.forEach((dept, index) => {
-    const members = TEAM.filter(m => m.department === dept);
-    if (members.length === 0) return;
-    
-    // Add large gap before a new department header
-    if (index === 0) {
-      currentY += 150;
-    } else {
-      currentY += DEPARTMENT_GAP;
-    }
-    
-    timelineNodes.push({ 
-      type: 'header', 
-      id: `header-${dept}`, 
-      data: dept, 
-      dept, 
-      y: currentY, 
-      colPercent: 50 
-    });
-    
-    let direction: 'ltr' | 'rtl' = 'ltr';
-    
-    // Chunk members into rows
-    for (let i = 0; i < members.length; i += cols) {
-      if (i === 0) {
-        currentY += HEADER_TO_CARDS_GAP;
-      } else {
-        currentY += ROW_HEIGHT;
-      }
-      
-      const chunk = members.slice(i, i + cols);
-      
-      chunk.forEach((m, chunkIdx) => {
-        // Center the chunk if it has fewer cards than `cols`
-        const colWidth = 100 / cols;
-        const chunkTotalWidth = chunk.length * colWidth;
-        const offsetX = (100 - chunkTotalWidth) / 2;
-
-        // If RTL, visually place the first item in the chunk on the far right of the centered block.
-        const visualColIndex = direction === 'ltr' ? chunkIdx : (chunk.length - 1) - chunkIdx;
-        const colPercent = offsetX + (visualColIndex * colWidth) + (colWidth / 2);
-        
-        // Organic up/down stagger based on column index
-        const staggerAmount = 50;
-        const yOffset = (visualColIndex % 2 === 0) ? -staggerAmount : staggerAmount;
-        
-        timelineNodes.push({ 
-          type: 'member', 
-          id: m.id || m.name, 
-          data: m, 
-          dept, 
-          y: currentY + yOffset, 
-          colPercent 
-        });
-      });
-      
-      direction = direction === 'ltr' ? 'rtl' : 'ltr';
-    }
-  });
-
-  const totalHeight = currentY + ROW_HEIGHT / 2;
-  const VIEWBOX_WIDTH = 1000;
-
-  // Generate SVG Path
-  let svgPath = `M 500 0`;
-  let prevX = 500;
-  let prevY = 0;
-
-  timelineNodes.forEach((node) => {
-    const y = node.y;
-    const x = node.colPercent * 10; // Convert percentage to viewBox 1000 base
-    
-    // Draw a smooth bezier curve for EVERY node.
-    // This creates the beautiful wavy sine-wave effect between staggered cards in the same row,
-    // and the sweeping vertical drops between rows.
-    const midY = prevY + (y - prevY) / 2;
-    svgPath += ` C ${prevX} ${midY}, ${x} ${midY}, ${x} ${y}`;
-    
-    prevX = x;
-    prevY = y;
-  });
-  svgPath += ` L ${prevX} ${totalHeight}`; 
-
-  // Scroll Progress
-  const containerRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  });
-  
-  const smoothProgress = useSpring(scrollYProgress, { stiffness: 50, damping: 20 });
+  const hasAnyMatches = activeDepartments.some((dept) =>
+    TEAM.some(
+      (m) =>
+        m.department === dept &&
+        (!normalizedQuery ||
+          m.name.toLowerCase().includes(normalizedQuery) ||
+          m.title.toLowerCase().includes(normalizedQuery))
+    )
+  )
 
   return (
-    <div className="min-h-screen pt-28 pb-24 px-4 sm:px-6 relative overflow-hidden">
-      {/* Deep Nebula Background */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-40">
-        <div className="absolute top-0 left-0 w-full h-[500px] bg-primary/10 blur-[150px] rounded-full mix-blend-screen" />
-        <div className="absolute top-1/3 right-0 w-[800px] h-[600px] bg-secondary/10 blur-[150px] rounded-full mix-blend-screen" />
-        <div className="absolute bottom-0 left-1/4 w-[600px] h-[400px] bg-tertiary/10 blur-[120px] rounded-full mix-blend-screen" />
-      </div>
-
-      <div className="max-w-7xl mx-auto relative z-10">
-
-        {/* ── Header ─────────────────────────────────────────── */}
-        <div className="mb-12 px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <span
-              className="pill pill-cyan inline-block mb-6"
-              style={{ borderColor: 'rgba(56,189,248,0.3)' }}
-            >
-              THE CREW
-            </span>
-            <div className="flex flex-col gap-6 items-center">
-              <h1 className="text-4xl sm:text-5xl md:text-7xl font-display font-bold leading-tight">
-                People Who<br />
-                <span className="text-gradient">Make It Happen</span>
-              </h1>
-              <p className="text-text-muted max-w-md text-base md:text-lg font-body leading-relaxed">
-                Explore our cosmic grid. Every member is a star powering this society, connected by a single vision.
-              </p>
-            </div>
-          </motion.div>
+    <div className="w-full px-3 sm:px-6 py-5 sm:py-8 max-w-7xl mx-auto space-y-8">
+      {/* ── Hero Banner (Calm Cream with Coloured Title Bar) ── */}
+      <section className="win95-window overflow-hidden">
+        <div className="win95-titlebar bg-primary">
+          <span>MEET_THE_TEAM.EXE — DIRECTORY</span>
+          <span>{TEAM.length} MEMBERS</span>
+        </div>
+        <div className="bg-[#FFFDF5] p-5 sm:p-10 text-center border-b-2 border-[#111111]">
+          <span className="inline-block bg-secondary border-2 border-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase shadow-retro mb-3 sm:mb-4">
+            [ HASHTAG CORE &amp; LEADS ]
+          </span>
+          <h1 className="font-hero text-4xl sm:text-6xl text-primary drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]">
+            MEET THE TEAM
+          </h1>
+          <p className="mt-3 sm:mt-4 max-w-2xl mx-auto font-body text-[15px] sm:text-base text-[#111111] bg-white border-2 border-[#111111] px-4 py-3 shadow-retro">
+            The builders, designers, organizers, and storytellers powering Hashtag Official at JIMS Greater Noida.
+          </p>
         </div>
 
-        {/* ── Snake Grid Area ────────────────────────────── */}
-        <div 
-          ref={containerRef}
-          className="relative w-full mx-auto" 
-          style={{ height: `${totalHeight}px` }}
-        >
-          {/* Background SVGs */}
-          <div className="absolute inset-0 pointer-events-none z-0">
-            <svg 
-              width="100%" 
-              height="100%" 
-              viewBox={`0 0 ${VIEWBOX_WIDTH} ${totalHeight}`} 
-              preserveAspectRatio="none"
-              className="overflow-visible"
-            >
-              {/* Faint background track */}
-              <path 
-                d={svgPath}
-                fill="none"
-                stroke="rgba(255,255,255,0.03)"
-                strokeWidth="4"
-              />
-
-              {/* Fake Glow (fast) instead of feGaussianBlur (slow) */}
-              <motion.path 
-                d={svgPath}
-                fill="none"
-                stroke="#60a5fa"
-                strokeWidth="14"
-                strokeOpacity="0.2"
-                style={{ pathLength: smoothProgress }}
-              />
-              
-              {/* Sharp inner core of the thread */}
-              <motion.path 
-                d={svgPath}
-                fill="none"
-                stroke="#60a5fa"
-                strokeWidth="3"
-                style={{ pathLength: smoothProgress }}
-              />
-            </svg>
+        {/* Search + Folder-Tab Department Filter */}
+        <div className="bg-[#D4D0C8] p-3 sm:p-4 space-y-3">
+          <div className="max-w-md mx-auto relative">
+            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#111111]" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search members by name or role..."
+              aria-label="Search team members"
+              className="w-full bg-white border-2 border-[#111111] pl-9 pr-3 py-2 font-mono text-xs sm:text-sm text-[#111111] shadow-win95-in outline-none focus:border-primary"
+            />
           </div>
-
-          {/* Placed Nodes */}
-          {timelineNodes.map((node) => {
-            const accentColor = DEPT_ACCENTS[node.dept]?.color ?? '#60a5fa';
-
-            return (
-              <div 
-                key={node.id}
-                className="absolute z-10 w-full px-4"
-                style={{ 
-                  top: `${node.y}px`, 
-                  left: `${node.colPercent}%`, 
-                  transform: 'translate(-50%, -50%)',
-                  maxWidth: cols === 1 ? '280px' : '320px',
-                }}
-              >
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, margin: "-100px" }}
-                  transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {DEPARTMENTS.map((dept) => {
+              const active = selectedDept === dept
+              return (
+                <button
+                  key={dept}
+                  onClick={() => setSelectedDept(dept)}
+                  className={`px-3 py-1.5 font-pixel text-xs uppercase border-2 border-[#111111] transition-all cursor-pointer ${
+                    active
+                      ? 'bg-secondary text-[#111111] shadow-retro -translate-y-0.5'
+                      : 'bg-white text-[#111111] hover:bg-[#F5F0DC]'
+                  }`}
                 >
-                  {node.type === 'header' ? (
-                    <div className="flex flex-col items-center justify-center text-center">
-                      <div className="w-4 h-4 rounded-full bg-white mb-4 relative z-20" style={{ boxShadow: `0 0 20px ${accentColor}` }}>
-                        <div className="absolute inset-0 rounded-full animate-ping opacity-50" style={{ background: accentColor }} />
-                      </div>
-                      <h2 
-                        className="text-base sm:text-xl md:text-3xl font-mono uppercase tracking-[0.2em] sm:tracking-[0.3em] font-bold bg-black/50 backdrop-blur-md px-4 sm:px-6 py-2 sm:py-3 rounded-2xl border border-white/10"
-                        style={{ color: accentColor, textShadow: `0 0 15px ${accentColor}80` }}
-                      >
-                        {node.data as string}
-                      </h2>
-                    </div>
-                  ) : (
-                    <div className="relative group w-full">
-                      {/* Node connection dot behind the card */}
-                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black border-2 z-[-1]" style={{ borderColor: accentColor, boxShadow: `0 0 30px ${accentColor}` }} />
-                      
-                      <SpotlightCard>
-                        <TeamCard3D
-                          member={node.data as TeamMember}
-                          accentColor={accentColor}
-                        />
-                      </SpotlightCard>
-                    </div>
-                  )}
-                </motion.div>
-              </div>
-            )
-          })}
+                  {dept}
+                </button>
+              )
+            })}
+          </div>
         </div>
+      </section>
+
+      {/* ── Department Windows ── */}
+      <div className="space-y-12">
+        {activeDepartments.map((dept) => {
+          const members = TEAM.filter(
+            (m) =>
+              m.department === dept &&
+              (!normalizedQuery ||
+                m.name.toLowerCase().includes(normalizedQuery) ||
+                m.title.toLowerCase().includes(normalizedQuery))
+          )
+          if (members.length === 0) return null
+          const style = DEPT_STYLES[dept] || DEPT_STYLES.Member
+
+          return (
+            <section key={dept} className="win95-window overflow-hidden">
+              {/* IE Window Title Bar */}
+              <div className={`win95-titlebar ${style.titleBg}`}>
+                <span>{dept.toUpperCase()} TEAM — Microsoft Internet Explorer</span>
+                <span className="font-mono text-xs">{members.length} FILES</span>
+              </div>
+
+              {/* Ticker Sub-bar */}
+              <div className="bg-secondary border-b-2 border-[#111111] px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-[#111111] flex items-center justify-between">
+                <span>{style.ticker}</span>
+                <span className="hidden sm:inline">http://www.{dept.replace(/\s+/g, '').toUpperCase()}.com/gallery/</span>
+              </div>
+
+              {/* Members Grid */}
+              <div className={`${style.surface} p-4 sm:p-6 lg:p-8`}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                  {members.map((member) => (
+                    <MemberRetroCard
+                      key={member.id || member.name}
+                      member={member}
+                      badgeBg={style.badgeBg}
+                    />
+                  ))}
+                </div>
+              </div>
+            </section>
+          )
+        })}
+        {!hasAnyMatches && (
+          <div className="win95-window bg-white p-8 text-center max-w-md mx-auto">
+            <h2 className="font-pixel text-lg text-[#111111] mb-2">NO TEAM MEMBERS FOUND</h2>
+            <p className="font-body text-[15px] text-[#111111] mb-4">
+              Try a different search term or reset the division filter.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('')
+                setSelectedDept('All')
+              }}
+              className="btn-primary px-4 py-2 text-xs"
+            >
+              RESET FILTERS
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )
