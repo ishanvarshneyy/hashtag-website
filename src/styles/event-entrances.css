@@ -287,3 +287,114 @@
     100% { transform: translateY(102%); }
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .event-detail[data-event-theme='brand-brawl-2'] { --entry-time: 740ms; --entry-copy: translateX(-2rem); --entry-art: scale(.82); }
+  [data-event-theme='brand-brawl-2'] .event-entry span {
+    background: #252951;
+    inset: 0 0 0 42%;
+    clip-path: polygon(43% 0, 100% 0, 100% 100%, 38% 100%, 0 49%);
+    animation: event-prism 670ms cubic-bezier(.7,.03,.2,1) both;
+    --prism-side: 1;
+  }
+  [data-event-theme='brand-brawl-2'] .event-entry span:nth-child(2) {
+    inset: 0 42% 0 0;
+    background: #10132b;
+    clip-path: polygon(0 0, 65% 0, 100% 50%, 65% 100%, 0 100%);
+    --prism-side: -1;
+  }
+  [data-event-theme='brand-brawl-2'] .event-entry span:nth-child(3) {
+    inset: 0;
+    background: #766ad5;
+    clip-path: polygon(50% 0, 67% 50%, 50% 100%, 33% 50%);
+    animation-name: event-prism-core;
+  }
+
+  .event-detail[data-event-theme='wizards-quest'] { --entry-time: 900ms; --entry-copy: scale(.95); --entry-art: translateY(1.4rem) scale(.93); }
+  [data-event-theme='wizards-quest'] .event-entry span:first-child {
+    background: #29160e;
+    animation: event-torch-iris 870ms cubic-bezier(.66,.04,.2,1) both;
+  }
+  [data-event-theme='wizards-quest'] .event-entry span:nth-child(2) {
+    inset: 41% auto auto 50%;
+    width: 23vmin;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid var(--event-accent);
+    animation: event-bloom-ring 710ms ease-out both;
+  }
+
+  .event-detail[data-event-theme='prompt-a-thon'] { --entry-time: 805ms; --entry-copy: translateY(-1.2rem); --entry-art: translate(1.4rem,.9rem) rotate(7deg); }
+  [data-event-theme='prompt-a-thon'] .event-entry span:first-child {
+    background: repeating-radial-gradient(ellipse at 80% 20%, transparent 0 28px, #5b428b4a 29px 30px), #d6c1f4;
+    animation: event-orbit-sweep 780ms cubic-bezier(.65,.01,.24,1) both;
+  }
+  [data-event-theme='prompt-a-thon'] .event-entry span:nth-child(2) {
+    inset: auto -20% -32% auto;
+    width: 72vmax;
+    aspect-ratio: 1;
+    background: #a688d3;
+    border: 2px solid #5e408e;
+    border-radius: 50%;
+    animation: event-orbit-disc 700ms cubic-bezier(.6,.02,.2,1) both;
+  }
+
+  .event-detail[data-event-theme='byteverse'] { --entry-time: 720ms; --entry-copy: scaleX(.95) translateX(-1.5rem); --entry-art: scale(.86); }
+  [data-event-theme='byteverse'] .event-entry span {
+    background: #262427;
+    clip-path: polygon(0 0, 100% 0, 50% 55%, 0 100%);
+    animation: event-facet 670ms cubic-bezier(.65,.03,.25,1) both;
+    --facet-x: -100%;
+    --facet-y: -32%;
+  }
+  [data-event-theme='byteverse'] .event-entry span:nth-child(2) {
+    background: #363038;
+    clip-path: polygon(100% 0, 100% 100%, 50% 55%);
+    --facet-x: 101%;
+    --facet-y: 0%;
+  }
+  [data-event-theme='byteverse'] .event-entry span:nth-child(3) {
+    background: #423824;
+    clip-path: polygon(0 100%, 50% 55%, 100% 100%);
+    --facet-x: 0%;
+    --facet-y: 100%;
+  }
+
+  .event-detail[data-event-theme='hacktivate-1'] { --entry-time: 740ms; --entry-copy: translateY(.95rem); --entry-art: translateX(-2.6rem); }
+  [data-event-theme='hacktivate-1'] .event-entry span:nth-child(-n+2) {
+    inset-inline-end: 50%;
+    background: linear-gradient(#ffd64e20 1px, transparent 1px) 0 0 / 22px 22px, #14275d;
+    border-bottom: 2px solid var(--event-accent);
+    animation: event-board-slide 690ms steps(10, jump-end) both;
+    --board-shift: -101%;
+  }
+  [data-event-theme='hacktivate-1'] .event-entry span:nth-child(2) {
+    inset-inline: 50% 0;
+    background-color: #1b3771;
+    border: 0;
+    border-top: 2px solid var(--event-accent);
+    --board-shift: 101%;
+  }
+
+  .event-route-curtain .event-entry--close {
+    z-index: 99995;
+    animation: none;
+  }
+  .event-route-curtain .event-entry--close > span {
+    animation-direction: reverse;
+    animation-duration: var(--curtain-time);
+    animation-delay: 0ms;
+  }
+  .event-route-curtain[data-leaving] .event-entry--close > span {
+    animation-timing-function: cubic-bezier(.56,.06,.84,.6);
+  }
+  @keyframes event-prism { to { transform: translateX(calc(var(--prism-side) * 105%)); } }
+  @keyframes event-prism-core { to { transform: scale(.05) rotate(45deg); opacity: 0; } }
+  @keyframes event-torch-iris {
+    0%, 8% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% 41%, 50% 41%, 50% 41%, 50% 41%, 50% 41%, 50% 41%, 0 0); }
+    100% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% -110%, 150% 20%, 150% 120%, -50% 120%, -50% 20%, 50% -110%, 0 0); }
+  }
+  @keyframes event-orbit-sweep { to { transform: translate(95%, -64%) rotate(24deg); } }
+  @keyframes event-orbit-disc { to { transform: translate(45%, 95%) rotate(22deg); } }
+  @keyframes event-facet { to { transform: translate(var(--facet-x), var(--facet-y)); } }
+  @keyframes event-board-slide { to { transform: translateY(var(--board-shift)); } }
+}

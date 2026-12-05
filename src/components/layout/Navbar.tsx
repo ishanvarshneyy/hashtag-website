@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react'
-import { NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { NavLink, useLocation, useMatch, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Menu, Mail, Send, CheckCircle, AlertCircle, Globe, ArrowRight, UserPlus, Terminal } from 'lucide-react'
 import { Win95WindowControls } from '../ui/Win95Controls'
@@ -253,6 +253,7 @@ export default function Navbar(): JSX.Element {
   const [terminalOpen, setTerminalOpen] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
+  const isBlogTheme = Boolean(useMatch('/blogs/:id'))
   const canonicalUrl = `http://www.HASHTAG.com${location.pathname === '/' ? '/' : `${location.pathname}/`}`
   const [addressInput, setAddressInput] = useState(canonicalUrl)
   const [addressOpen, setAddressOpen] = useState(false)
@@ -411,9 +412,19 @@ export default function Navbar(): JSX.Element {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-[100] border-b-2 border-[#111111] bg-[#D4D0C8] text-[#111111] shadow-retro">
+      <header
+        className={`fixed top-0 left-0 right-0 z-[100] border-b-2 shadow-retro transition-colors duration-300 ${
+          isBlogTheme ? '' : 'border-[#111111] bg-[#D4D0C8] text-[#111111]'
+        }`}
+        style={isBlogTheme ? { backgroundColor: 'var(--event-bg)', color: 'var(--event-ink)', borderColor: 'var(--event-accent)' } : undefined}
+      >
         {/* 1. Menu + Navigation Bar */}
-        <div className="px-3 sm:px-6 py-1.5 flex items-center justify-between gap-2 md:border-b-2 border-[#111111] bg-[#D4D0C8]">
+        <div
+          className={`px-3 sm:px-6 py-1.5 flex items-center justify-between gap-2 md:border-b-2 transition-colors duration-300 ${
+            isBlogTheme ? '' : 'border-[#111111] bg-[#D4D0C8]'
+          }`}
+          style={isBlogTheme ? { backgroundColor: 'var(--event-bg)', color: 'var(--event-ink)', borderColor: 'var(--event-accent)' } : undefined}
+        >
           <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0 min-w-0">
             <NavLink to="/" className="flex items-center gap-2 group flex-shrink-0" aria-label="Home">
               <div className="bg-[#111111] border-2 border-[#111111] px-2 sm:px-2.5 py-1 shadow-retro flex items-center gap-1.5 sm:gap-2 hover:bg-primary transition-colors whitespace-nowrap">
@@ -442,11 +453,22 @@ export default function Navbar(): JSX.Element {
                 key={path}
                 to={path}
                 end={path === '/'}
+                style={({ isActive }) =>
+                  isBlogTheme && isActive
+                    ? { backgroundColor: 'var(--event-accent)', color: 'var(--event-on-accent)', borderColor: '#111111' }
+                    : isBlogTheme
+                      ? { color: 'var(--event-ink)' }
+                      : undefined
+                }
                 className={({ isActive }) =>
                   `px-2.5 xl:px-3 py-1.5 font-pixel text-xs uppercase border-2 whitespace-nowrap transition-all duration-150 ${
                     isActive
-                      ? 'bg-secondary text-[#111111] border-[#111111] shadow-retro font-bold'
-                      : 'bg-[#D4D0C8] text-[#111111] border-transparent hover:border-[#111111] hover:bg-white'
+                      ? isBlogTheme
+                        ? 'shadow-retro font-bold'
+                        : 'bg-secondary text-[#111111] border-[#111111] shadow-retro font-bold'
+                      : isBlogTheme
+                        ? 'bg-transparent border-transparent hover:border-[var(--event-accent)] hover:bg-[var(--event-panel)]'
+                        : 'bg-[#D4D0C8] text-[#111111] border-transparent hover:border-[#111111] hover:bg-white'
                   }`
                 }
               >
@@ -491,9 +513,16 @@ export default function Navbar(): JSX.Element {
         <form
           ref={addressBoxRef}
           onSubmit={handleAddressSubmit}
-          className="hidden md:flex relative px-3 sm:px-6 py-1 items-center gap-2 bg-[#D4D0C8] text-[#111111] text-xs font-mono"
+          className={`hidden md:flex relative px-3 sm:px-6 py-1 items-center gap-2 text-xs font-mono transition-colors duration-300 ${
+            isBlogTheme ? '' : 'bg-[#D4D0C8] text-[#111111]'
+          }`}
+          style={isBlogTheme ? { backgroundColor: 'var(--event-panel)', color: 'var(--event-ink)' } : undefined}
         >
-          <label htmlFor="ie-address-bar" className="text-[#111111] font-bold hidden sm:inline cursor-pointer">
+          <label
+            htmlFor="ie-address-bar"
+            className={`font-bold hidden sm:inline cursor-pointer ${isBlogTheme ? '' : 'text-[#111111]'}`}
+            style={isBlogTheme ? { color: 'var(--event-ink)' } : undefined}
+          >
             Address
           </label>
           <div className="relative flex-1 min-w-0">

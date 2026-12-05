@@ -1,10 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigationType, useParams } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { ArrowDown, ArrowLeft, ArrowUpRight, Calendar, Clock, Globe, MapPin, Target, Trophy, Users } from 'lucide-react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { ArrowDown, ArrowLeft, ArrowUpRight, Calendar, Clock, Globe, Image, MapPin, Target, Trophy, Users } from 'lucide-react'
 import { EVENTS } from '../constants/data'
 import EventProgram from '../components/ui/EventProgram'
-import EventImmersiveBackdrop from '../components/events/EventImmersiveBackdrop'
+import { EventGallery } from '../components/events/EventGallery'
+import { getEventArtwork } from '../components/events/eventArtwork'
+import { EditorialImage, getEditorialPreview } from '../components/ui/EditorialImage'
+import { isPlainLinkClick, useEventTransition } from '../components/events/EventTransitionContext'
+import { useEditorialHistory } from '../hooks/useEditorialHistory'
 import { getEventExperience } from '../components/events/eventMeta'
 import '../styles/event-themes.css'
 import '../styles/event-experience.css'
@@ -12,28 +15,20 @@ import '../styles/event-entrances.css'
 
 export default function EventDetail(): JSX.Element {
   const { id } = useParams<{ id: string }>()
-  const { pathname, search, hash } = useLocation()
-  const navigationType = useNavigationType()
+  const { pathname, search, hash, state } = useLocation()
   const event = EVENTS.find((entry) => entry.id === id)
   const [playEntrance] = useState(() => !hash)
   const titleRef = useRef<HTMLHeadingElement>(null)
+  const { navigateEvent } = useEventTransition()
+  useEditorialHistory(titleRef)
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [id])
+  useEffect(() => { void import('./Events') }, [])
 
-  useEffect(() => {
-    if (!hash && navigationType === 'PUSH') titleRef.current?.focus({ preventScroll: true })
-  }, [hash, navigationType])
-
-  useEffect(() => {
-    if (!hash.startsWith('#event-')) return
-    const section = document.getElementById(hash.slice(1))
-    if (!section || document.activeElement === section) return
-
-    section.scrollIntoView({ block: 'start' })
-    section.focus({ preventScroll: true })
-  }, [event, hash])
+  function exit(e: MouseEvent<HTMLAnchorElement>) {
+    if (!event || !isPlainLinkClick(e)) return
+    e.preventDefault()
+    navigateEvent(event.id, 'leave', state?.archiveIndex)
+  }
 
   if (!event) {
     return (
@@ -47,6 +42,7 @@ export default function EventDetail(): JSX.Element {
   }
 
   const exp = getEventExperience(event.id)
+  const artwork = getEventArtwork(event.id, event.title, event.poster)
 
   const facts = [
     { label: 'Duration', value: event.duration, Icon: Clock },
@@ -57,8 +53,10 @@ export default function EventDetail(): JSX.Element {
 
   const sections = [
     { id: 'event-tracks', label: 'Tracks', Icon: Target, visible: Boolean(event.tracks?.length) },
+    { id: 'event-winners', label: 'Winners', Icon: Trophy, visible: Boolean(event.winners?.length) },
     { id: 'event-prizes', label: 'Prizes', Icon: Trophy, visible: Boolean(event.prizes?.length) },
     { id: 'event-timeline', label: 'Timeline', Icon: Calendar, visible: Boolean(event.timeline?.length) },
+    { id: 'event-gallery', label: 'Gallery', Icon: Image, visible: Boolean(artwork.length) },
     { id: 'event-eligibility', label: 'Eligibility', Icon: Users, visible: Boolean(event.eligibility) },
   ].filter(({ visible }) => visible)
 
@@ -69,19 +67,18 @@ export default function EventDetail(): JSX.Element {
       data-entering={playEntrance || undefined}
       aria-labelledby="event-title"
     >
-      <EventImmersiveBackdrop eventId={event.id} />
       {playEntrance && <div className="event-entry" aria-hidden="true"><span /><span /><span /></div>}
 
       <div className="event-toolbar">
         <div className="event-inner event-masthead">
-          <Link to="/events" className="event-back">
+          <Link to="/events" className="event-back" onClick={exit}>
             <ArrowLeft size={16} aria-hidden="true" /> Back to events
           </Link>
           <span className="hidden sm:inline-block font-mono text-[11px] tracking-[0.16em] uppercase opacity-80">
             {exp.modeCode}
           </span>
           <span className="event-status">
-            {event.status === 'past' ? `Completed · ${exp.hudStatus}` : `Upcoming · ${exp.hudStatus}`}
+            {event.status === 'past' ? 'Completed' : 'Upcoming'}
           </span>
         </div>
       </div>
@@ -91,19 +88,14 @@ export default function EventDetail(): JSX.Element {
           <div
             className="event-hero-art"
             aria-hidden="true"
-            style={{ backgroundImage: `url("${event.poster}")` }}
+            style={{ backgroundImage: `url("${getEditorialPreview(event.poster)}")` }}
           />
         )}
         <div className="event-inner">
           <div className={event.poster ? 'event-hero-grid' : 'event-hero-grid event-hero-grid--single'}>
-            <motion.div
-              className="event-intro"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            >
+            <div className="event-intro">
               <div className="event-heading">
-                <p className="event-category">{event.tag}</p>
+                <p className="event-category">{event.tag} · {event.date}</p>
                 <h1 id="event-title" ref={titleRef} tabIndex={-1}>{event.title}</h1>
               </div>
               <p className="event-description">{event.description}</p>
@@ -116,28 +108,22 @@ export default function EventDetail(): JSX.Element {
                     </a>
                   )}
                   {event.registerUrl && (
-                    <a className="event-text-link" href={event.registerUrl} target="_blank" rel="noopener noreferrer">
+                    <a className={event.status === 'upcoming' ? 'event-button' : 'event-text-link'} href={event.registerUrl} target="_blank" rel="noopener noreferrer">
                       {event.status === 'upcoming' ? 'Registration link' : 'Event listing'}
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </a>
                   )}
                   {!!event.timeline?.length && (
-                    <Link to={{ pathname, search, hash: '#event-timeline' }} className="event-text-link">
+                    <Link to={{ pathname, search, hash: '#event-timeline' }} state={state} className="event-text-link">
                       View timeline <ArrowDown size={16} aria-hidden="true" />
                     </Link>
                   )}
                 </div>
               )}
-            </motion.div>
+            </div>
 
             {event.poster && (
-              <motion.figure
-                className="event-artwork"
-                initial={{ opacity: 0, scale: 0.94, y: 16 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ scale: 1.025 }}
-              >
+              <figure className="event-artwork">
                 <a
                   className="event-poster transition-transform duration-300"
                   href={event.poster}
@@ -145,10 +131,10 @@ export default function EventDetail(): JSX.Element {
                   rel="noopener noreferrer"
                   aria-label={`View ${event.title} poster in a new tab`}
                 >
-                  <img src={event.poster} alt="" decoding="async" />
+                  <EditorialImage src={event.poster} alt="" fetchPriority="high" sizes="(max-width: 700px) 86vw, 520px" />
                   <span>View poster <ArrowUpRight size={15} aria-hidden="true" /></span>
                 </a>
-              </motion.figure>
+              </figure>
             )}
           </div>
         </div>
@@ -157,18 +143,11 @@ export default function EventDetail(): JSX.Element {
       {facts.length > 0 && (
         <div className="event-fact-strip relative z-[1]">
           <dl className="event-inner event-facts">
-            {facts.map(({ label, value, Icon }, i) => (
-              <motion.div
-                className="event-fact"
-                key={label}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.38, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-              >
+            {facts.map(({ label, value, Icon }) => (
+              <div className="event-fact" key={label}>
                 <dt><Icon size={15} aria-hidden="true" /> {label}</dt>
                 <dd>{value}</dd>
-              </motion.div>
+              </div>
             ))}
           </dl>
         </div>
@@ -178,12 +157,16 @@ export default function EventDetail(): JSX.Element {
         <div className="event-inner event-program relative z-[1]">
           <nav className="event-jump-links" aria-label="On this event page">
             {sections.map(({ id, label, Icon }) => (
-              <Link key={id} to={{ pathname, search, hash: `#${id}` }} className="event-text-link">
+              <Link key={id} to={{ pathname, search, hash: `#${id}` }} state={state} className="event-text-link">
                 <Icon size={14} aria-hidden="true" /> {label} <ArrowDown size={13} aria-hidden="true" />
               </Link>
             ))}
           </nav>
           <EventProgram event={event} />
+          {!!artwork.length && <EventGallery items={artwork} />}
+          <Link to="/events" className="event-back event-back--end" onClick={exit}>
+            <ArrowLeft size={16} aria-hidden="true" /> Back to events
+          </Link>
         </div>
       )}
     </article>

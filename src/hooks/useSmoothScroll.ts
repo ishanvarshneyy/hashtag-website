@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import type Lenis from 'lenis'
+import { isEditorialRoute } from './useEditorialHistory'
 
 // Detect touch-primary devices — on these we skip Lenis and use native scroll
 const isTouchDevice = () => {
@@ -14,10 +15,15 @@ const isTouchDevice = () => {
 
 export function useSmoothScroll(): void {
   const { pathname } = useLocation()
+  const editorial = isEditorialRoute(pathname)
   const lenisRef = useRef<Lenis | null>(null)
 
   useEffect(() => {
-    const isTouch = isTouchDevice()
+    if (editorial) {
+      window.history.scrollRestoration = 'manual'
+      return
+    }
+    const isTouch = isTouchDevice() || window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     if (!isTouch && 'scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual'
@@ -113,27 +119,29 @@ export function useSmoothScroll(): void {
       cancelled = true
       cleanupListeners?.()
     }
-  }, [])
+  }, [editorial])
 
   // Reset scroll on route change
   useEffect(() => {
-    // Event sections are available after the lazy-loaded detail page mounts.
-    if (pathname.startsWith('/events/') && window.location.hash.startsWith('#event-')) return
+    if (editorial) return
 
     // If Lenis is active, use it to reset
     if (lenisRef.current) {
       lenisRef.current.stop()
-      lenisRef.current.scrollTo(0, { immediate: true })
+      lenisRef.current.scrollTo(0, { immediate: true, force: true })
       window.scrollTo(0, 0)
 
       const timer = setTimeout(() => {
         if (lenisRef.current) {
-          lenisRef.current.scrollTo(0, { immediate: true })
+          lenisRef.current.scrollTo(0, { immediate: true, force: true })
           lenisRef.current.start()
         }
         window.scrollTo(0, 0)
       }, 50)
-      return () => clearTimeout(timer)
+      return () => {
+        clearTimeout(timer)
+        lenisRef.current?.start()
+      }
     } else {
       // Native scroll reset for mobile
       window.scrollTo(0, 0)
@@ -141,6 +149,6 @@ export function useSmoothScroll(): void {
       const timer = setTimeout(() => window.scrollTo(0, 0), 10)
       return () => clearTimeout(timer)
     }
-  }, [pathname])
+  }, [editorial, pathname])
 }
 

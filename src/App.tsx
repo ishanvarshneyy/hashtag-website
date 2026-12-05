@@ -7,8 +7,11 @@ import CustomCursor from './components/ui/CustomCursor'
 import Footer from './components/layout/Footer'
 import PageLoader from './components/ui/PageLoader'
 import AmbientRetroLayer from './components/ui/AmbientRetroLayer'
+import { isEditorialRoute } from './hooks/useEditorialHistory'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { EventTransitionProvider } from './components/events/EventTransitionContext'
+import { getBlogThemeId } from './components/events/eventMeta'
+import './styles/event-themes.css'
 
 const Home = lazy(() => import('./pages/Home'))
 const About = lazy(() => import('./pages/About'))
@@ -84,6 +87,11 @@ function AnimatedRoutes(): JSX.Element {
   const isFirstRender = useRef(true)
 
   useEffect(() => {
+    if (isEditorialRoute(location.pathname)) {
+      isFirstRender.current = false
+      setNavLoading(false)
+      return
+    }
     if (isFirstRender.current) {
       isFirstRender.current = false
       return
@@ -134,10 +142,10 @@ function AnimatedRoutes(): JSX.Element {
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={location.pathname}
-          initial={{ opacity: 0 }}
+          initial={isEditorialRoute(location.pathname) ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.15, ease: 'easeOut' }}
+          transition={{ duration: isEditorialRoute(location.pathname) ? 0 : 0.15, ease: 'easeOut' }}
         >
         <Suspense fallback={<RouteModuleFallback label={routeLabel} />}>
           <Routes location={location}>
@@ -163,6 +171,7 @@ let siteRevealedOnce = false
 function AppInner(): JSX.Element {
   const { pathname } = useLocation()
   const isEventRoute = Boolean(matchPath('/events/:id', pathname))
+  const blogId = matchPath('/blogs/:id', pathname)?.params.id
   useSmoothScroll()
 
   useEffect(() => {
@@ -216,7 +225,11 @@ function AppInner(): JSX.Element {
   }
 
   return (
-    <div key="main-site-shell" className="w-full">
+    <div
+      key="main-site-shell"
+      className="w-full"
+      data-event-theme={blogId ? getBlogThemeId(blogId) : undefined}
+    >
       <AmbientRetroLayer />
       <a href="#main-content" className="skip-link">
         SKIP TO MAIN CONTENT
@@ -234,7 +247,9 @@ function AppInner(): JSX.Element {
 }
 
 export default function App(): JSX.Element {
-  const [loading, setLoading] = useState(!siteRevealedOnce)
+  const [loading, setLoading] = useState(() =>
+    !siteRevealedOnce && !matchPath('/events/:id', window.location.pathname)
+  )
 
   const handleLoaderComplete = () => {
     siteRevealedOnce = true

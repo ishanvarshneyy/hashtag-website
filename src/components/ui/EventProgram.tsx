@@ -34,6 +34,37 @@ export default function EventProgram({ event }: { event: Event }): JSX.Element {
           </motion.section>
         )}
 
+        {!!event.winners?.length && (
+          <motion.section
+            className="event-panel"
+            id="event-winners"
+            tabIndex={-1}
+            aria-labelledby="event-winners-title"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <h2 id="event-winners-title">Winners &amp; Hall of Fame</h2>
+            <dl className="event-prizes">
+              {event.winners.map((winner, idx) => (
+                <motion.div
+                  key={`${winner.position}-${winner.team}`}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.32, delay: idx * 0.05 }}
+                  className="motion-safe:hover:-translate-y-0.5 motion-safe:transition-transform"
+                >
+                  <dt>{winner.position}</dt>
+                  <dd className="event-prize-amount">{winner.team}</dd>
+                  {winner.members && <dd>{winner.members}</dd>}
+                </motion.div>
+              ))}
+            </dl>
+          </motion.section>
+        )}
+
         {!!event.prizes?.length && (
           <motion.section
             className="event-panel"

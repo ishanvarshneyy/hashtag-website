@@ -617,3 +617,76 @@
     inset: -0.35rem;
   }
 }
+
+
+[data-event-theme='brand-brawl-2'] {
+  --event-bg: #10132b;
+  --event-panel: #22274c;
+  --event-ink: #f7f5ff;
+  --event-copy: #dcdcf7;
+  --event-accent: #c5c1ff;
+  --event-on-accent: #14152c;
+  --event-heading: 'Arial Black', system-ui, sans-serif;
+  --event-pattern: linear-gradient(60deg, #a09de035 1px, transparent 1px);
+  --event-pattern-size: 29px 29px;
+  --event-art-ratio: 4 / 5;
+  --event-art-angle: 0deg;
+  --event-art-corners: 0;
+}
+
+[data-event-theme='wizards-quest'] {
+  --event-bg: #29160e;
+  --event-panel: #402519;
+  --event-ink: #fff2d6;
+  --event-copy: #f4d8b0;
+  --event-accent: #f5bc64;
+  --event-on-accent: #29160e;
+  --event-heading: Georgia, serif;
+  --event-pattern: repeating-radial-gradient(ellipse at 50% 100%, transparent 0 2.1rem, #f5bc6433 2.16rem 2.23rem);
+  --event-pattern-size: auto;
+  --event-art-ratio: 4 / 5;
+  --event-art-angle: 0deg;
+  --event-art-corners: 48% 48% 0 0 / 25% 25% 0 0;
+}
+
+[data-event-theme='prompt-a-thon'] {
+  --event-bg: #eee3fb;
+  --event-panel: #faf4fe;
+  --event-ink: #281346;
+  --event-copy: #452d57;
+  --event-accent: #4c2787;
+  --event-on-accent: #fff8ff;
+  --event-heading: Georgia, serif;
+  --event-pattern: repeating-radial-gradient(ellipse at 93% 3%, transparent 0 1.55rem, #62419135 1.62rem 1.67rem);
+  --event-pattern-size: auto;
+  --event-art-ratio: 4 / 5;
+  --event-art-angle: 3deg;
+  --event-art-corners: 0 3rem 0 3rem;
+}
+
+[data-event-theme='byteverse'] {
+  --event-bg: #1c1b1c;
+  --event-panel: #323033;
+  --event-ink: #fff9ec;
+  --event-copy: #e3dcd1;
+  --event-accent: #f4d082;
+  --event-on-accent: #201a16;
+  --event-heading: Georgia, serif;
+  --event-pattern: conic-gradient(from 30deg at 45% 55%, #ffffff09 0 16.6%, transparent 16.6% 33.3%, #ffffff0c 33.3% 50%, #0005 50% 66.6%, transparent 66.6% 83.3%, #0002 83.3%);
+  --event-pattern-size: 12rem 10.5rem;
+  --event-art-angle: 0deg;
+}
+
+[data-event-theme='hacktivate-1'] {
+  --event-bg: #101b44;
+  --event-panel: #1c2c60;
+  --event-ink: #f5f7ff;
+  --event-copy: #dce5fa;
+  --event-accent: #ffd64e;
+  --event-on-accent: #161b32;
+  --event-heading: 'Arial Black', system-ui, sans-serif;
+  --event-pattern: linear-gradient(#c3d7ff33 1px, transparent 1px), linear-gradient(90deg, #c3d7ff33 1px, transparent 1px);
+  --event-pattern-size: 22px 22px;
+  --event-art-angle: -2deg;
+  --event-art-corners: 0;
+}

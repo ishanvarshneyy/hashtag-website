@@ -1,6 +1,12 @@
-import { ArrowRight, PenSquare } from 'lucide-react'
+import { useRef } from 'react'
+import { ArrowRight, PenSquare, Sparkles } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { BLOGS } from '../constants/data'
+import { EditorialImage } from '../components/ui/EditorialImage'
+import { getBlogThemeId, getEventExperience } from '../components/events/eventMeta'
+import { useEditorialHistory } from '../hooks/useEditorialHistory'
+import '../styles/event-themes.css'
+import '../styles/event-cards.css'
 import { WelcomeHashtagArtwork } from '../components/ui/BrandLogos'
 import { Win95WindowControls } from '../components/ui/Win95Controls'
 import {
@@ -15,6 +21,8 @@ import {
 
 export default function Blogs(): JSX.Element {
   const navigate = useNavigate()
+  const heading = useRef<HTMLHeadingElement>(null)
+  useEditorialHistory(heading)
 
   return (
     <div className="w-full px-4 sm:px-6 py-5 sm:py-7 max-w-7xl mx-auto space-y-6 sm:space-y-7">
@@ -43,7 +51,7 @@ export default function Blogs(): JSX.Element {
           <span className="inline-block bg-secondary border-2 border-[#111111] px-3 py-0.5 font-mono text-xs font-bold uppercase shadow-retro mb-2.5">
             [ STORIES &amp; WRITE-UPS ]
           </span>
-          <h1 className="font-hero text-3xl sm:text-5xl text-primary drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]">
+          <h1 ref={heading} tabIndex={-1} className="font-hero text-3xl sm:text-5xl text-primary drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]">
             THE HASHTAG JOURNAL
           </h1>
           <p className="mt-2.5 sm:mt-3 max-w-2xl mx-auto font-body text-sm sm:text-[15px] bg-white text-[#111111] border-2 border-[#111111] px-4 py-2.5 shadow-retro">
@@ -60,18 +68,21 @@ export default function Blogs(): JSX.Element {
       {/* Posts Grid */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
         {BLOGS.map((blog, idx) => {
+          const themeId = getBlogThemeId(blog.id)
+          const exp = getEventExperience(themeId)
           return (
           <article
             key={blog.id}
-            className="win95-window bg-white flex flex-col justify-between overflow-hidden brutal-card"
+            data-event-theme={themeId}
+            className={`win95-window bg-white flex flex-col justify-between overflow-hidden event-directory-card brutal-card ${exp.cardMotionClass}`}
           >
-              <div className={`win95-titlebar flex-shrink-0 ${idx % 2 === 0 ? 'bg-primary text-white' : 'bg-tertiary text-[#111111]'}`}>
+              <div className="win95-titlebar event-card-titlebar flex-shrink-0">
                 <span className="truncate">{blog.tag.toUpperCase()}</span>
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <span>{blog.readTime}</span>
                   <Win95WindowControls
                     windowName={blog.title}
-                    onMaximize={() => navigate(`/blogs/${blog.id}`)}
+                    onMaximize={() => navigate(`/blogs/${blog.id}`, { state: { journal: true } })}
                   />
                 </div>
               </div>
@@ -82,7 +93,11 @@ export default function Blogs(): JSX.Element {
               {blog.coverImage && (
                 <Link
                   to={`/blogs/${blog.id}`}
-                  className="group relative block border-b-2 border-[#111111] overflow-hidden bg-[#111111] aspect-[16/10]"
+                  state={{ journal: true }}
+                  id={`story-cover-${blog.id}`}
+                  data-restore-focus
+                  aria-label={`Read ${blog.title}`}
+                  className={`group relative block border-b-2 border-[#111111] overflow-hidden bg-[#111111] event-directory-poster-wrap ${blog.id === 'welcome-to-hashtag' ? 'aspect-[16/10]' : ''}`}
                 >
                   <span
                     aria-hidden="true"
@@ -93,22 +108,29 @@ export default function Blogs(): JSX.Element {
                   {blog.id === 'welcome-to-hashtag' ? (
                     <WelcomeHashtagArtwork />
                   ) : (
-                    <img
+                    <EditorialImage
                       src={blog.coverImage}
+                      sizes="(max-width: 767px) calc(100vw - 2rem), 580px"
                       alt={blog.title}
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                      className="w-full h-auto block motion-safe:group-hover:scale-[1.03] motion-safe:transition-transform duration-300"
                       loading="lazy"
                       decoding="async"
                     />
                   )}
+                  <div className="event-directory-fx" aria-hidden="true" />
+                  <span className="absolute bottom-2 left-2 px-2 py-0.5 text-xs font-mono font-bold uppercase border border-[#111111] opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                    style={{ backgroundColor: exp.bgHex, color: exp.inkHex }}>{exp.modeCode}</span>
                 </Link>
               )}
 
               <div className="p-6 space-y-4">
                 <div>
-                  <span className="font-mono text-xs font-bold text-[#111111] uppercase">
-                    {blog.date}
-                  </span>
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#111111] uppercase">
+                      <Sparkles size={12} style={{ color: exp.bgHex === '#e5e4dd' ? '#912c22' : exp.bgHex }} /> {blog.tag}
+                    </span>
+                    <span className="font-mono text-xs font-bold text-[#111111] uppercase">{blog.date}</span>
+                  </div>
                   <h2 className="font-pixel text-2xl text-[#111111] mt-1 mb-3 leading-snug">
                     {blog.title}
                   </h2>
@@ -120,7 +142,7 @@ export default function Blogs(): JSX.Element {
             </div>
 
             <div className="px-6 pb-6">
-              <Link to={`/blogs/${blog.id}`} className="btn-primary w-full py-2.5 text-xs">
+              <Link to={`/blogs/${blog.id}`} state={{ journal: true }} id={`story-${blog.id}`} data-restore-focus className="btn-primary event-card-enter w-full py-2.5 text-xs">
                 READ STORY <ArrowRight size={14} />
               </Link>
             </div>

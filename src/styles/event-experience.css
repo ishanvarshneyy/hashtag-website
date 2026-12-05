@@ -345,3 +345,100 @@
     padding-block: 1.3rem;
   }
 }
+.event-detail :is(.event-back, .event-text-link, .event-button) { min-height: 44px; }
+.event-detail .event-back--end { margin-block: 1rem 2rem; color: var(--event-accent); }
+.event-detail .event-poster:hover { transform: rotate(0deg) translateY(-.25rem); }
+.event-toolbar .event-status { white-space: nowrap; }
+.event-hero { isolation: isolate; }
+.event-poster img { height: auto; }
+.event-facts { align-items: start; }
+
+.event-detail[data-event-theme='brand-brawl-2'] { --event-poster-width: 23rem; --art-opacity: .12; }
+[data-event-theme='brand-brawl-2'] .event-hero::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(143deg, transparent 52%, #bcbcff25 52.1% 52.4%, #51529135 52.5% 76%, transparent 76.1%);
+}
+[data-event-theme='brand-brawl-2'] .event-intro h1 { text-transform: uppercase; font-size: clamp(2.2rem, 12cqi, 5rem); }
+[data-event-theme='brand-brawl-2'] .event-poster { border: 2px solid #9f98fb; box-shadow: .72rem -.72rem 0 #4b4388; }
+
+.event-detail[data-event-theme='wizards-quest'] { --event-poster-width: 20rem; --art-opacity: .34; --art-mask: radial-gradient(ellipse at 50% 43%, #000 2%, transparent 68%); }
+[data-event-theme='wizards-quest'] .event-intro { text-align: center; }
+[data-event-theme='wizards-quest'] :is(.event-category,.event-actions) { justify-content: center; }
+[data-event-theme='wizards-quest'] .event-description { margin-inline: auto; }
+[data-event-theme='wizards-quest'] .event-intro h1 { color: var(--event-accent); font-size: clamp(2.9rem, 13.6cqi, 6.25rem); font-variant: small-caps; font-weight: 400; letter-spacing: -.03em; }
+[data-event-theme='wizards-quest'] .event-artwork::before { inset: -.8rem; border-width: 2px; }
+[data-event-theme='wizards-quest'] .event-poster img { border-radius: inherit; }
+[data-event-theme='wizards-quest'] .event-poster span { border: none; justify-content: center; }
+
+.event-detail[data-event-theme='prompt-a-thon'] { --event-poster-width: 21rem; --art-opacity: .16; }
+[data-event-theme='prompt-a-thon'] .event-intro h1 { font-weight: 400; letter-spacing: -.075em; font-size: clamp(2.65rem, 14.1cqi, 7rem); }
+[data-event-theme='prompt-a-thon'] .event-artwork::before { inset: -1.2rem 1.2rem .6rem -1.2rem; border-radius: 48%; }
+[data-event-theme='prompt-a-thon'] .event-description { border-inline-start: 2px solid var(--event-accent); padding-inline-start: 1rem; }
+
+.event-detail[data-event-theme='byteverse'] { --event-poster-width: 24rem; }
+[data-event-theme='byteverse'] .event-category { color: var(--event-copy); }
+[data-event-theme='byteverse'] .event-intro h1 { font-variant: small-caps; font-weight: 400; letter-spacing: .025em; color: var(--event-accent); }
+[data-event-theme='byteverse'] .event-artwork::before { background: var(--event-panel); clip-path: polygon(0 0,100% 0,100% 35%,78% 100%,0 100%); inset: -1rem; }
+[data-event-theme='byteverse'] .event-tracks { counter-reset: program; }
+[data-event-theme='byteverse'] .event-tracks li { counter-increment: program; display: flex; align-items: baseline; gap: .9rem; }
+[data-event-theme='byteverse'] .event-tracks li::before { content: '0' counter(program); color: var(--event-accent); font-family: var(--font-copy); }
+
+.event-detail[data-event-theme='hacktivate-1'] { --event-poster-width: 23rem; --art-opacity: .08; }
+[data-event-theme='hacktivate-1'] .event-intro h1 { color: var(--event-accent); text-transform: uppercase; font-size: clamp(2.25rem, 12cqi, 5.75rem); line-height: .94; }
+[data-event-theme='hacktivate-1'] .event-artwork::before { inset: -1rem; transform: none; border: 2px dashed var(--event-accent); }
+[data-event-theme='hacktivate-1'] .event-fact-strip { border-top: .4rem solid var(--event-accent); }
+
+.event-gallery { margin-block-start: 1.5rem; }
+.event-gallery-figure { margin-top: 1rem; }
+.event-gallery-open {
+  display: grid; place-items: center; position: relative; width: 100%;
+  padding: clamp(.65rem, 2vw, 1.5rem); color: var(--event-ink);
+  background: var(--event-pattern), var(--event-bg); background-size: var(--event-pattern-size);
+  border: 1px solid var(--event-rule);
+}
+.event-gallery-open img { width: auto; max-width: 100%; height: min(23rem, 54svh); object-fit: contain; }
+.event-gallery-open svg { position: absolute; right: .7rem; bottom: .7rem; background: var(--event-bg); box-sizing: content-box; padding: .4rem; }
+.event-gallery-open:hover svg { background: var(--event-accent); color: var(--event-on-accent); }
+.event-gallery-figure figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding-block: .65rem; color: var(--event-copy); }
+.event-gallery-figure figcaption span { white-space: nowrap; font: .75rem var(--font-copy); }
+.event-gallery-controls { display: flex; flex-wrap: wrap; gap: .55rem; }
+.event-gallery-controls button, .event-gallery-dialog > div > button {
+  min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; gap: .45rem;
+  padding: .45rem .75rem; border: 1px solid var(--event-rule); color: var(--event-ink); background: var(--event-bg);
+  font: 700 .78rem var(--font-copy);
+}
+.event-gallery-controls button:hover, .event-gallery-dialog > div > button:hover { background: var(--event-accent); color: var(--event-on-accent); }
+.event-gallery-dialog {
+  padding: 0; margin: auto; width: min(100% - 1.2rem, 49rem);
+  max-height: 92svh; background: var(--event-panel); color: var(--event-ink);
+  border: 1px solid var(--event-accent); overscroll-behavior: contain;
+}
+.event-gallery-dialog::backdrop { background: #090711dd; }
+.event-gallery-dialog > div { display: grid; justify-items: center; gap: .6rem; padding: .7rem; }
+.event-gallery-dialog > div > button { justify-self: end; }
+.event-gallery-dialog img { width: auto; height: auto; max-height: 64svh; max-width: 100%; object-fit: contain; }
+.event-gallery-dialog p { text-align: center; }
+html:has(.event-gallery-dialog[open]) { overflow: hidden; }
+
+[data-event-theme='hacktivate2'] .event-gallery-open { border-inline: 4px double var(--event-accent); }
+[data-event-theme='troubleshoot'] .event-gallery-open { border: 1px dashed var(--event-accent); }
+[data-event-theme='brand-brawl'] .event-gallery-open img { outline: 5px solid var(--event-accent); }
+[data-event-theme='wizards-quest'] .event-gallery-open { border-radius: 25% 25% 0 0; }
+[data-event-theme='prompt-a-thon'] .event-gallery-open { border-radius: 0 3rem; }
+[data-event-theme='cryptic-hunt'] .event-gallery-open { box-shadow: -3px 0 #5366a4, 3px 0 #a44d52; }
+[data-event-theme='relay-coding'] .event-gallery-open { border-block: 3px double var(--event-accent); }
+[data-event-theme='codetrek'] .event-gallery-open { border: 3px dotted var(--event-accent); }
+
+@media (min-width: 52rem) {
+  [data-event-theme='wizards-quest'] .event-hero-grid { grid-template-columns: 1fr; gap: 2rem; padding-block: 3.3rem; }
+  [data-event-theme='wizards-quest'] .event-intro { width: min(100%, 54rem); margin-inline: auto; }
+  [data-event-theme='prompt-a-thon'] .event-hero-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); }
+  [data-event-theme='prompt-a-thon'] .event-artwork { grid-column: 1; grid-row: 1; }
+  [data-event-theme='prompt-a-thon'] .event-intro { grid-column: 2; }
+  [data-event-theme='brand-brawl-2'] .event-hero-grid { gap: clamp(2rem, 7vw, 7rem); }
+  [data-event-theme='hacktivate-1'] .event-intro { padding: 2rem; border-inline-start: 5px solid var(--event-accent); background: var(--event-bg); }
+  [data-event-theme='byteverse'] .event-hero-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); border-block-end: 1px solid var(--event-rule); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-detail .event-poster:hover { transform: rotate(var(--event-art-angle)); }
+}

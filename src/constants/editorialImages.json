@@ -1,0 +1,223 @@
+{
+  "/images/Events/posters/brand-brawl-2.webp": {
+    "width": 1440,
+    "height": 1800,
+    "srcSet": "/images/editorial/posters-brand-brawl-2-240.webp 240w, /images/editorial/posters-brand-brawl-2-640.webp 640w, /images/editorial/posters-brand-brawl-2-1040.webp 1040w"
+  },
+  "/images/Events/posters/brand-brawl.jpg": {
+    "width": 1024,
+    "height": 1280,
+    "srcSet": "/images/editorial/posters-brand-brawl-240.webp 240w, /images/editorial/posters-brand-brawl-640.webp 640w, /images/editorial/posters-brand-brawl-1040.webp 1040w"
+  },
+  "/images/Events/posters/byteverse.webp": {
+    "width": 1080,
+    "height": 1080,
+    "srcSet": "/images/editorial/posters-byteverse-240.webp 240w, /images/editorial/posters-byteverse-640.webp 640w, /images/editorial/posters-byteverse-1040.webp 1040w"
+  },
+  "/images/Events/posters/codetrek.jpg": {
+    "width": 993,
+    "height": 996,
+    "srcSet": "/images/editorial/posters-codetrek-240.webp 240w, /images/editorial/posters-codetrek-640.webp 640w, /images/editorial/posters-codetrek-1040.webp 1040w"
+  },
+  "/images/Events/posters/cryptic-hunt.jpg": {
+    "width": 1024,
+    "height": 1280,
+    "srcSet": "/images/editorial/posters-cryptic-hunt-240.webp 240w, /images/editorial/posters-cryptic-hunt-640.webp 640w, /images/editorial/posters-cryptic-hunt-1040.webp 1040w"
+  },
+  "/images/Events/posters/hack-battle.jpg": {
+    "width": 1024,
+    "height": 1280,
+    "srcSet": "/images/editorial/posters-hack-battle-240.webp 240w, /images/editorial/posters-hack-battle-640.webp 640w, /images/editorial/posters-hack-battle-1040.webp 1040w"
+  },
+  "/images/Events/posters/hacktivate-1.webp": {
+    "width": 1080,
+    "height": 1080,
+    "srcSet": "/images/editorial/posters-hacktivate-1-240.webp 240w, /images/editorial/posters-hacktivate-1-640.webp 640w, /images/editorial/posters-hacktivate-1-1040.webp 1040w"
+  },
+  "/images/Events/posters/ideautsav.jpg": {
+    "width": 1080,
+    "height": 1080,
+    "srcSet": "/images/editorial/posters-ideautsav-240.webp 240w, /images/editorial/posters-ideautsav-640.webp 640w, /images/editorial/posters-ideautsav-1040.webp 1040w"
+  },
+  "/images/Events/posters/poster.png": {
+    "width": 1254,
+    "height": 1254,
+    "srcSet": "/images/editorial/posters-poster-240.webp 240w, /images/editorial/posters-poster-640.webp 640w, /images/editorial/posters-poster-1040.webp 1040w"
+  },
+  "/images/Events/posters/prompt-a-thon.webp": {
+    "width": 1152,
+    "height": 1440,
+    "srcSet": "/images/editorial/posters-prompt-a-thon-240.webp 240w, /images/editorial/posters-prompt-a-thon-640.webp 640w, /images/editorial/posters-prompt-a-thon-1040.webp 1040w"
+  },
+  "/images/Events/posters/relay-coding.jpg": {
+    "width": 1080,
+    "height": 1080,
+    "srcSet": "/images/editorial/posters-relay-coding-240.webp 240w, /images/editorial/posters-relay-coding-640.webp 640w, /images/editorial/posters-relay-coding-1040.webp 1040w"
+  },
+  "/images/Events/posters/treasure-hunt.jpg": {
+    "width": 1080,
+    "height": 1080,
+    "srcSet": "/images/editorial/posters-treasure-hunt-240.webp 240w, /images/editorial/posters-treasure-hunt-640.webp 640w, /images/editorial/posters-treasure-hunt-1040.webp 1040w"
+  },
+  "/images/Events/posters/troubleshoot.jpg": {
+    "width": 1080,
+    "height": 1080,
+    "srcSet": "/images/editorial/posters-troubleshoot-240.webp 240w, /images/editorial/posters-troubleshoot-640.webp 640w, /images/editorial/posters-troubleshoot-1040.webp 1040w"
+  },
+  "/images/Events/posters/wizards-quest.webp": {
+    "width": 1152,
+    "height": 1440,
+    "srcSet": "/images/editorial/posters-wizards-quest-240.webp 240w, /images/editorial/posters-wizards-quest-640.webp 640w, /images/editorial/posters-wizards-quest-1040.webp 1040w"
+  },
+  "/images/Blogs/brandbrawl-cover.webp": {
+    "width": 1440,
+    "height": 1800,
+    "srcSet": "/images/editorial/blogs-brandbrawl-cover-240.webp 240w, /images/editorial/blogs-brandbrawl-cover-640.webp 640w, /images/editorial/blogs-brandbrawl-cover-1040.webp 1040w"
+  },
+  "/images/Blogs/brandbrawl25-1st.webp": {
+    "width": 1440,
+    "height": 1800
+  },
+  "/images/Blogs/brandbrawl25-2nd.webp": {
+    "width": 1440,
+    "height": 1800
+  },
+  "/images/Blogs/brandbrawl25-3rd.webp": {
+    "width": 1440,
+    "height": 1800
+  },
+  "/images/Blogs/brandbrawl25-winners.webp": {
+    "width": 1440,
+    "height": 1800
+  },
+  "/images/Blogs/byteverse-cover.webp": {
+    "width": 1080,
+    "height": 1080,
+    "srcSet": "/images/editorial/blogs-byteverse-cover-240.webp 240w, /images/editorial/blogs-byteverse-cover-640.webp 640w, /images/editorial/blogs-byteverse-cover-1040.webp 1040w"
+  },
+  "/images/Blogs/codetrek-cover.webp": {
+    "width": 1080,
+    "height": 1080,
+    "srcSet": "/images/editorial/blogs-codetrek-cover-240.webp 240w, /images/editorial/blogs-codetrek-cover-640.webp 640w, /images/editorial/blogs-codetrek-cover-1040.webp 1040w"
+  },
+  "/images/Blogs/codetrek25-1st.webp": {
+    "width": 1440,
+    "height": 1800
+  },
+  "/images/Blogs/codetrek25-2nd.webp": {
+    "width": 1440,
+    "height": 1800
+  },
+  "/images/Blogs/codetrek25-3rd.webp": {
+    "width": 1440,
+    "height": 1800
+  },
+  "/images/Blogs/codetrek25-winners.webp": {
+    "width": 1440,
+    "height": 1800
+  },
+  "/images/Blogs/hacktivate1-1st.jpg": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/images/Blogs/hacktivate1-2nd.jpg": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/images/Blogs/hacktivate1-3rd.jpg": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/images/Blogs/hacktivate1-cover.webp": {
+    "width": 1080,
+    "height": 1080,
+    "srcSet": "/images/editorial/blogs-hacktivate1-cover-240.webp 240w, /images/editorial/blogs-hacktivate1-cover-640.webp 640w, /images/editorial/blogs-hacktivate1-cover-1040.webp 1040w"
+  },
+  "/images/Blogs/hacktivate2-1st.webp": {
+    "width": 1080,
+    "height": 1350
+  },
+  "/images/Blogs/hacktivate2-2nd.webp": {
+    "width": 1080,
+    "height": 1350
+  },
+  "/images/Blogs/hacktivate2-3rd.webp": {
+    "width": 1080,
+    "height": 1350
+  },
+  "/images/Blogs/hacktivate2-cover.webp": {
+    "width": 1152,
+    "height": 1440,
+    "srcSet": "/images/editorial/blogs-hacktivate2-cover-240.webp 240w, /images/editorial/blogs-hacktivate2-cover-640.webp 640w, /images/editorial/blogs-hacktivate2-cover-1040.webp 1040w"
+  },
+  "/images/Blogs/players.jpg": {
+    "width": 4080,
+    "height": 3072,
+    "srcSet": "/images/editorial/blogs-players-960.webp 960w"
+  },
+  "/images/Blogs/promptathon-1st.webp": {
+    "width": 1440,
+    "height": 1800
+  },
+  "/images/Blogs/promptathon-2nd.webp": {
+    "width": 1440,
+    "height": 1800
+  },
+  "/images/Blogs/promptathon-3rd.webp": {
+    "width": 1440,
+    "height": 1800
+  },
+  "/images/Blogs/promptathon-cover.webp": {
+    "width": 1152,
+    "height": 1440,
+    "srcSet": "/images/editorial/blogs-promptathon-cover-240.webp 240w, /images/editorial/blogs-promptathon-cover-640.webp 640w, /images/editorial/blogs-promptathon-cover-1040.webp 1040w"
+  },
+  "/images/Blogs/promptathon-special.webp": {
+    "width": 1440,
+    "height": 1800
+  },
+  "/images/Blogs/promptathon-winners.webp": {
+    "width": 1440,
+    "height": 1800
+  },
+  "/images/Blogs/troubleshoot-1st.webp": {
+    "width": 1152,
+    "height": 1440
+  },
+  "/images/Blogs/troubleshoot-2nd.webp": {
+    "width": 1152,
+    "height": 1440
+  },
+  "/images/Blogs/troubleshoot-3rd.webp": {
+    "width": 1152,
+    "height": 1440
+  },
+  "/images/Blogs/troubleshoot-cover.webp": {
+    "width": 1152,
+    "height": 1440,
+    "srcSet": "/images/editorial/blogs-troubleshoot-cover-240.webp 240w, /images/editorial/blogs-troubleshoot-cover-640.webp 640w, /images/editorial/blogs-troubleshoot-cover-1040.webp 1040w"
+  },
+  "/images/Blogs/valorant-showdown.jpg": {
+    "width": 4032,
+    "height": 2268,
+    "srcSet": "/images/editorial/blogs-valorant-showdown-240.webp 240w, /images/editorial/blogs-valorant-showdown-640.webp 640w, /images/editorial/blogs-valorant-showdown-1040.webp 1040w"
+  },
+  "/images/Blogs/vct-action.jpg": {
+    "width": 4032,
+    "height": 3024,
+    "srcSet": "/images/editorial/blogs-vct-action-960.webp 960w"
+  },
+  "/images/Blogs/welcome-to-hashtag.png": {
+    "width": 128,
+    "height": 74
+  },
+  "/images/Blogs/wizards-quest-cover.webp": {
+    "width": 1152,
+    "height": 1440,
+    "srcSet": "/images/editorial/blogs-wizards-quest-cover-240.webp 240w, /images/editorial/blogs-wizards-quest-cover-640.webp 640w, /images/editorial/blogs-wizards-quest-cover-1040.webp 1040w"
+  },
+  "/images/Blogs/wizards-quest-winners.webp": {
+    "width": 1440,
+    "height": 1800
+  }
+}

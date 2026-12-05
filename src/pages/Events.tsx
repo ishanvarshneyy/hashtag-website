@@ -1,9 +1,9 @@
-import { useEffect, useState, type MouseEvent } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useRef, type MouseEvent } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, ExternalLink, Calendar, Clock, MapPin, Trophy, Users, Sparkles, Search, X, Radio } from 'lucide-react'
 import { EVENTS } from '../constants/data'
 import { getEventExperience } from '../components/events/eventMeta'
-import { useEventTransition } from '../components/events/EventTransitionContext'
+import { isPlainLinkClick, useEventTransition } from '../components/events/EventTransitionContext'
 import { Win95WindowControls, useWindowState } from '../components/ui/Win95Controls'
 import {
   AsteriskPinSticker,
@@ -14,6 +14,8 @@ import {
   StarSticker,
   Win95StatusBar,
 } from '../components/ui/RetroStickers'
+import { EditorialImage } from '../components/ui/EditorialImage'
+import { useEditorialHistory } from '../hooks/useEditorialHistory'
 import '../styles/event-themes.css'
 import '../styles/event-cards.css'
 
@@ -21,11 +23,26 @@ const STATUS_FILTERS = ['All', 'upcoming', 'past'] as const
 type StatusFilter = (typeof STATUS_FILTERS)[number]
 
 export default function Events(): JSX.Element {
-  const [filter, setFilter] = useState<StatusFilter>('All')
-  const [tagFilter, setTagFilter] = useState<string>('All')
-  const [query, setQuery] = useState<string>('')
+  const [params, setParams] = useSearchParams()
+  const heading = useRef<HTMLHeadingElement>(null)
+  const requestedStatus = params.get('status')
+  const filter: StatusFilter = requestedStatus === 'upcoming' || requestedStatus === 'past' ? requestedStatus : 'All'
+  const tagFilter = params.get('tag') ?? 'All'
+  const query = params.get('q') ?? ''
   const upcomingWin = useWindowState(false, false, { maximize: false, close: false })
-  const { launchEvent } = useEventTransition()
+  const { navigateEvent } = useEventTransition()
+  useEditorialHistory(heading)
+
+  function updateFilters(changes: Record<string, string>) {
+    setParams(current => {
+      const next = new URLSearchParams(current)
+      for (const [name, value] of Object.entries(changes)) {
+        if (value === '' || value === 'All') next.delete(name)
+        else next.set(name, value)
+      }
+      return next
+    }, { replace: true })
+  }
 
   useEffect(() => {
     // Warm the event route so its entrance can start as soon as a card is opened.
@@ -50,16 +67,11 @@ export default function Events(): JSX.Element {
     return matchesStatus && matchesTag && matchesQuery
   })
 
-  const handleLaunch = (
-    e: MouseEvent<HTMLElement>,
-    eventId: string,
-    title: string
-  ) => {
+  function handleLaunch(e: MouseEvent<HTMLAnchorElement>, eventId: string) {
+    if (!isPlainLinkClick(e)) return
     e.preventDefault()
-    const rect = e.currentTarget.getBoundingClientRect()
-    const originX = e.clientX > 0 ? e.clientX : rect.left + rect.width / 2
-    const originY = e.clientY > 0 ? e.clientY : rect.top + rect.height / 2
-    launchEvent(eventId, title, originX, originY)
+    e.currentTarget.focus({ preventScroll: true })
+    navigateEvent(eventId, 'enter')
   }
 
   return (
@@ -92,7 +104,7 @@ export default function Events(): JSX.Element {
           <span className="inline-block bg-secondary text-[#111111] border-2 border-[#111111] px-3 py-0.5 font-mono text-xs font-bold uppercase shadow-retro mb-2.5">
             [ HACKATHONS · WORKSHOPS · SESSIONS ]
           </span>
-          <h1 className="font-hero text-3xl sm:text-5xl text-primary drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]">
+          <h1 ref={heading} tabIndex={-1} className="font-hero text-3xl sm:text-5xl text-primary drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]">
             EVENTS
           </h1>
           <p className="mt-2.5 sm:mt-3 max-w-2xl mx-auto font-body text-sm sm:text-[15px] text-[#111111] bg-white border-2 border-[#111111] px-4 py-2.5 shadow-retro">
@@ -107,7 +119,7 @@ export default function Events(): JSX.Element {
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => updateFilters({ q: e.target.value })}
               placeholder="Search events by name, tag, or topic..."
               aria-label="Search events"
               className="w-full bg-white border-2 border-[#111111] pl-9 pr-9 py-2 font-mono text-xs sm:text-sm text-[#111111] shadow-win95-in outline-none focus:border-primary"
@@ -115,7 +127,7 @@ export default function Events(): JSX.Element {
             {query && (
               <button
                 type="button"
-                onClick={() => setQuery('')}
+                onClick={() => updateFilters({ q: '' })}
                 aria-label="Clear event search"
                 className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#111111] hover:text-accent-red cursor-pointer"
               >
@@ -133,8 +145,7 @@ export default function Events(): JSX.Element {
                   type="button"
                   aria-pressed={active}
                   onClick={() => {
-                    setFilter(status)
-                    if (status === 'All') setTagFilter('All')
+                    updateFilters(status === 'All' ? { status, tag: 'All' } : { status })
                   }}
                   className={`px-3.5 sm:px-4 py-1.5 font-pixel text-xs uppercase border-2 border-[#111111] transition-all cursor-pointer whitespace-nowrap flex-shrink-0 ${
                     active
@@ -156,7 +167,7 @@ export default function Events(): JSX.Element {
                     key={tag}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setTagFilter(active ? 'All' : tag)}
+                    onClick={() => updateFilters({ tag: active ? 'All' : tag })}
                     className={`px-2.5 py-1 font-mono text-[11px] font-bold uppercase border-2 border-[#111111] transition-all cursor-pointer whitespace-nowrap flex-shrink-0 ${
                       active
                         ? 'bg-primary text-white shadow-retro'
@@ -228,7 +239,7 @@ export default function Events(): JSX.Element {
                   </a>
                   <button
                     type="button"
-                    onClick={() => setFilter('past')}
+                    onClick={() => updateFilters({ status: 'past' })}
                     className="win95-btn px-4 py-2.5 text-xs font-bold justify-center"
                   >
                     BROWSE {EVENTS.length} PAST EVENTS
@@ -250,17 +261,8 @@ export default function Events(): JSX.Element {
         {filteredEvents.map((event, idx) => {
           const exp = getEventExperience(event.id)
           return (
-            <motion.article
+            <article
               key={event.id}
-              layout
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{
-                duration: 0.16,
-                delay: Math.min(idx * 0.03, 0.2),
-                ease: 'easeOut',
-              }}
               data-event-theme={event.id}
               className={`win95-window bg-white flex flex-col justify-between overflow-hidden event-directory-card brutal-card ${exp.cardMotionClass}`}
             >
@@ -273,7 +275,7 @@ export default function Events(): JSX.Element {
                     </span>
                     <Win95WindowControls
                       windowName={event.title}
-                      onMaximize={(e) => handleLaunch(e, event.id, event.title)}
+                      onMaximize={() => navigateEvent(event.id, 'enter')}
                     />
                   </div>
                 </div>
@@ -283,9 +285,11 @@ export default function Events(): JSX.Element {
 
                 {/* Full Poster Frame (natural aspect ratio, zero crop & zero side bars) */}
                 {event.poster && (
-                  <a
-                    href={`/events/${event.id}`}
-                    onClick={(e) => handleLaunch(e, event.id, event.title)}
+                  <Link
+                    to={`/events/${event.id}`}
+                    id={`poster-${event.id}`}
+                    data-restore-focus
+                    onClick={(e) => handleLaunch(e, event.id)}
                     className="relative block border-b-2 border-[#111111] bg-[#111111] overflow-hidden event-directory-poster-wrap group"
                     aria-label={`Enter ${event.title} experience`}
                   >
@@ -298,8 +302,9 @@ export default function Events(): JSX.Element {
                         size={18}
                       />
                     </span>
-                    <img
+                    <EditorialImage
                       src={event.poster}
+                      sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1023px) 45vw, 390px"
                       alt={`${event.title} event poster`}
                       className="w-full h-auto block motion-safe:group-hover:scale-[1.03] motion-safe:transition-transform duration-300"
                       loading="lazy"
@@ -315,7 +320,7 @@ export default function Events(): JSX.Element {
                     >
                       {exp.modeCode}
                     </span>
-                  </a>
+                  </Link>
                 )}
 
                 {/* Content */}
@@ -360,14 +365,16 @@ export default function Events(): JSX.Element {
 
               {/* Footer Actions */}
               <div className="p-4 pt-0 flex items-center gap-2">
-                <a
-                  href={`/events/${event.id}`}
-                  onClick={(e) => handleLaunch(e, event.id, event.title)}
+                <Link
+                  to={`/events/${event.id}`}
+                  id={`open-${event.id}`}
+                  data-restore-focus
+                  onClick={(e) => handleLaunch(e, event.id)}
                   className="btn-primary event-card-enter flex-1 py-2 text-xs text-center cursor-pointer"
                   aria-label={`${exp.ctaLabel} for ${event.title}`}
                 >
                   {exp.ctaLabel} <ArrowRight size={13} />
-                </a>
+                </Link>
                 {event.registerUrl && event.status === 'upcoming' && (
                   <a
                     href={event.registerUrl}
@@ -381,7 +388,7 @@ export default function Events(): JSX.Element {
                 )}
               </div>
               </div>
-            </motion.article>
+            </article>
           )
         })}
       </section>
@@ -402,9 +409,7 @@ export default function Events(): JSX.Element {
             <button
               type="button"
               onClick={() => {
-                setFilter('All')
-                setTagFilter('All')
-                setQuery('')
+                updateFilters({ status: 'All', tag: 'All', q: '' })
               }}
               className="btn-primary px-5 py-2 text-xs"
             >

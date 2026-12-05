@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useMatch } from 'react-router-dom'
 import { Mail, MapPin, Globe, FolderCheck, Terminal, ArrowUp } from 'lucide-react'
 import LazyRetroShaderBg from '../visuals/LazyRetroShaderBg'
 
@@ -8,6 +8,7 @@ function formatTaskbarTime(date: Date): string {
 }
 
 export default function Footer(): JSX.Element {
+  const isBlogTheme = Boolean(useMatch('/blogs/:id'))
   const [timeStr, setTimeStr] = useState(() => formatTaskbarTime(new Date()))
   const [startOpen, setStartOpen] = useState(false)
   const startMenuRef = useRef<HTMLDivElement>(null)
@@ -38,11 +39,30 @@ export default function Footer(): JSX.Element {
   }, [startOpen])
 
   return (
-    <footer className="relative mt-10 sm:mt-14 border-t-4 border-[#111111] bg-[#FFFDF5] overflow-visible">
-      <LazyRetroShaderBg variant="footer" className="absolute inset-0 z-0 overflow-hidden" />
-      {/* Acid Lime Ticker Strip (pauses on hover) */}
-      <div className="marquee-wrap bg-secondary border-b-2 border-[#111111] py-1.5 sm:py-2 overflow-hidden">
-        <div className="animate-marquee font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-[#111111]">
+    <footer
+      className={`relative border-t-4 overflow-visible transition-colors duration-300 ${
+        isBlogTheme ? 'mt-0' : 'mt-10 sm:mt-14 border-[#111111] bg-[#FFFDF5]'
+      }`}
+      style={
+        isBlogTheme
+          ? {
+              backgroundColor: 'var(--event-bg)',
+              borderColor: 'var(--event-accent)',
+              backgroundImage: 'var(--event-light), var(--event-pattern)',
+              backgroundSize: 'auto, var(--event-pattern-size)',
+            }
+          : undefined
+      }
+    >
+      {!isBlogTheme && <LazyRetroShaderBg variant="footer" className="absolute inset-0 z-0 overflow-hidden" />}
+      {/* Acid Lime / Theme Accent Ticker Strip (pauses on hover) */}
+      <div
+        className={`marquee-wrap border-b-2 border-[#111111] py-1.5 sm:py-2 overflow-hidden ${
+          isBlogTheme ? '' : 'bg-secondary text-[#111111]'
+        }`}
+        style={isBlogTheme ? { backgroundColor: 'var(--event-accent)', color: 'var(--event-on-accent)' } : undefined}
+      >
+        <div className="animate-marquee font-mono text-xs sm:text-sm font-bold uppercase tracking-widest">
           {[...Array(8)].map((_, i) => (
             <span key={i} className="mx-6 flex items-center gap-6">
               <span>24/7 TECH SOCIETY</span>
@@ -151,7 +171,16 @@ export default function Footer(): JSX.Element {
       </div>
 
       {/* Classic Win95 Bottom Taskbar */}
-      <div className="relative z-20 bg-[#D4D0C8] border-t-2 border-[#111111] px-3 sm:px-6 py-2 flex items-center justify-between gap-3 flex-wrap">
+      <div
+        className={`relative z-20 border-t-2 px-3 sm:px-6 py-2 flex items-center justify-between gap-3 flex-wrap transition-colors duration-300 ${
+          isBlogTheme ? '' : 'bg-[#D4D0C8] border-[#111111]'
+        }`}
+        style={
+          isBlogTheme
+            ? { backgroundColor: 'var(--event-panel)', color: 'var(--event-ink)', borderColor: 'var(--event-accent)' }
+            : undefined
+        }
+      >
         <div ref={startMenuRef} className="relative flex items-center gap-3">
           {startOpen && (
             <div
