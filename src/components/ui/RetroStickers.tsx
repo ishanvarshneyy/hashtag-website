@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 
 interface DraggableStickerProps {
@@ -310,6 +310,10 @@ export function RetroStampSticker({
   )
 }
 
+function formatStatusTime(date: Date): string {
+  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }).toUpperCase()
+}
+
 /** Classic Win95 status footer bar echoing the bottom bar of insta-posts */
 export function Win95StatusBar({
   left = 'File Saved',
@@ -320,6 +324,15 @@ export function Win95StatusBar({
   center?: string
   right?: string
 }) {
+  const [timeStr, setTimeStr] = useState(() => formatStatusTime(new Date()))
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setTimeStr(formatStatusTime(new Date()))
+    }, 30000)
+    return () => window.clearInterval(id)
+  }, [])
+
   return (
     <div className="bg-[#D4D0C8] border-t-2 border-[#111111] px-3 py-1.5 flex items-center justify-between gap-2 font-mono text-[11px] font-bold text-[#111111]">
       <div className="flex items-center gap-1.5 bg-[#E8E4D8] border border-[#111111] px-2 py-0.5 shadow-win95-in">
@@ -336,7 +349,7 @@ export function Win95StatusBar({
           <span className="inline-block w-2 h-2 rounded-full bg-[#22C55E] border border-[#111111]" aria-hidden="true" />
           <span>{right}</span>
         </div>
-        <span className="hidden sm:inline font-pixel text-[10px]">10:17 AM</span>
+        <span className="hidden sm:inline font-pixel text-[10px] tabular-nums">{timeStr}</span>
       </div>
     </div>
   )

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Mail, Search } from 'lucide-react'
+import { Mail, Search, X } from 'lucide-react'
 import { Win95WindowControls } from '../components/ui/Win95Controls'
 import {
   AsteriskPinSticker,
@@ -212,8 +212,18 @@ export default function Alumni(): JSX.Element {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search alumni by name or role..."
               aria-label="Search alumni"
-              className="w-full bg-white border-2 border-[#111111] pl-9 pr-3 py-2 font-mono text-xs sm:text-sm text-[#111111] shadow-win95-in outline-none focus:border-primary"
+              className="w-full bg-white border-2 border-[#111111] pl-9 pr-9 py-2 font-mono text-xs sm:text-sm text-[#111111] shadow-win95-in outline-none focus:border-primary"
             />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="Clear alumni search"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#111111] hover:text-accent-red cursor-pointer"
+              >
+                <X size={14} />
+              </button>
+            )}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2">
             {BATCH_FILTERS.map((batch) => {

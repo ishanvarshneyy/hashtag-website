@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { Mail, MapPin, Globe, FolderCheck } from 'lucide-react'
-import RetroShaderBg from '../visuals/RetroShaderBg'
+import { Mail, MapPin, Globe, FolderCheck, Terminal, ArrowUp } from 'lucide-react'
+import LazyRetroShaderBg from '../visuals/LazyRetroShaderBg'
 
 function formatTaskbarTime(date: Date): string {
   return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }).toLowerCase()
@@ -9,6 +9,8 @@ function formatTaskbarTime(date: Date): string {
 
 export default function Footer(): JSX.Element {
   const [timeStr, setTimeStr] = useState(() => formatTaskbarTime(new Date()))
+  const [startOpen, setStartOpen] = useState(false)
+  const startMenuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -16,9 +18,28 @@ export default function Footer(): JSX.Element {
     }, 30000)
     return () => window.clearInterval(id)
   }, [])
+
+  useEffect(() => {
+    if (!startOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setStartOpen(false)
+    }
+    const onClick = (e: MouseEvent) => {
+      if (startMenuRef.current && !startMenuRef.current.contains(e.target as Node)) {
+        setStartOpen(false)
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('mousedown', onClick)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('mousedown', onClick)
+    }
+  }, [startOpen])
+
   return (
-    <footer className="relative mt-10 sm:mt-14 border-t-4 border-[#111111] bg-[#FFFDF5] overflow-hidden">
-      <RetroShaderBg variant="footer" className="absolute inset-0 z-0" />
+    <footer className="relative mt-10 sm:mt-14 border-t-4 border-[#111111] bg-[#FFFDF5] overflow-visible">
+      <LazyRetroShaderBg variant="footer" className="absolute inset-0 z-0 overflow-hidden" />
       {/* Acid Lime Ticker Strip (pauses on hover) */}
       <div className="marquee-wrap bg-secondary border-b-2 border-[#111111] py-1.5 sm:py-2 overflow-hidden">
         <div className="animate-marquee font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-[#111111]">
@@ -128,13 +149,68 @@ export default function Footer(): JSX.Element {
       </div>
 
       {/* Classic Win95 Bottom Taskbar */}
-      <div className="bg-[#D4D0C8] border-t-2 border-[#111111] px-3 sm:px-6 py-2 flex items-center justify-between gap-3 flex-wrap">
-        <div className="flex items-center gap-3">
+      <div className="relative z-20 bg-[#D4D0C8] border-t-2 border-[#111111] px-3 sm:px-6 py-2 flex items-center justify-between gap-3 flex-wrap">
+        <div ref={startMenuRef} className="relative flex items-center gap-3">
+          {startOpen && (
+            <div
+              role="menu"
+              aria-label="Hashtag Start Menu"
+              className="absolute bottom-full left-0 mb-2 w-60 win95-window bg-[#D4D0C8] z-50 overflow-hidden"
+            >
+              <div className="bg-primary text-white px-3 py-2 border-b-2 border-[#111111] font-pixel text-xs flex items-center justify-between">
+                <span>HASHTAG_OS v2.6</span>
+                <span className="bg-secondary text-[#111111] px-1.5 py-0.5 text-[10px]">MENU</span>
+              </div>
+              <div className="p-1.5 flex flex-col gap-1 font-mono text-xs font-bold">
+                {[
+                  { label: 'Home', to: '/' },
+                  { label: 'About Society', to: '/about' },
+                  { label: 'Events Directory', to: '/events' },
+                  { label: 'Core Team', to: '/team' },
+                  { label: 'Journal & Blogs', to: '/blogs' },
+                  { label: 'Alumni Archive', to: '/alumni' },
+                ].map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setStartOpen(false)}
+                    className="px-2.5 py-1.5 bg-white hover:bg-secondary border border-[#111111] transition-colors flex items-center justify-between"
+                  >
+                    <span>&gt; {item.label}</span>
+                  </NavLink>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStartOpen(false)
+                    window.dispatchEvent(new CustomEvent('open-terminal-modal'))
+                  }}
+                  className="px-2.5 py-1.5 bg-[#111111] text-secondary hover:bg-primary hover:text-white border border-[#111111] transition-colors flex items-center gap-2 text-left cursor-pointer"
+                >
+                  <Terminal size={13} /> HASHTAG_TERM.EXE
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStartOpen(false)
+                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                  }}
+                  className="px-2.5 py-1.5 bg-[#F5F0DC] hover:bg-tertiary border border-[#111111] transition-colors flex items-center gap-2 text-left cursor-pointer"
+                >
+                  <ArrowUp size={13} /> Back to Top
+                </button>
+              </div>
+            </div>
+          )}
+
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            aria-label="Scroll back to top"
-            className="win95-btn px-3 py-1 text-xs font-bold flex items-center gap-1.5"
+            onClick={() => setStartOpen((v) => !v)}
+            aria-expanded={startOpen}
+            aria-label="Toggle Win95 Start menu"
+            className={`win95-btn px-3 py-1 text-xs font-bold flex items-center gap-1.5 ${
+              startOpen ? 'bg-secondary' : ''
+            }`}
           >
             <span className="w-2.5 h-2.5 bg-primary inline-block border border-[#111111]" />
             Start

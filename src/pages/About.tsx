@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import { MILESTONES, ABOUT_CONTENT, JIMS_RELATION } from '../constants/data'
 import { Win95WindowControls } from '../components/ui/Win95Controls'
 import {
@@ -61,25 +63,66 @@ export default function About(): JSX.Element {
           </div>
         </div>
         <div className="relative p-5 sm:p-10 bg-[#FFFDF5] overflow-hidden">
-          <DraggableSticker rotate={8} className="hidden md:block absolute top-5 right-8 z-10">
-            <RetroStampSticker text="EST. JIMS GN" variant="pink" />
-          </DraggableSticker>
-          <DraggableSticker rotate={-8} className="hidden lg:block absolute top-20 right-12 z-10">
-            <StarSticker color="lime" size={38} />
-          </DraggableSticker>
-          <DraggableSticker rotate={5} className="hidden md:block absolute bottom-5 right-8 z-10">
-            <PixelCursorSticker />
-          </DraggableSticker>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-8">
+              <span className="inline-block bg-secondary border-2 border-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase shadow-retro mb-3 sm:mb-4">
+                [ OUR STORY ]
+              </span>
+              <h1 className="font-hero text-4xl sm:text-6xl text-primary drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]">
+                ABOUT HASHTAG
+              </h1>
+              <p className="mt-4 font-body text-base sm:text-lg text-[#111111] bg-white border-2 border-[#111111] p-4 sm:p-5 shadow-retro leading-relaxed whitespace-pre-line">
+                {ABOUT_CONTENT}
+              </p>
+            </div>
 
-          <span className="inline-block bg-secondary border-2 border-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase shadow-retro mb-3 sm:mb-4">
-            [ OUR STORY ]
-          </span>
-          <h1 className="font-hero text-4xl sm:text-6xl text-primary drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]">
-            ABOUT HASHTAG
-          </h1>
-          <p className="mt-4 max-w-3xl font-body text-base sm:text-lg text-[#111111] bg-white border-2 border-[#111111] p-4 sm:p-5 shadow-retro leading-relaxed whitespace-pre-line">
-            {ABOUT_CONTENT}
-          </p>
+            <div className="lg:col-span-4 space-y-4">
+              <div className="win95-window bg-[#111111] text-white overflow-hidden">
+                <div className="win95-titlebar bg-tertiary text-[#111111]">
+                  <span>SOCIETY_SPECS.INI</span>
+                  <Win95WindowControls />
+                </div>
+                <div className="p-4 font-mono text-xs space-y-2.5">
+                  <div className="flex items-center justify-between border-b border-white/15 pb-1.5">
+                    <span className="text-[#D4D0C8]">ESTABLISHED</span>
+                    <span className="text-secondary font-bold">2019</span>
+                  </div>
+                  <div className="flex items-center justify-between border-b border-white/15 pb-1.5">
+                    <span className="text-[#D4D0C8]">CAMPUS</span>
+                    <span className="text-white font-bold">JIMS GREATER NOIDA</span>
+                  </div>
+                  <div className="flex items-center justify-between border-b border-white/15 pb-1.5">
+                    <span className="text-[#D4D0C8]">DIVISIONS</span>
+                    <span className="text-secondary font-bold">7 TRACKS</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[#D4D0C8]">PARTNERS</span>
+                    <span className="text-tertiary font-bold">{SPONSORS.length}+ BRANDS</span>
+                  </div>
+                  <div className="pt-2 flex flex-wrap gap-2">
+                    <Link to="/events" className="btn-primary px-3 py-2 text-[11px] flex-1">
+                      EVENTS <ArrowRight size={12} />
+                    </Link>
+                    <Link to="/team" className="win95-btn px-3 py-2 text-[11px] font-bold flex-1 text-center">
+                      MEET TEAM
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              <div className="hidden lg:flex items-center justify-end gap-3 pt-1">
+                <DraggableSticker rotate={8}>
+                  <RetroStampSticker text="EST. JIMS GN" variant="pink" />
+                </DraggableSticker>
+                <DraggableSticker rotate={-8}>
+                  <StarSticker color="lime" size={34} />
+                </DraggableSticker>
+                <DraggableSticker rotate={5}>
+                  <PixelCursorSticker />
+                </DraggableSticker>
+              </div>
+            </div>
+          </div>
         </div>
         <Win95StatusBar
           left="File Saved"

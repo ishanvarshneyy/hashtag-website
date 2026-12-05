@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, ExternalLink, Calendar, Clock, MapPin, Trophy, Users, Sparkles } from 'lucide-react'
+import { ArrowRight, ExternalLink, Calendar, Clock, MapPin, Trophy, Users, Sparkles, Search, X } from 'lucide-react'
 import { EVENTS } from '../constants/data'
 import { getEventExperience } from '../components/events/eventMeta'
 import { useEventTransition } from '../components/events/EventTransitionContext'
@@ -22,6 +22,8 @@ type StatusFilter = (typeof STATUS_FILTERS)[number]
 
 export default function Events(): JSX.Element {
   const [filter, setFilter] = useState<StatusFilter>('All')
+  const [tagFilter, setTagFilter] = useState<string>('All')
+  const [query, setQuery] = useState<string>('')
   const { launchEvent } = useEventTransition()
 
   useEffect(() => {
@@ -34,9 +36,18 @@ export default function Events(): JSX.Element {
     return a.status === 'upcoming' ? -1 : 1
   })
   const upcomingCount = EVENTS.filter((ev) => ev.status === 'upcoming').length
-  const filteredEvents = sortedEvents.filter((ev) =>
-    filter === 'All' ? true : ev.status === filter
-  )
+  const availableTags = ['All', ...Array.from(new Set(EVENTS.map((ev) => ev.tag)))]
+  const normalizedQuery = query.trim().toLowerCase()
+  const filteredEvents = sortedEvents.filter((ev) => {
+    const matchesStatus = filter === 'All' ? true : ev.status === filter
+    const matchesTag = tagFilter === 'All' ? true : ev.tag === tagFilter
+    const matchesQuery =
+      !normalizedQuery ||
+      ev.title.toLowerCase().includes(normalizedQuery) ||
+      ev.description.toLowerCase().includes(normalizedQuery) ||
+      ev.tag.toLowerCase().includes(normalizedQuery)
+    return matchesStatus && matchesTag && matchesQuery
+  })
 
   const handleLaunch = (
     e: MouseEvent<HTMLElement>,
@@ -87,26 +98,74 @@ export default function Events(): JSX.Element {
           </p>
         </div>
 
-        {/* Filter Tabs */}
-        <div className="bg-[#D4D0C8] p-3 sm:p-4 flex flex-wrap items-center justify-center gap-2">
-          {STATUS_FILTERS.map((status) => {
-            const active = filter === status
-            return (
+        {/* Search + Status + Category Filter Tabs */}
+        <div className="bg-[#D4D0C8] p-3 sm:p-4 space-y-3">
+          <div className="max-w-md mx-auto relative">
+            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#111111]" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search events by name, tag, or topic..."
+              aria-label="Search events"
+              className="w-full bg-white border-2 border-[#111111] pl-9 pr-9 py-2 font-mono text-xs sm:text-sm text-[#111111] shadow-win95-in outline-none focus:border-primary"
+            />
+            {query && (
               <button
-                key={status}
                 type="button"
-                aria-pressed={active}
-                onClick={() => setFilter(status)}
-                className={`px-4 py-1.5 font-pixel text-xs uppercase border-2 border-[#111111] transition-all cursor-pointer ${
-                  active
-                    ? 'bg-secondary text-[#111111] shadow-retro -translate-y-0.5'
-                    : 'bg-white text-[#111111] hover:bg-[#F5F0DC]'
-                }`}
+                onClick={() => setQuery('')}
+                aria-label="Clear event search"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#111111] hover:text-accent-red cursor-pointer"
               >
-                {status === 'All' ? 'ALL EVENTS' : status.toUpperCase()}
+                <X size={14} />
               </button>
-            )
-          })}
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {STATUS_FILTERS.map((status) => {
+              const active = filter === status
+              return (
+                <button
+                  key={status}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setFilter(status)
+                    if (status === 'All') setTagFilter('All')
+                  }}
+                  className={`px-4 py-1.5 font-pixel text-xs uppercase border-2 border-[#111111] transition-all cursor-pointer ${
+                    active
+                      ? 'bg-secondary text-[#111111] shadow-retro -translate-y-0.5'
+                      : 'bg-white text-[#111111] hover:bg-[#F5F0DC]'
+                  }`}
+                >
+                  {status === 'All' ? 'ALL EVENTS' : status.toUpperCase()}
+                </button>
+              )
+            })}
+            <span className="hidden sm:inline-block h-5 w-0.5 bg-[#111111]/30 mx-1" aria-hidden="true" />
+            {availableTags
+              .filter((t) => t !== 'All')
+              .map((tag) => {
+                const active = tagFilter === tag
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setTagFilter(active ? 'All' : tag)}
+                    className={`px-2.5 py-1 font-mono text-[11px] font-bold uppercase border-2 border-[#111111] transition-all cursor-pointer ${
+                      active
+                        ? 'bg-primary text-white shadow-retro'
+                        : 'bg-[#FFFDF5] text-[#111111] hover:bg-tertiary/30'
+                    }`}
+                  >
+                    #{tag}
+                  </button>
+                )
+              })}
+          </div>
         </div>
         <Win95StatusBar
           left="File Saved"
@@ -288,7 +347,11 @@ export default function Events(): JSX.Element {
             </p>
             <button
               type="button"
-              onClick={() => setFilter('All')}
+              onClick={() => {
+                setFilter('All')
+                setTagFilter('All')
+                setQuery('')
+              }}
               className="btn-primary px-5 py-2 text-xs"
             >
               VIEW ALL EVENTS

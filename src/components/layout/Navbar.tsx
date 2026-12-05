@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Menu, Mail, Send, CheckCircle, AlertCircle, Globe, ArrowRight, UserPlus } from 'lucide-react'
+import { X, Menu, Mail, Send, CheckCircle, AlertCircle, Globe, ArrowRight, UserPlus, Terminal } from 'lucide-react'
 import { Win95WindowControls } from '../ui/Win95Controls'
+import HashtagTerminal from '../ui/HashtagTerminal'
 
 interface NavItem {
   label: string
@@ -232,13 +233,27 @@ function FormField({
 export default function Navbar(): JSX.Element {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [contactOpen, setContactOpen] = useState(false)
+  const [terminalOpen, setTerminalOpen] = useState(false)
   const location = useLocation()
 
   useEffect(() => {
     const onOpenContact = () => setContactOpen(true)
+    const onOpenTerminal = () => setTerminalOpen(true)
     window.addEventListener('open-contact-modal', onOpenContact)
-    return () => window.removeEventListener('open-contact-modal', onOpenContact)
+    window.addEventListener('open-terminal-modal', onOpenTerminal)
+    return () => {
+      window.removeEventListener('open-contact-modal', onOpenContact)
+      window.removeEventListener('open-terminal-modal', onOpenTerminal)
+    }
   }, [])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && terminalOpen) setTerminalOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [terminalOpen])
 
   useEffect(() => {
     setMobileOpen(false)
@@ -262,11 +277,11 @@ export default function Navbar(): JSX.Element {
       <header className="fixed top-0 left-0 right-0 z-[100] border-b-2 border-[#111111] bg-[#D4D0C8] text-[#111111] shadow-retro">
         {/* 1. Menu + Navigation Bar */}
         <div className="px-3 sm:px-6 py-1.5 flex items-center justify-between border-b-2 border-[#111111] bg-[#D4D0C8]">
-          <div className="flex items-center gap-3">
-            <NavLink to="/" className="flex items-center gap-2 group" aria-label="Home">
-              <div className="bg-[#111111] border-2 border-[#111111] px-2.5 py-1 shadow-retro flex items-center gap-2 hover:bg-primary transition-colors">
-                <img src="/hashtag-logo.png" alt="Hashtag Official" className="h-7 w-auto object-contain" />
-                <span className="font-pixel text-xs sm:text-sm font-bold text-secondary hidden sm:inline">
+          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+            <NavLink to="/" className="flex items-center gap-2 group flex-shrink-0" aria-label="Home">
+              <div className="bg-[#111111] border-2 border-[#111111] px-2.5 py-1 shadow-retro flex items-center gap-2 hover:bg-primary transition-colors whitespace-nowrap">
+                <img src="/hashtag-logo.png" alt="Hashtag Official" className="h-7 w-auto object-contain flex-shrink-0" />
+                <span className="font-pixel text-xs sm:text-sm font-bold text-secondary hidden sm:inline whitespace-nowrap">
                   #HASHTAG
                 </span>
               </div>
@@ -276,22 +291,22 @@ export default function Navbar(): JSX.Element {
               href="https://jimsgn.org/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center bg-[#111111] border-2 border-[#111111] px-2.5 py-1 shadow-retro hover:bg-primary transition-colors"
+              className="flex items-center bg-[#111111] border-2 border-[#111111] px-2.5 py-1 shadow-retro hover:bg-primary transition-colors flex-shrink-0"
               aria-label="JIMS Greater Noida"
             >
-              <img src="/jims-logo.png" alt="JIMS Greater Noida" className="h-6 sm:h-7 w-auto object-contain" />
+              <img src="/jims-logo.png" alt="JIMS Greater Noida" className="h-6 sm:h-7 w-auto object-contain flex-shrink-0" />
             </a>
           </div>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1.5">
+          {/* Desktop Navigation Links (lg+ so 768px tablets never crowd/clip) */}
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
             {NAV_ITEMS.map(({ label, path }) => (
               <NavLink
                 key={path}
                 to={path}
                 end={path === '/'}
                 className={({ isActive }) =>
-                  `px-3 py-1.5 font-pixel text-xs uppercase border-2 transition-all duration-150 ${
+                  `px-2.5 xl:px-3 py-1.5 font-pixel text-xs uppercase border-2 whitespace-nowrap transition-all duration-150 ${
                     isActive
                       ? 'bg-secondary text-[#111111] border-[#111111] shadow-retro font-bold'
                       : 'bg-[#D4D0C8] text-[#111111] border-transparent hover:border-[#111111] hover:bg-white'
@@ -303,27 +318,27 @@ export default function Navbar(): JSX.Element {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-shrink-0">
             <a
               href="https://www.instagram.com/hashtag.jemtec"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex btn-primary px-3 py-1.5 text-xs"
+              className="hidden sm:inline-flex btn-primary px-3 py-1.5 text-xs whitespace-nowrap"
             >
-              <UserPlus size={13} />
+              <UserPlus size={13} className="flex-shrink-0" />
               <span>JOIN HASHTAG</span>
             </a>
 
             <button
               onClick={() => setContactOpen(true)}
-              className="hidden lg:inline-flex win95-btn items-center gap-1.5 px-3 py-1.5 text-xs font-bold"
+              className="hidden xl:inline-flex win95-btn items-center gap-1.5 px-3 py-1.5 text-xs font-bold whitespace-nowrap"
             >
-              <Mail size={13} />
+              <Mail size={13} className="flex-shrink-0" />
               <span>CONTACT</span>
             </button>
 
             <button
-              className="md:hidden win95-btn p-1.5"
+              className="lg:hidden win95-btn p-1.5"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
@@ -341,6 +356,16 @@ export default function Navbar(): JSX.Element {
             <Globe size={13} className="text-primary flex-shrink-0" />
             <span className="text-[#111111] truncate select-all">{addressUrl}</span>
           </div>
+          <button
+            type="button"
+            onClick={() => setTerminalOpen(true)}
+            className="win95-btn px-2 sm:px-2.5 py-0.5 text-xs font-bold flex items-center gap-1 flex-shrink-0"
+            aria-label="Open interactive terminal"
+            title="Launch HASHTAG_TERM.EXE"
+          >
+            <Terminal size={12} />
+            <span className="hidden sm:inline">TERM</span>
+          </button>
           <NavLink
             to="/events"
             className="win95-btn px-2.5 py-0.5 text-xs font-bold flex items-center gap-1 flex-shrink-0"
@@ -433,6 +458,44 @@ export default function Navbar(): JSX.Element {
       {/* Contact Modal */}
       <AnimatePresence>
         {contactOpen && <ContactModal onClose={() => setContactOpen(false)} />}
+      </AnimatePresence>
+
+      {/* Global Interactive Terminal Modal */}
+      <AnimatePresence>
+        {terminalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setTerminalOpen(false)
+            }}
+            className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Hashtag Interactive Terminal"
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.2 }}
+              className="w-full max-w-xl"
+            >
+              <div className="flex justify-end mb-2">
+                <button
+                  type="button"
+                  onClick={() => setTerminalOpen(false)}
+                  className="win95-btn px-2.5 py-1 text-xs font-bold flex items-center gap-1"
+                >
+                  <X size={13} /> CLOSE [ESC]
+                </button>
+              </div>
+              <HashtagTerminal onNavigate={() => setTerminalOpen(false)} />
+            </motion.div>
+          </motion.div>
+        )}
       </AnimatePresence>
     </>
   )

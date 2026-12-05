@@ -1,14 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowRight, Sparkles, Terminal, Layers, Zap, UserPlus, Globe } from 'lucide-react'
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Sparkles,
+  Terminal,
+  Layers,
+  Zap,
+  UserPlus,
+  X,
+} from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { STATS } from '../constants/data'
-import RetroShaderBg from '../components/visuals/RetroShaderBg'
+import LazyRetroShaderBg from '../components/visuals/LazyRetroShaderBg'
 import HangingDomainsCanvas from '../components/visuals/HangingDomainsCanvas'
 import StarRoadmapBoard from '../components/ui/StarRoadmapBoard'
 import FaqSweepSection from '../components/ui/FaqSweepSection'
+import HashtagTerminal from '../components/ui/HashtagTerminal'
 import { Win95WindowControls } from '../components/ui/Win95Controls'
 import {
   AsteriskPinSticker,
@@ -51,13 +63,13 @@ const PILLARS = [
 ]
 
 const EVENT_PHOTOS = [
-  { src: '/images/Events/photos/img1.png', alt: 'Event Moment 1', label: 'HACK_01.PNG' },
-  { src: '/images/Events/photos/img2.png', alt: 'Event Moment 2', label: 'HACK_02.PNG' },
-  { src: '/images/Events/photos/img3.png', alt: 'Event Moment 3', label: 'WORKSHOP.PNG' },
-  { src: '/images/Events/photos/img4.png', alt: 'Event Moment 4', label: 'TEAM_04.PNG' },
-  { src: '/images/Events/photos/img5.png', alt: 'Event Moment 5', label: 'STAGE_05.PNG' },
-  { src: '/images/Events/photos/img6.png', alt: 'Event Moment 6', label: 'CROWD_06.PNG' },
-  { src: '/images/Events/photos/img7.png', alt: 'Event Moment 7', label: 'FINALE_07.PNG' },
+  { src: '/images/Events/photos/img1.png', alt: 'Hacktivate opening ceremony and crowd', label: 'HACK_01.PNG', caption: 'Hacktivate — Full house at JIMS Greater Noida' },
+  { src: '/images/Events/photos/img2.png', alt: 'Student teams collaborating during hackathon', label: 'HACK_02.PNG', caption: 'Late-night sprint — Teams shipping prototypes' },
+  { src: '/images/Events/photos/img3.png', alt: 'Hands-on technical workshop session', label: 'WORKSHOP.PNG', caption: 'Hands-on technical & design workshop' },
+  { src: '/images/Events/photos/img4.png', alt: 'Hashtag organizing team portrait', label: 'TEAM_04.PNG', caption: 'Core crew & volunteers behind the scenes' },
+  { src: '/images/Events/photos/img5.png', alt: 'Main stage presentation and judging', label: 'STAGE_05.PNG', caption: 'Main stage pitch & mentor evaluation' },
+  { src: '/images/Events/photos/img6.png', alt: 'Participants engaged in tech event', label: 'CROWD_06.PNG', caption: '500+ builders across campus editions' },
+  { src: '/images/Events/photos/img7.png', alt: 'Winners and closing ceremony', label: 'FINALE_07.PNG', caption: 'Closing ceremony & prize distribution' },
 ]
 
 function StatCounter({ stat }: { stat: (typeof STATS)[0] }) {
@@ -67,11 +79,16 @@ function StatCounter({ stat }: { stat: (typeof STATS)[0] }) {
   useEffect(() => {
     const el = ref.current
     if (!el) return
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) {
+      el.textContent = stat.value.toString()
+      return
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries[0].isIntersecting || triggered.current) return
         triggered.current = true
-        const dur = 1200
+        const dur = 1100
         const t0 = performance.now()
         const tick = (now: number) => {
           const p = Math.min((now - t0) / dur, 1)
@@ -89,7 +106,7 @@ function StatCounter({ stat }: { stat: (typeof STATS)[0] }) {
 
   return (
     <div className="text-center py-1">
-      <div className="font-pixel text-2xl sm:text-3xl font-bold text-secondary leading-none">
+      <div className="font-pixel text-2xl sm:text-3xl font-bold text-secondary leading-none tabular-nums">
         <span ref={ref}>0</span>
         <span className="text-white">{stat.suffix}</span>
       </div>
@@ -110,6 +127,7 @@ const TAGLINES = [
 export default function Home(): JSX.Element {
   const galleryRevealRef = useRef<HTMLDivElement>(null)
   const [taglineIdx, setTaglineIdx] = useState(0)
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null)
 
   useEffect(() => {
     const el = galleryRevealRef.current
@@ -120,7 +138,7 @@ export default function Home(): JSX.Element {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
-        { clipPath: 'inset(6% 5% 6% 5%)', scale: 0.96 },
+        { clipPath: 'inset(4% 3% 4% 3%)', scale: 0.97 },
         {
           clipPath: 'inset(0% 0% 0% 0%)',
           scale: 1,
@@ -128,7 +146,7 @@ export default function Home(): JSX.Element {
           scrollTrigger: {
             trigger: el,
             start: 'top 88%',
-            end: 'top 30%',
+            end: 'top 35%',
             scrub: 0.6,
           },
         }
@@ -138,12 +156,30 @@ export default function Home(): JSX.Element {
     return () => ctx.revert()
   }, [])
 
+  useEffect(() => {
+    if (lightboxIdx === null) return
+    document.body.style.overflow = 'hidden'
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIdx(null)
+      if (e.key === 'ArrowRight') setLightboxIdx((i) => (i === null ? null : (i + 1) % EVENT_PHOTOS.length))
+      if (e.key === 'ArrowLeft')
+        setLightboxIdx((i) => (i === null ? null : (i - 1 + EVENT_PHOTOS.length) % EVENT_PHOTOS.length))
+    }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [lightboxIdx])
+
+  const activePhoto = lightboxIdx !== null ? EVENT_PHOTOS[lightboxIdx] : null
+
   return (
     <div className="w-full overflow-x-clip">
       {/* ════════════════════════════════════════════════════════
-          HERO SECTION — Acid Lime + Cobalt Blue Win95 Showcase
+          HERO SECTION — Asymmetric Retro OS Desktop + Live Terminal
           ════════════════════════════════════════════════════════ */}
-      <section className="px-3 sm:px-6 pt-2 pb-5 sm:py-5 min-h-[calc(100dvh-78px)] md:min-h-[calc(100dvh-84px)] flex flex-col justify-center">
+      <section className="px-3 sm:px-6 pt-3 pb-6 sm:py-6 flex flex-col justify-center">
         <div className="max-w-7xl mx-auto w-full">
           <div className="win95-window overflow-hidden">
             {/* Window Title Bar */}
@@ -160,110 +196,143 @@ export default function Home(): JSX.Element {
               </div>
             </div>
 
-            {/* Classic IE Menu Bar + Address Bar (echoing insta-posts chrome) */}
-            <div className="bg-[#D4D0C8] border-b-2 border-[#111111]">
-              <div className="hidden sm:flex items-center justify-between px-3 py-1 border-b border-[#111111]/30 font-mono text-[11px] font-bold text-[#111111]">
-                <div className="flex items-center gap-4">
-                  <span><span className="underline">F</span>ile</span>
-                  <span><span className="underline">E</span>dit</span>
-                  <span><span className="underline">V</span>iew</span>
-                  <span>F<span className="underline">a</span>vorites</span>
-                  <span><span className="underline">T</span>ools</span>
-                  <span><span className="underline">H</span>elp</span>
+            {/* Asymmetric Desktop Stage */}
+            <div className="bg-halftone-lime border-b-2 border-[#111111] p-4 sm:p-7 lg:p-9 relative overflow-hidden">
+              <LazyRetroShaderBg variant="hero" className="absolute inset-0 z-0" />
+
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                {/* Left Column: Editorial Display + Manifesto + Terminal */}
+                <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setTaglineIdx((i) => (i + 1) % TAGLINES.length)}
+                      className="inline-flex items-center gap-2 bg-white border-2 border-[#111111] px-3 py-1 shadow-retro font-mono text-xs font-bold uppercase tracking-wider hover:bg-tertiary transition-colors cursor-pointer"
+                      title="Click to cycle motto"
+                    >
+                      <span>[ {TAGLINES[taglineIdx]} ]</span>
+                      <span className="text-primary font-pixel" aria-hidden="true">↻</span>
+                    </button>
+                    <span className="bg-[#111111] text-secondary border-2 border-[#111111] px-2.5 py-1 font-mono text-xs font-bold">
+                      EST. 2019
+                    </span>
+                  </div>
+
+                  <motion.h1
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35 }}
+                    className="font-hero text-4xl sm:text-6xl xl:text-7xl text-primary tracking-wide leading-[0.96] drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[5px_5px_0px_#111111]"
+                  >
+                    HASHTAG
+                    <br />
+                    OFFICIAL
+                  </motion.h1>
+
+                  <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, delay: 0.06 }}
+                    className="max-w-2xl font-body text-[15px] sm:text-base font-medium text-[#111111] bg-white border-2 border-[#111111] px-4 py-3 shadow-retro leading-relaxed"
+                  >
+                    JIMS Greater Noida&apos;s premier technical society — a builder collective dedicated to{' '}
+                    <span className="font-bold text-primary">engineering</span>,{' '}
+                    <span className="font-bold text-tertiary-ink">visual design</span>, and{' '}
+                    <span className="font-bold underline">student-led hackathons</span>.
+                  </motion.p>
+
+                  {/* Primary Action Row */}
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href="https://www.instagram.com/hashtag.jemtec"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary px-5 py-3 text-xs sm:text-sm"
+                    >
+                      <UserPlus size={16} /> JOIN HASHTAG
+                    </a>
+                    <Link to="/events" className="btn-ghost px-5 py-3 text-xs sm:text-sm">
+                      EXPLORE EVENTS <ArrowRight size={15} />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new CustomEvent('open-terminal-modal'))}
+                      className="lg:hidden win95-btn px-4 py-3 text-xs font-bold inline-flex items-center gap-1.5"
+                    >
+                      <Terminal size={14} /> TERMINAL
+                    </button>
+                  </div>
+
+                  {/* Embedded Live Retro Terminal (Desktop/Tablet) */}
+                  <div className="hidden md:block pt-1">
+                    <HashtagTerminal compact />
+                  </div>
                 </div>
-                <span className="text-[10px] uppercase tracking-wider text-[#2B2B2B]">
-                  ★ DRAG STICKERS AROUND
-                </span>
-              </div>
-              <div className="px-3 py-1.5 flex items-center gap-2 font-mono text-xs">
-                <span className="hidden sm:inline font-bold text-[#111111]">Address</span>
-                <div className="flex-1 bg-white border-2 border-[#111111] shadow-win95-in px-2.5 py-1 flex items-center gap-2 min-w-0">
-                  <Globe size={13} className="text-primary flex-shrink-0" aria-hidden="true" />
-                  <span className="truncate text-[#111111] font-bold">
-                    http://www.HASHTAG_CORE.com/2026/
-                  </span>
+
+                {/* Right Column: Zine Collage & Live Society Snapshot (inspired by insta-posts) */}
+                <div className="lg:col-span-5 relative">
+                  <div className="bg-halftone-blue border-2 border-[#111111] p-4 sm:p-5 sm:pb-10 shadow-retro-lg relative">
+                    {/* Floating Die-Cut Stickers inside Collage Stage (safe from CTAs & text) */}
+                    <DraggableSticker rotate={-10} className="hidden sm:block absolute -top-4 -left-4 z-20">
+                      <StarSticker color="pink" size={38} />
+                    </DraggableSticker>
+                    <DraggableSticker rotate={6} className="hidden sm:block absolute -top-4 right-3 z-20">
+                      <CodingInProgressSticker />
+                    </DraggableSticker>
+                    <DraggableSticker rotate={-5} className="hidden sm:block absolute -bottom-5 left-4 z-20">
+                      <CreatedToCreateSticker />
+                    </DraggableSticker>
+                    <DraggableSticker rotate={4} className="hidden sm:block absolute -bottom-5 right-4 z-20">
+                      <div className="flex items-end gap-1.5">
+                        <HelloWorldSticker />
+                        <PixelCursorSticker />
+                      </div>
+                    </DraggableSticker>
+
+                    {/* Tilted Polaroid Win95 Window */}
+                    <div className="win95-window bg-white overflow-hidden rotate-1 hover:rotate-0 transition-transform duration-200 relative z-10">
+                      <div className="win95-titlebar bg-tertiary text-[#111111]">
+                        <span className="truncate">CORE_26_SNAPSHOT.PNG</span>
+                        <Win95WindowControls />
+                      </div>
+                      <div className="p-2.5 bg-[#FFFDF5]">
+                        <div className="relative aspect-[4/3] border-2 border-[#111111] overflow-hidden bg-[#111111]">
+                          <img
+                            src="/images/Events/photos/img1.png"
+                            alt="Hashtag Official hackathon and tech community"
+                            className="w-full h-full object-cover"
+                            decoding="async"
+                          />
+                          <span className="absolute top-2 left-2 bg-secondary text-[#111111] border-2 border-[#111111] px-2 py-0.5 font-pixel text-[10px] font-bold shadow-retro">
+                            HELLO, WE ARE #HASHTAG
+                          </span>
+                        </div>
+                        <div className="mt-2.5 flex items-center justify-between gap-2 font-mono text-xs font-bold text-[#111111]">
+                          <span className="truncate">HACKTIVATE &amp; WORKSHOPS</span>
+                          <Link
+                            to="/team"
+                            className="bg-primary text-white border border-[#111111] px-2 py-0.5 hover:bg-secondary hover:text-[#111111] transition-colors flex-shrink-0"
+                          >
+                            CORE &apos;26 →
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Mini Quick-Jump Directory Strip inside Collage */}
+                    <div className="mt-4 mb-2 sm:mb-4 bg-[#FFFDF5] border-2 border-[#111111] p-2.5 shadow-retro flex items-center justify-between gap-2 relative z-10">
+                      <span className="font-mono text-[11px] font-bold uppercase text-[#111111] truncate">
+                        ★ DRAG STICKERS OR TYPE IN TERM
+                      </span>
+                      <Link
+                        to="/about"
+                        className="font-pixel text-[11px] text-primary hover:underline flex-shrink-0"
+                      >
+                        STORY →
+                      </Link>
+                    </div>
+                  </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setTaglineIdx((i) => (i + 1) % TAGLINES.length)}
-                  className="win95-btn px-2.5 py-1 font-pixel text-[11px] font-bold flex-shrink-0"
-                  title="Cycle hero tagline"
-                >
-                  GO ↻
-                </button>
-              </div>
-            </div>
-
-            {/* Acid Lime Banner Header + Cursor-Reactive Y2K Shader */}
-            <div className="bg-halftone-lime border-b-2 border-[#111111] px-4 sm:px-10 lg:px-12 py-6 sm:py-9 lg:py-10 text-center relative overflow-hidden">
-              <RetroShaderBg variant="hero" className="absolute inset-0 z-0" />
-
-              {/* Draggable Die-Cut Stickers */}
-              <DraggableSticker rotate={-10} className="hidden md:block absolute top-5 left-6 z-20">
-                <StarSticker color="pink" size={42} />
-              </DraggableSticker>
-              <DraggableSticker rotate={6} className="hidden md:block absolute top-5 right-6 z-20">
-                <CodingInProgressSticker />
-              </DraggableSticker>
-              <DraggableSticker rotate={-6} className="hidden lg:block absolute bottom-5 left-8 z-20">
-                <CreatedToCreateSticker />
-              </DraggableSticker>
-              <DraggableSticker rotate={5} className="hidden md:block absolute bottom-5 right-8 z-20">
-                <div className="flex items-end gap-2">
-                  <HelloWorldSticker />
-                  <PixelCursorSticker />
-                </div>
-              </DraggableSticker>
-
-              <div className="relative z-10">
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35 }}
-                className="inline-block bg-white border-2 border-[#111111] px-3 py-1 shadow-retro font-mono text-xs font-bold uppercase tracking-wider sm:tracking-widest mb-3 sm:mb-4"
-              >
-                [ {TAGLINES[taglineIdx]} ]
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4, delay: 0.05 }}
-                className="font-hero text-4xl sm:text-6xl md:text-7xl xl:text-8xl text-primary tracking-wide leading-[0.98] drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]"
-              >
-                HASHTAG OFFICIAL
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.1 }}
-                className="mt-3 sm:mt-4 max-w-2xl mx-auto font-body text-[15px] sm:text-base lg:text-lg font-medium text-[#111111] bg-white border-2 border-[#111111] px-4 sm:px-5 py-2.5 sm:py-3 shadow-retro"
-              >
-                A community-driven tech hub dedicated to{' '}
-                <span className="font-bold text-primary">building</span>,{' '}
-                <span className="font-bold text-tertiary-ink">designing</span>, and{' '}
-                <span className="font-bold underline">leading</span> the future of technology.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.15 }}
-                className="mt-5 sm:mt-6 flex flex-row flex-wrap items-center justify-center gap-3 sm:gap-4"
-              >
-                <a
-                  href="https://www.instagram.com/hashtag.jemtec"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary px-6 py-3 text-xs sm:text-sm"
-                >
-                  <UserPlus size={16} /> JOIN HASHTAG
-                </a>
-                <Link to="/events" className="btn-ghost px-5 py-3 text-xs sm:text-sm">
-                  EXPLORE EVENTS <ArrowRight size={15} />
-                </Link>
-              </motion.div>
               </div>
             </div>
 
@@ -280,7 +349,7 @@ export default function Home(): JSX.Element {
               {STATS.map((stat) => (
                 <div
                   key={stat.label}
-                  className="bg-[#111111]/90 border-2 border-[#111111] px-3 py-2.5 shadow-retro"
+                  className="bg-[#111111]/95 border-2 border-[#111111] px-3 py-2.5 shadow-retro"
                 >
                   <StatCounter stat={stat} />
                 </div>
@@ -311,13 +380,13 @@ export default function Home(): JSX.Element {
                 <Win95WindowControls />
               </div>
             </div>
-            <div className="p-5 sm:p-6 bg-[#FFFDF5] border-b-2 border-[#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-5 sm:p-6 bg-[#FFFDF5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 className="font-hero text-2xl sm:text-4xl text-[#111111]">
                   CORE <span className="text-primary">DIVISIONS</span>
                 </h2>
                 <p className="font-mono text-xs font-bold text-[#111111] mt-1">
-                  ★ INTERACT: SWIPE OR PUSH THE HANGING TAGS WITH YOUR CURSOR ★
+                  ★ INTERACT: SWIPE THE HANGING TAGS OR SELECT A TRACK BELOW ★
                 </p>
               </div>
               <Link to="/team" className="win95-btn px-4 py-2 text-xs font-bold self-start sm:self-auto">
@@ -361,7 +430,7 @@ export default function Home(): JSX.Element {
       </section>
 
       {/* ════════════════════════════════════════════════════════
-          EVENT MOMENTS — Clip-Path Scroll Reveal + Polaroids
+          EVENT MOMENTS — Interactive Polaroid Gallery + Lightbox
           ════════════════════════════════════════════════════════ */}
       <section className="px-3 sm:px-6 py-8 sm:py-10">
         <div className="max-w-7xl mx-auto">
@@ -376,25 +445,32 @@ export default function Home(): JSX.Element {
 
             <div className="p-4 sm:p-7 bg-[#FFFDF5]">
               <div className="flex items-center justify-between mb-5 sm:mb-6 flex-wrap gap-3">
-                <h2 className="font-pixel text-2xl sm:text-4xl text-[#111111]">
-                  EVENT <span className="text-primary">MOMENTS</span>
-                </h2>
+                <div>
+                  <h2 className="font-pixel text-2xl sm:text-4xl text-[#111111]">
+                    EVENT <span className="text-primary">MOMENTS</span>
+                  </h2>
+                  <p className="font-mono text-xs font-bold text-[#2B2B2B] mt-1">
+                    CLICK ANY POLAROID TO OPEN IN IMAGE_VIEWER.EXE
+                  </p>
+                </div>
                 <Link to="/events" className="win95-btn px-3.5 py-2 text-xs font-bold">
                   VIEW ALL EVENTS →
                 </Link>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                {EVENT_PHOTOS.slice(0, 4).map((photo, idx) => (
-                  <motion.div
+                {EVENT_PHOTOS.map((photo, idx) => (
+                  <motion.button
                     key={photo.src}
+                    type="button"
+                    onClick={() => setLightboxIdx(idx)}
                     initial={{ opacity: 0, scale: 0.96, y: 10 }}
                     whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.16, delay: idx * 0.04, ease: 'easeOut' }}
-                    className={`group relative bg-white border-2 border-[#111111] p-2 sm:p-3 shadow-retro brutal-card ${
-                      idx % 2 === 0 ? '-rotate-1' : 'rotate-1'
-                    }`}
+                    viewport={{ once: true, amount: 0.12 }}
+                    transition={{ duration: 0.16, delay: Math.min(idx * 0.03, 0.18), ease: 'easeOut' }}
+                    className={`group relative text-left bg-white border-2 border-[#111111] p-2 sm:p-3 shadow-retro brutal-card cursor-pointer ${
+                      idx === 0 ? 'sm:col-span-2 lg:col-span-2' : ''
+                    } ${idx % 2 === 0 ? '-rotate-1 hover:rotate-0' : 'rotate-1 hover:rotate-0'}`}
                   >
                     <span
                       aria-hidden="true"
@@ -405,20 +481,27 @@ export default function Home(): JSX.Element {
                         size={22}
                       />
                     </span>
-                    <div className="aspect-[4/3] overflow-hidden border-2 border-[#111111] bg-[#D4D0C8]">
+                    <div
+                      className={`relative overflow-hidden border-2 border-[#111111] bg-[#D4D0C8] ${
+                        idx === 0 ? 'aspect-[16/9]' : 'aspect-[4/3]'
+                      }`}
+                    >
                       <img
                         src={photo.src}
                         alt={photo.alt}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover motion-safe:group-hover:scale-105 motion-safe:transition-transform duration-300"
                         loading="lazy"
                         decoding="async"
                       />
+                      <span className="absolute bottom-2 right-2 bg-[#111111] text-secondary border border-secondary px-1.5 py-1 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 font-mono text-[10px] font-bold">
+                        <Maximize2 size={11} /> VIEW
+                      </span>
                     </div>
-                    <div className="mt-2 flex items-center justify-between font-mono text-xs font-bold">
+                    <div className="mt-2 flex items-center justify-between gap-2 font-mono text-xs font-bold">
                       <span className="truncate">{photo.label}</span>
                       <span className="bg-secondary px-1.5 py-0.5 border border-[#111111] flex-shrink-0">★</span>
                     </div>
-                  </motion.div>
+                  </motion.button>
                 ))}
               </div>
             </div>
@@ -440,6 +523,76 @@ export default function Home(): JSX.Element {
           <FaqSweepSection />
         </div>
       </section>
+
+      {/* Win95 Image Viewer Lightbox */}
+      <AnimatePresence>
+        {activePhoto && lightboxIdx !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setLightboxIdx(null)
+            }}
+            className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Viewing ${activePhoto.label}`}
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="win95-window bg-[#FFFDF5] w-full max-w-3xl overflow-hidden"
+            >
+              <div className="win95-titlebar bg-primary">
+                <span className="truncate">
+                  IMAGE_VIEWER.EXE — {activePhoto.label} ({lightboxIdx + 1}/{EVENT_PHOTOS.length})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLightboxIdx(null)}
+                  aria-label="Close image viewer"
+                  className="w-5 h-5 bg-[#D92B04] text-white border border-[#111111] flex items-center justify-center text-xs font-bold cursor-pointer shadow-win95"
+                >
+                  <X size={12} />
+                </button>
+              </div>
+              <div className="p-3 sm:p-5 bg-[#111111]">
+                <img
+                  src={activePhoto.src}
+                  alt={activePhoto.alt}
+                  className="w-full max-h-[65vh] object-contain mx-auto border-2 border-[#FFFDF5]"
+                />
+              </div>
+              <div className="p-3 sm:p-4 bg-[#D4D0C8] border-t-2 border-[#111111] flex flex-wrap items-center justify-between gap-3">
+                <p className="font-mono text-xs sm:text-sm font-bold text-[#111111]">
+                  {activePhoto.caption}
+                </p>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxIdx((lightboxIdx - 1 + EVENT_PHOTOS.length) % EVENT_PHOTOS.length)
+                    }
+                    className="win95-btn px-3 py-1.5 text-xs font-bold flex items-center gap-1"
+                  >
+                    <ChevronLeft size={14} /> PREV
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIdx((lightboxIdx + 1) % EVENT_PHOTOS.length)}
+                    className="win95-btn px-3 py-1.5 text-xs font-bold flex items-center gap-1"
+                  >
+                    NEXT <ChevronRight size={14} />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

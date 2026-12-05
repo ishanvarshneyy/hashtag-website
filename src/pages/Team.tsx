@@ -269,19 +269,21 @@ export default function Team(): JSX.Element {
           <div className="flex flex-wrap items-center justify-center gap-2">
             {DEPARTMENTS.map((dept) => {
               const active = selectedDept === dept
+              const count = dept === 'All' ? TEAM.length : TEAM.filter((m) => m.department === dept).length
               return (
                 <button
                   key={dept}
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedDept(dept)}
-                  className={`px-3 py-1.5 font-pixel text-xs uppercase border-2 border-[#111111] transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 font-pixel text-xs uppercase border-2 border-[#111111] transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                     active
                       ? 'bg-secondary text-[#111111] shadow-retro -translate-y-0.5'
                       : 'bg-white text-[#111111] hover:bg-[#F5F0DC]'
                   }`}
                 >
-                  {dept}
+                  <span>{dept}</span>
+                  <span className="font-mono text-[10px] opacity-80">({count})</span>
                 </button>
               )
             })}
