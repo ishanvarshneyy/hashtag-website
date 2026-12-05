@@ -253,11 +253,14 @@ export default function Home(): JSX.Element {
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.35 }}
-                        className="font-hero text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-5xl text-primary tracking-wide leading-[0.94] drop-shadow-[3px_3px_0px_#111111] sm:drop-shadow-[4px_4px_0px_#111111]"
+                        className="font-pixel font-bold text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] tracking-tight leading-[0.96] [paint-order:stroke_fill] [-webkit-text-stroke:3px_#111111] sm:[-webkit-text-stroke:4px_#111111]"
                       >
-                        HASHTAG
-                        <br />
-                        OFFICIAL
+                        <span className="block text-white [text-shadow:4px_4px_0px_#3116E4,7px_7px_0px_#111111]">
+                          HASHTAG
+                        </span>
+                        <span className="block text-tertiary [text-shadow:4px_4px_0px_#111111,7px_7px_0px_#3116E4]">
+                          OFFICIAL
+                        </span>
                       </motion.h1>
 
                       <motion.p
