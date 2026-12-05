@@ -2,6 +2,16 @@ import { ArrowRight, PenSquare } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { BLOGS } from '../constants/data'
 import { WelcomeHashtagArtwork } from '../components/ui/BrandLogos'
+import { Win95WindowControls } from '../components/ui/Win95Controls'
+import {
+  AsteriskPinSticker,
+  DocumentItSticker,
+  DraggableSticker,
+  PixelCursorSticker,
+  PixelFolderSticker,
+  StarSticker,
+  Win95StatusBar,
+} from '../components/ui/RetroStickers'
 
 export default function Blogs(): JSX.Element {
   return (
@@ -9,10 +19,26 @@ export default function Blogs(): JSX.Element {
       {/* Hero */}
       <section className="win95-window overflow-hidden">
         <div className="win95-titlebar bg-tertiary text-[#111111]">
-          <span>THE_HASHTAG_JOURNAL.EXE</span>
-          <span>{BLOGS.length} ARTICLES</span>
+          <span className="truncate">THE_HASHTAG_JOURNAL.EXE</span>
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <span>{BLOGS.length} ARTICLES</span>
+            <Win95WindowControls />
+          </div>
         </div>
-        <div className="bg-[#FFFDF5] p-5 sm:p-10 text-center">
+        <div className="relative bg-[#FFFDF5] p-5 sm:p-10 text-center overflow-hidden">
+          <DraggableSticker rotate={-8} className="hidden md:block absolute top-4 left-6 z-10">
+            <StarSticker color="lime" size={38} />
+          </DraggableSticker>
+          <DraggableSticker rotate={-6} className="hidden md:block absolute top-4 right-8 z-10">
+            <DocumentItSticker />
+          </DraggableSticker>
+          <DraggableSticker rotate={-5} className="hidden md:block absolute bottom-4 left-10 z-10">
+            <PixelFolderSticker />
+          </DraggableSticker>
+          <DraggableSticker rotate={6} className="hidden md:block absolute bottom-4 right-10 z-10">
+            <PixelCursorSticker />
+          </DraggableSticker>
+
           <span className="inline-block bg-secondary border-2 border-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase shadow-retro mb-3 sm:mb-4">
             [ STORIES &amp; WRITE-UPS ]
           </span>
@@ -23,6 +49,11 @@ export default function Blogs(): JSX.Element {
             Technical deep-dives, community culture, event recaps, and campus innovation.
           </p>
         </div>
+        <Win95StatusBar
+          left="File Saved"
+          center={`HASHTAG JOURNAL • ${BLOGS.length} ARTICLES`}
+          right="Internet"
+        />
       </section>
 
       {/* Posts Grid */}
@@ -34,15 +65,24 @@ export default function Blogs(): JSX.Element {
           >
             <div>
               <div className={`win95-titlebar ${idx % 2 === 0 ? 'bg-primary text-white' : 'bg-tertiary text-[#111111]'}`}>
-                <span>{blog.tag.toUpperCase()}</span>
-                <span>{blog.readTime}</span>
+                <span className="truncate">{blog.tag.toUpperCase()}</span>
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <span>{blog.readTime}</span>
+                  <Win95WindowControls />
+                </div>
               </div>
 
               {blog.coverImage && (
                 <Link
                   to={`/blogs/${blog.id}`}
-                  className="block border-b-2 border-[#111111] aspect-[16/10] overflow-hidden bg-[#111111]"
+                  className="group relative block border-b-2 border-[#111111] aspect-[16/10] overflow-hidden bg-[#111111]"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-2.5 right-2.5 z-10 pointer-events-none transition-transform duration-150 group-hover:rotate-12 group-hover:scale-110"
+                  >
+                    <AsteriskPinSticker color={idx % 2 === 0 ? 'lime' : 'pink'} size={20} />
+                  </span>
                   {blog.id === 'welcome-to-hashtag' ? (
                     <WelcomeHashtagArtwork />
                   ) : (
@@ -81,8 +121,11 @@ export default function Blogs(): JSX.Element {
         {/* More Coming Soon / Pitch a Story Card */}
         <article className="md:col-span-2 win95-window bg-notebook overflow-hidden">
           <div className="win95-titlebar bg-[#111111] text-secondary">
-            <span>COMING_SOON.TXT — EDITORIAL QUEUE</span>
-            <span>OPEN FOR SUBMISSIONS</span>
+            <span className="truncate">COMING_SOON.TXT — EDITORIAL QUEUE</span>
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <span className="hidden sm:inline">OPEN FOR SUBMISSIONS</span>
+              <Win95WindowControls />
+            </div>
           </div>
           <div className="p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1.5">
@@ -105,6 +148,11 @@ export default function Blogs(): JSX.Element {
               PITCH A STORY IDEA
             </button>
           </div>
+          <Win95StatusBar
+            left="File Saved"
+            center="EDITORIAL QUEUE • OPEN"
+            right="Internet"
+          />
         </article>
       </section>
     </div>

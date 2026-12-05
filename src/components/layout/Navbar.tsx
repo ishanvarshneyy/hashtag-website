@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Menu, Mail, Send, CheckCircle, AlertCircle, Globe, ArrowRight, UserPlus } from 'lucide-react'
+import { Win95WindowControls } from '../ui/Win95Controls'
 
 interface NavItem {
   label: string
@@ -25,7 +26,9 @@ function ContactModal({ onClose }: { onClose: () => void }) {
   const [subject, setSubject] = useState('')
   const [message, setMessage] = useState('')
   const [state, setState] = useState<FormState>('idle')
+  const [errorMsg, setErrorMsg] = useState('')
   const overlayRef = useRef<HTMLDivElement>(null)
+  const closeTimerRef = useRef<number | null>(null)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -39,22 +42,34 @@ function ContactModal({ onClose }: { onClose: () => void }) {
     document.body.style.overflow = 'hidden'
     return () => {
       document.body.style.overflow = ''
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current)
     }
   }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!name.trim() || !email.trim() || !message.trim()) return
+    const trimmedEmail = email.trim()
+    if (!name.trim() || !trimmedEmail || !message.trim()) {
+      setErrorMsg('Please fill in all required fields.')
+      setState('error')
+      return
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setErrorMsg('Please enter a valid email address.')
+      setState('error')
+      return
+    }
+    setErrorMsg('')
     setState('sending')
 
     const mailtoHref = `mailto:hashtag.gn@jagannath.org?subject=${encodeURIComponent(
       subject || `Message from ${name}`
-    )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`
+    )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${trimmedEmail}\n\n${message}`)}`
 
-    await new Promise((r) => setTimeout(r, 500))
+    await new Promise((r) => setTimeout(r, 400))
     window.open(mailtoHref, '_blank')
     setState('success')
-    setTimeout(onClose, 2500)
+    closeTimerRef.current = window.setTimeout(onClose, 2500)
   }
 
   return (
@@ -70,6 +85,9 @@ function ContactModal({ onClose }: { onClose: () => void }) {
       className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
     >
       <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-modal-title"
         initial={{ opacity: 0, scale: 0.95, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 16 }}
@@ -82,18 +100,26 @@ function ContactModal({ onClose }: { onClose: () => void }) {
             <Mail size={14} />
             CONTACT_US.EXE — Send Message
           </span>
-          <button
-            onClick={onClose}
-            aria-label="Close contact form"
-            className="w-5 h-5 bg-[#D92B04] text-white border border-[#111111] flex items-center justify-center text-xs font-bold hover:brightness-110 cursor-pointer"
-          >
-            ×
-          </button>
+          <div className="flex items-center gap-1 flex-shrink-0">
+            <span aria-hidden="true" className="w-5 h-5 bg-[#D4D0C8] text-[#111111] border border-[#111111] flex items-center justify-center font-mono text-xs font-bold shadow-win95 leading-none select-none">
+              _
+            </span>
+            <span aria-hidden="true" className="w-5 h-5 bg-[#D4D0C8] text-[#111111] border border-[#111111] flex items-center justify-center font-mono text-[10px] font-bold shadow-win95 leading-none select-none">
+              □
+            </span>
+            <button
+              onClick={onClose}
+              aria-label="Close contact form"
+              className="w-5 h-5 bg-[#D92B04] text-white border border-[#111111] flex items-center justify-center text-xs font-bold hover:brightness-110 cursor-pointer shadow-win95 leading-none"
+            >
+              ×
+            </button>
+          </div>
         </div>
 
         <div className="p-6 overflow-y-auto">
           <div className="bg-secondary border-2 border-[#111111] p-4 mb-5 shadow-retro">
-            <h2 className="font-pixel text-xl sm:text-2xl text-[#111111]">GET IN TOUCH</h2>
+            <h2 id="contact-modal-title" className="font-pixel text-xl sm:text-2xl text-[#111111]">GET IN TOUCH</h2>
             <p className="font-mono text-xs text-[#2B2B2B] mt-1">
               Have a question or want to collaborate with Hashtag Official?
             </p>
@@ -149,9 +175,9 @@ function ContactModal({ onClose }: { onClose: () => void }) {
               </div>
 
               {state === 'error' && (
-                <div className="flex items-center gap-2 px-3 py-2 bg-accent-red/10 border-2 border-accent-red text-accent-crimson text-xs font-mono">
+                <div role="alert" className="flex items-center gap-2 px-3 py-2 bg-accent-red/10 border-2 border-accent-red text-accent-crimson text-xs font-mono">
                   <AlertCircle size={16} />
-                  Something went wrong. Please try again.
+                  {errorMsg || 'Something went wrong. Please try again.'}
                 </div>
               )}
 
@@ -234,32 +260,7 @@ export default function Navbar(): JSX.Element {
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-[100] border-b-2 border-[#111111] bg-[#D4D0C8] text-[#111111] shadow-retro">
-        {/* 1. Classic IE Title Bar */}
-        <div className="bg-primary text-white px-3 sm:px-5 py-1.5 flex items-center justify-between border-b-2 border-[#111111]">
-          <div className="flex items-center gap-2 min-w-0">
-            <img
-              src="/hashtag-logo.png"
-              alt="Hashtag Logo"
-              className="w-5 h-5 object-contain bg-white border border-[#111111] p-0.5 flex-shrink-0"
-            />
-            <span className="font-mono text-xs font-bold tracking-wide truncate">
-              HASHTAG OFFICIAL — Microsoft Internet Explorer
-            </span>
-          </div>
-          <div className="flex items-center gap-1 flex-shrink-0">
-            <span className="w-5 h-5 bg-[#D4D0C8] text-[#111111] border border-[#111111] flex items-center justify-center font-mono text-xs font-bold shadow-win95">
-              _
-            </span>
-            <span className="w-5 h-5 bg-[#D4D0C8] text-[#111111] border border-[#111111] flex items-center justify-center font-mono text-[10px] font-bold shadow-win95">
-              □
-            </span>
-            <span className="w-5 h-5 bg-[#D92B04] text-white border border-[#111111] flex items-center justify-center font-mono text-xs font-bold shadow-win95">
-              ×
-            </span>
-          </div>
-        </div>
-
-        {/* 2. Menu + Navigation Bar */}
+        {/* 1. Menu + Navigation Bar */}
         <div className="px-3 sm:px-6 py-1.5 flex items-center justify-between border-b-2 border-[#111111] bg-[#D4D0C8]">
           <div className="flex items-center gap-3">
             <NavLink to="/" className="flex items-center gap-2 group" aria-label="Home">
@@ -325,13 +326,15 @@ export default function Navbar(): JSX.Element {
               className="md:hidden win95-btn p-1.5"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
             >
               {mobileOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
 
-        {/* 3. Classic IE Address Bar */}
+        {/* 2. Classic IE Address Bar */}
         <div className="px-3 sm:px-6 py-1 flex items-center gap-2 bg-[#D4D0C8] text-[#111111] text-xs font-mono">
           <span className="text-[#111111] font-bold hidden sm:inline">Address</span>
           <div className="flex-1 flex items-center gap-2 bg-white border-2 border-[#111111] px-2.5 py-0.5 shadow-win95-in min-w-0">
@@ -352,16 +355,20 @@ export default function Navbar(): JSX.Element {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-nav-drawer"
             initial={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.9 }}
             animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
             exit={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.9 }}
             transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[99] pt-[124px] px-4 pb-8 bg-halftone-blue flex flex-col justify-between overflow-y-auto gap-4"
+            className="fixed inset-0 z-[99] pt-[92px] px-4 pb-8 bg-halftone-blue flex flex-col justify-between overflow-y-auto gap-4"
           >
             <div className="win95-window bg-[#FFFDF5] p-4 flex flex-col gap-2">
               <div className="win95-titlebar bg-tertiary text-text-primary mb-2">
                 <span>NAVIGATION.DIR</span>
-                <span>6 ITEMS</span>
+                <div className="flex items-center gap-2">
+                  <span>6 ITEMS</span>
+                  <Win95WindowControls />
+                </div>
               </div>
               {NAV_ITEMS.map(({ label, path }) => (
                 <NavLink

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import { Win95WindowControls } from './Win95Controls'
 
 const STAGES = [
   {
@@ -49,10 +50,13 @@ export default function StarRoadmapBoard(): JSX.Element {
   return (
     <div className="win95-window overflow-hidden">
       <div className="win95-titlebar bg-primary">
-        <span>SOCIETY_ROADMAP.BOARD — 4 STAGES</span>
-        <span className="bg-secondary text-[#111111] px-2 py-0.5 border border-[#111111] text-xs font-bold">
-          CORE &apos;26
-        </span>
+        <span className="truncate">SOCIETY_ROADMAP.BOARD — 4 STAGES</span>
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <span className="bg-secondary text-[#111111] px-2 py-0.5 border border-[#111111] text-xs font-bold">
+            CORE &apos;26
+          </span>
+          <Win95WindowControls />
+        </div>
       </div>
 
       <div className="bg-halftone-blue p-6 sm:p-10 relative overflow-hidden">

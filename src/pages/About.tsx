@@ -1,5 +1,15 @@
 import { motion } from 'framer-motion'
 import { MILESTONES, ABOUT_CONTENT, JIMS_RELATION } from '../constants/data'
+import { Win95WindowControls } from '../components/ui/Win95Controls'
+import {
+  DraggableSticker,
+  PixelCursorSticker,
+  PixelFolderSticker,
+  PixelLightbulbSticker,
+  RetroStampSticker,
+  StarSticker,
+  Win95StatusBar,
+} from '../components/ui/RetroStickers'
 
 const VALUES = [
   {
@@ -44,10 +54,23 @@ export default function About(): JSX.Element {
       {/* ── Hero Window ── */}
       <section className="win95-window overflow-hidden">
         <div className="win95-titlebar bg-primary">
-          <span>ABOUT_HASHTAG.TXT — Notepad</span>
-          <span>READ-ONLY</span>
+          <span className="truncate">ABOUT_HASHTAG.TXT — Notepad</span>
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <span>READ-ONLY</span>
+            <Win95WindowControls />
+          </div>
         </div>
-        <div className="p-5 sm:p-10 bg-[#FFFDF5] border-b-2 border-[#111111]">
+        <div className="relative p-5 sm:p-10 bg-[#FFFDF5] overflow-hidden">
+          <DraggableSticker rotate={8} className="hidden md:block absolute top-5 right-8 z-10">
+            <RetroStampSticker text="EST. JIMS GN" variant="pink" />
+          </DraggableSticker>
+          <DraggableSticker rotate={-8} className="hidden lg:block absolute top-20 right-12 z-10">
+            <StarSticker color="lime" size={38} />
+          </DraggableSticker>
+          <DraggableSticker rotate={5} className="hidden md:block absolute bottom-5 right-8 z-10">
+            <PixelCursorSticker />
+          </DraggableSticker>
+
           <span className="inline-block bg-secondary border-2 border-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase shadow-retro mb-3 sm:mb-4">
             [ OUR STORY ]
           </span>
@@ -58,6 +81,11 @@ export default function About(): JSX.Element {
             {ABOUT_CONTENT}
           </p>
         </div>
+        <Win95StatusBar
+          left="File Saved"
+          center="ABOUT HASHTAG • JIMS GREATER NOIDA"
+          right="Internet"
+        />
       </section>
 
       {/* ── Mission & Vision ── */}
@@ -126,10 +154,16 @@ export default function About(): JSX.Element {
       {/* ── Milestones Timeline ── */}
       <section className="win95-window bg-notebook overflow-hidden">
         <div className="win95-titlebar bg-primary">
-          <span>MILESTONES_LOG.DIR</span>
-          <span>{MILESTONES.length} ENTRIES</span>
+          <span className="truncate">MILESTONES_LOG.DIR</span>
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <span>{MILESTONES.length} ENTRIES</span>
+            <Win95WindowControls />
+          </div>
         </div>
-        <div className="p-6 sm:p-10">
+        <div className="relative p-6 sm:p-10">
+          <DraggableSticker rotate={6} className="hidden sm:block absolute top-6 right-8 z-10">
+            <PixelLightbulbSticker />
+          </DraggableSticker>
           <h2 className="font-pixel text-3xl sm:text-4xl text-[#111111] mb-8">
             OUR <span className="text-tertiary-ink">JOURNEY</span>
           </h2>
@@ -154,6 +188,11 @@ export default function About(): JSX.Element {
             ))}
           </div>
         </div>
+        <Win95StatusBar
+          left="File Saved"
+          center={`MILESTONES • ${MILESTONES.length} ENTRIES`}
+          right="Internet"
+        />
       </section>
 
       {/* ── JIMS Relation ── */}
@@ -170,10 +209,13 @@ export default function About(): JSX.Element {
       {/* ── Sponsors ── */}
       <section className="win95-window bg-white overflow-hidden">
         <div className="win95-titlebar bg-tertiary text-[#111111]">
-          <span>SPONSORS_AND_PARTNERS.FOLDER</span>
-          <span>{SPONSORS.length} LOGOS</span>
+          <span className="truncate">SPONSORS_AND_PARTNERS.FOLDER</span>
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <span>{SPONSORS.length} LOGOS</span>
+            <Win95WindowControls />
+          </div>
         </div>
-        <div className="p-6 sm:p-8 bg-[#F5F0DC]">
+        <div className="relative p-6 sm:p-8 sm:pb-12 bg-[#F5F0DC]">
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
             {SPONSORS.map((s) => (
               <div
@@ -195,7 +237,15 @@ export default function About(): JSX.Element {
               </div>
             ))}
           </div>
+          <DraggableSticker rotate={-5} className="hidden sm:block absolute bottom-3 right-6 z-10">
+            <PixelFolderSticker />
+          </DraggableSticker>
         </div>
+        <Win95StatusBar
+          left="File Saved"
+          center={`SPONSORS • ${SPONSORS.length} PARTNERS`}
+          right="Internet"
+        />
       </section>
     </div>
   )

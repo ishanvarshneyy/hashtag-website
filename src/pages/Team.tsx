@@ -1,6 +1,25 @@
-import { useState } from 'react'
-import { Search } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
+import { Search, X } from 'lucide-react'
 import { TEAM, DEPARTMENTS, TeamMember } from '../constants/data'
+import { Win95WindowControls } from '../components/ui/Win95Controls'
+import {
+  AsteriskPinSticker,
+  CodingInProgressSticker,
+  CreatedToCreateSticker,
+  CreativeTilesSticker,
+  DocumentItSticker,
+  DraggableSticker,
+  HelloWorldSticker,
+  PixelCursorSticker,
+  PixelFolderSticker,
+  PixelLightbulbSticker,
+  RetroStampSticker,
+  RoleHierarchySticker,
+  SpreadsheetSticker,
+  StarSticker,
+  Win95StatusBar,
+  getRoleTier,
+} from '../components/ui/RetroStickers'
 
 const GitHubIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -27,49 +46,56 @@ const InstagramIcon = () => (
 
 const DEPT_STYLES: Record<
   string,
-  { surface: string; titleBg: string; badgeBg: string; ticker: string }
+  { surface: string; titleBg: string; badgeBg: string; ticker: string; sticker: ReactNode }
 > = {
   Leadership: {
     surface: 'bg-halftone-blue',
     titleBg: 'bg-primary text-white',
     badgeBg: 'bg-secondary text-[#111111]',
     ticker: 'CORE • LEADERSHIP • HASHTAG',
+    sticker: <StarSticker color="pink" size={38} />,
   },
   Technical: {
     surface: 'bg-halftone-red',
     titleBg: 'bg-[#B80F0A] text-white',
     badgeBg: 'bg-secondary text-[#111111]',
     ticker: '24/7 • TECH • WEBSITE • TEAM',
+    sticker: <CodingInProgressSticker />,
   },
   Management: {
     surface: 'bg-halftone-lime',
     titleBg: 'bg-primary text-white',
     badgeBg: 'bg-tertiary text-[#111111]',
     ticker: '24/7 • MANAGEMENT • EVENTS • TEAM',
+    sticker: <SpreadsheetSticker />,
   },
   Graphics: {
     surface: 'bg-halftone-pink',
     titleBg: 'bg-tertiary text-[#111111]',
     badgeBg: 'bg-secondary text-[#111111]',
     ticker: '24/7 • GRAPHICS • LOCKEDIN • DESIGNS',
+    sticker: <CreatedToCreateSticker />,
   },
   Content: {
     surface: 'bg-notebook',
     titleBg: 'bg-primary text-white',
     badgeBg: 'bg-secondary text-[#111111]',
     ticker: '24/7 • CONTENT • EDITORIAL • TEAM',
+    sticker: <DocumentItSticker />,
   },
   'Social Media': {
     surface: 'bg-halftone-blue',
     titleBg: 'bg-tertiary text-[#111111]',
     badgeBg: 'bg-secondary text-[#111111]',
     ticker: '24/7 • SOCIALS • OUTREACH • TEAM',
+    sticker: <CreativeTilesSticker />,
   },
   Member: {
     surface: 'bg-notebook',
     titleBg: 'bg-primary text-white',
     badgeBg: 'bg-secondary text-[#111111]',
     ticker: '24/7 • NEW • CREATIVE • MEMBERS',
+    sticker: <PixelLightbulbSticker />,
   },
 }
 
@@ -81,6 +107,7 @@ function MemberRetroCard({
   badgeBg: string
 }) {
   const isLongName = member.name.length > 15
+  const roleTier = getRoleTier(member.title)
 
   return (
     <div className="group bg-white border-2 border-[#111111] p-3 shadow-retro brutal-card flex flex-col justify-between">
@@ -98,9 +125,13 @@ function MemberRetroCard({
             aria-hidden="true"
             className="absolute inset-0 bg-primary/25 mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none"
           />
-          {member.isLeader && (
-            <span className="absolute top-2 left-2 bg-secondary text-[#111111] border-2 border-[#111111] px-2 py-0.5 font-pixel text-xs font-bold shadow-retro">
-              ★ LEAD
+          <RoleHierarchySticker
+            roleTitle={member.title}
+            className="absolute top-2 left-2"
+          />
+          {member.title !== 'Member' && (
+            <span className="absolute top-2 right-2 pointer-events-none transition-transform duration-150 group-hover:rotate-12 group-hover:scale-110">
+              <AsteriskPinSticker color={roleTier.pinColor} size={20} />
             </span>
           )}
         </div>
@@ -181,10 +212,26 @@ export default function Team(): JSX.Element {
       {/* ── Hero Banner (Calm Cream with Coloured Title Bar) ── */}
       <section className="win95-window overflow-hidden">
         <div className="win95-titlebar bg-primary">
-          <span>MEET_THE_TEAM.EXE — DIRECTORY</span>
-          <span>{TEAM.length} MEMBERS</span>
+          <span className="truncate">MEET_THE_TEAM.EXE — DIRECTORY</span>
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <span>{TEAM.length} MEMBERS</span>
+            <Win95WindowControls />
+          </div>
         </div>
-        <div className="bg-[#FFFDF5] p-5 sm:p-10 text-center border-b-2 border-[#111111]">
+        <div className="relative bg-[#FFFDF5] p-5 sm:p-10 text-center border-b-2 border-[#111111] overflow-hidden">
+          <DraggableSticker rotate={-10} className="hidden md:block absolute top-4 left-6 z-10">
+            <StarSticker color="lime" size={38} />
+          </DraggableSticker>
+          <DraggableSticker rotate={8} className="hidden md:block absolute top-5 right-6 z-10">
+            <RetroStampSticker text="CORE '26" variant="pink" />
+          </DraggableSticker>
+          <DraggableSticker rotate={-6} className="hidden md:block absolute bottom-4 left-10 z-10">
+            <PixelFolderSticker />
+          </DraggableSticker>
+          <DraggableSticker rotate={6} className="hidden md:block absolute bottom-4 right-10 z-10">
+            <PixelCursorSticker />
+          </DraggableSticker>
+
           <span className="inline-block bg-secondary border-2 border-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase shadow-retro mb-3 sm:mb-4">
             [ HASHTAG CORE &amp; LEADS ]
           </span>
@@ -206,8 +253,18 @@ export default function Team(): JSX.Element {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search members by name or role..."
               aria-label="Search team members"
-              className="w-full bg-white border-2 border-[#111111] pl-9 pr-3 py-2 font-mono text-xs sm:text-sm text-[#111111] shadow-win95-in outline-none focus:border-primary"
+              className="w-full bg-white border-2 border-[#111111] pl-9 pr-9 py-2 font-mono text-xs sm:text-sm text-[#111111] shadow-win95-in outline-none focus:border-primary"
             />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="Clear team search"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#111111] hover:text-accent-red cursor-pointer"
+              >
+                <X size={14} />
+              </button>
+            )}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2">
             {DEPARTMENTS.map((dept) => {
@@ -215,6 +272,8 @@ export default function Team(): JSX.Element {
               return (
                 <button
                   key={dept}
+                  type="button"
+                  aria-pressed={active}
                   onClick={() => setSelectedDept(dept)}
                   className={`px-3 py-1.5 font-pixel text-xs uppercase border-2 border-[#111111] transition-all cursor-pointer ${
                     active
@@ -245,10 +304,13 @@ export default function Team(): JSX.Element {
 
           return (
             <section key={dept} className="win95-window overflow-hidden">
-              {/* IE Window Title Bar */}
+              {/* Window Title Bar */}
               <div className={`win95-titlebar ${style.titleBg}`}>
-                <span>{dept.toUpperCase()} TEAM — Microsoft Internet Explorer</span>
-                <span className="font-mono text-xs">{members.length} FILES</span>
+                <span className="truncate">{dept.toUpperCase()} TEAM.DIR</span>
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <span className="font-mono text-xs">{members.length} FILES</span>
+                  <Win95WindowControls />
+                </div>
               </div>
 
               {/* Ticker Sub-bar */}
@@ -258,7 +320,7 @@ export default function Team(): JSX.Element {
               </div>
 
               {/* Members Grid */}
-              <div className={`${style.surface} p-4 sm:p-6 lg:p-8`}>
+              <div className={`relative ${style.surface} p-4 sm:p-6 lg:p-8 sm:pb-12`}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                   {members.map((member) => (
                     <MemberRetroCard
@@ -268,7 +330,29 @@ export default function Team(): JSX.Element {
                     />
                   ))}
                 </div>
+
+                {/* Department Signature Sticker */}
+                <DraggableSticker
+                  rotate={dept === 'Content' || dept === 'Graphics' ? -6 : 5}
+                  className="hidden sm:block absolute bottom-3 right-5 z-10"
+                >
+                  {style.sticker}
+                </DraggableSticker>
+                {dept === 'Technical' && (
+                  <DraggableSticker
+                    rotate={-4}
+                    className="hidden lg:block absolute bottom-3 left-6 z-10"
+                  >
+                    <HelloWorldSticker />
+                  </DraggableSticker>
+                )}
               </div>
+
+              <Win95StatusBar
+                left="File Saved"
+                center={`${dept.toUpperCase()} • ${members.length} MEMBERS`}
+                right="Internet"
+              />
             </section>
           )
         })}

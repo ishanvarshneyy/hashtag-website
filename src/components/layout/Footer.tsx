@@ -1,8 +1,21 @@
+import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { Mail, MapPin, Globe, FolderCheck } from 'lucide-react'
 import RetroShaderBg from '../visuals/RetroShaderBg'
 
+function formatTaskbarTime(date: Date): string {
+  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }).toLowerCase()
+}
+
 export default function Footer(): JSX.Element {
+  const [timeStr, setTimeStr] = useState(() => formatTaskbarTime(new Date()))
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setTimeStr(formatTaskbarTime(new Date()))
+    }, 30000)
+    return () => window.clearInterval(id)
+  }, [])
   return (
     <footer className="relative mt-10 sm:mt-14 border-t-4 border-[#111111] bg-[#FFFDF5] overflow-hidden">
       <RetroShaderBg variant="footer" className="absolute inset-0 z-0" />
@@ -118,7 +131,9 @@ export default function Footer(): JSX.Element {
       <div className="bg-[#D4D0C8] border-t-2 border-[#111111] px-3 sm:px-6 py-2 flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-3">
           <button
+            type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="Scroll back to top"
             className="win95-btn px-3 py-1 text-xs font-bold flex items-center gap-1.5"
           >
             <span className="w-2.5 h-2.5 bg-primary inline-block border border-[#111111]" />
@@ -135,7 +150,7 @@ export default function Footer(): JSX.Element {
             <Globe size={13} className="text-primary" />
             <span>Internet</span>
           </div>
-          <span className="font-bold text-[#111111]">10:17 am</span>
+          <span className="font-bold text-[#111111] tabular-nums">{timeStr}</span>
         </div>
       </div>
     </footer>

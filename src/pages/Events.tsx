@@ -4,6 +4,16 @@ import { ArrowRight, ExternalLink, Calendar, Clock, MapPin, Trophy, Users, Spark
 import { EVENTS } from '../constants/data'
 import { getEventExperience } from '../components/events/eventMeta'
 import { useEventTransition } from '../components/events/EventTransitionContext'
+import { Win95WindowControls } from '../components/ui/Win95Controls'
+import {
+  AsteriskPinSticker,
+  CodingInProgressSticker,
+  DraggableSticker,
+  PixelCursorSticker,
+  RetroStampSticker,
+  StarSticker,
+  Win95StatusBar,
+} from '../components/ui/RetroStickers'
 import '../styles/event-themes.css'
 import '../styles/event-cards.css'
 
@@ -45,11 +55,27 @@ export default function Events(): JSX.Element {
       {/* ── Hero Window (Calm Cream with Coloured Title Bar) ── */}
       <section className="win95-window overflow-hidden">
         <div className="win95-titlebar bg-tertiary text-[#111111]">
-          <span>EVENTS_DIRECTORY.EXE</span>
-          <span>{EVENTS.length} EVENTS</span>
+          <span className="truncate">EVENTS_DIRECTORY.EXE</span>
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <span>{EVENTS.length} EVENTS</span>
+            <Win95WindowControls />
+          </div>
         </div>
 
-        <div className="bg-[#FFFDF5] text-[#111111] p-5 sm:p-10 text-center border-b-2 border-[#111111]">
+        <div className="relative bg-[#FFFDF5] text-[#111111] p-5 sm:p-10 text-center border-b-2 border-[#111111] overflow-hidden">
+          <DraggableSticker rotate={-9} className="hidden md:block absolute top-4 left-6 z-10">
+            <StarSticker color="pink" size={38} />
+          </DraggableSticker>
+          <DraggableSticker rotate={7} className="hidden md:block absolute top-5 right-6 z-10">
+            <RetroStampSticker text="FLAGSHIP" variant="lime" />
+          </DraggableSticker>
+          <DraggableSticker rotate={-5} className="hidden lg:block absolute bottom-4 left-8 z-10">
+            <CodingInProgressSticker />
+          </DraggableSticker>
+          <DraggableSticker rotate={6} className="hidden md:block absolute bottom-4 right-10 z-10">
+            <PixelCursorSticker />
+          </DraggableSticker>
+
           <span className="inline-block bg-secondary text-[#111111] border-2 border-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase shadow-retro mb-3 sm:mb-4">
             [ HACKATHONS · WORKSHOPS · SESSIONS ]
           </span>
@@ -82,6 +108,11 @@ export default function Events(): JSX.Element {
             )
           })}
         </div>
+        <Win95StatusBar
+          left="File Saved"
+          center={`EVENTS DIRECTORY • ${filteredEvents.length} SHOWN`}
+          right="Internet"
+        />
       </section>
 
       {/* ── Upcoming Status Banner when no upcoming events are scheduled ── */}
@@ -128,10 +159,13 @@ export default function Events(): JSX.Element {
               <div>
                 {/* Card Titlebar */}
                 <div className="win95-titlebar event-card-titlebar">
-                  <span className="uppercase text-xs">{event.tag}</span>
-                  <span className="px-2 py-0.5 bg-white text-[#111111] border border-[#111111] text-xs font-bold">
-                    {event.status === 'upcoming' ? 'UPCOMING' : 'PAST'}
-                  </span>
+                  <span className="uppercase text-xs truncate">{event.tag}</span>
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <span className="px-2 py-0.5 bg-white text-[#111111] border border-[#111111] text-xs font-bold">
+                      {event.status === 'upcoming' ? 'UPCOMING' : 'PAST'}
+                    </span>
+                    <Win95WindowControls />
+                  </div>
                 </div>
 
                 {/* Uniform 16:10 Poster Crop */}
@@ -139,9 +173,18 @@ export default function Events(): JSX.Element {
                   <a
                     href={`/events/${event.id}`}
                     onClick={(e) => handleLaunch(e, event.id, event.title)}
-                    className="block border-b-2 border-[#111111] bg-[#D4D0C8] aspect-[16/10] overflow-hidden event-directory-poster-wrap group"
+                    className="relative block border-b-2 border-[#111111] bg-[#D4D0C8] aspect-[16/10] overflow-hidden event-directory-poster-wrap group"
                     aria-label={`Enter ${event.title} experience`}
                   >
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-2 right-2 z-10 pointer-events-none transition-transform duration-150 group-hover:rotate-12 group-hover:scale-110"
+                    >
+                      <AsteriskPinSticker
+                        color={idx % 3 === 0 ? 'lime' : idx % 3 === 1 ? 'pink' : 'red'}
+                        size={18}
+                      />
+                    </span>
                     <img
                       src={event.poster}
                       alt={`${event.title} event poster`}
@@ -232,8 +275,11 @@ export default function Events(): JSX.Element {
       {filteredEvents.length === 0 && (
         <section className="win95-window bg-white overflow-hidden max-w-xl mx-auto">
           <div className="win95-titlebar bg-primary">
-            <span>STATUS_REPORT.TXT</span>
-            <span>0 RESULTS</span>
+            <span className="truncate">STATUS_REPORT.TXT</span>
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <span>0 RESULTS</span>
+              <Win95WindowControls />
+            </div>
           </div>
           <div className="p-6 sm:p-8 text-center space-y-4">
             <h2 className="font-pixel text-xl text-[#111111]">NO UPCOMING EVENTS SCHEDULED</h2>

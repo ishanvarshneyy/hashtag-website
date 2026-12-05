@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { BLOGS } from '../constants/data'
 import { WelcomeHashtagArtwork } from '../components/ui/BrandLogos'
+import { Win95WindowControls } from '../components/ui/Win95Controls'
 
 export default function BlogDetail(): JSX.Element {
   const { id } = useParams<{ id: string }>()
@@ -30,8 +31,11 @@ export default function BlogDetail(): JSX.Element {
 
       <article className="win95-window bg-white overflow-hidden">
         <div className="win95-titlebar bg-primary">
-          <span>{blog.tag.toUpperCase()} — READER.EXE</span>
-          <span>{blog.readTime}</span>
+          <span className="truncate">{blog.tag.toUpperCase()} — READER.EXE</span>
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <span>{blog.readTime}</span>
+            <Win95WindowControls />
+          </div>
         </div>
 
         <div className="p-6 sm:p-10 space-y-8">

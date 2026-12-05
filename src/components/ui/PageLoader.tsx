@@ -1,79 +1,115 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 
 interface PageLoaderProps {
   onComplete: () => void
 }
 
+const BOOT_STAGES = [
+  { min: 0, label: 'BIOS // POST CHECK...', log: 'INIT JIMS_GN_KERNEL.SYS [OK]' },
+  { min: 25, label: 'MOUNTING CORE MODULES...', log: 'LOAD HASHTAG_UI.DLL & FONTS [OK]' },
+  { min: 55, label: 'SYNCING EVENTS & GALLERY...', log: 'MOUNT /EVENTS /TEAM /BLOGS [OK]' },
+  { min: 82, label: 'STARTING INTERFACE...', log: 'READY // LAUNCHING HASHTAG_OS v2.6' },
+] as const
+
+const TOTAL_SEGMENTS = 16
+
 export default function PageLoader({ onComplete }: PageLoaderProps): JSX.Element {
   const [progress, setProgress] = useState(0)
   const [phase, setPhase] = useState<'loading' | 'burst'>('loading')
+  const completedRef = useRef(false)
+  const onCompleteRef = useRef(onComplete)
+  onCompleteRef.current = onComplete
+
+  const finish = () => {
+    if (completedRef.current) return
+    completedRef.current = true
+    onCompleteRef.current()
+  }
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReduced) {
-      onComplete()
+      finish()
       return
     }
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onComplete()
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        finish()
+      }
     }
     window.addEventListener('keydown', onKey)
 
     const start = performance.now()
-    const duration = 720
+    const duration = 1250
 
     let rafId = 0
     let timer = 0
     const tick = (now: number) => {
-      const pct = Math.min(100, Math.round(((now - start) / duration) * 100))
+      const elapsed = now - start
+      const raw = Math.min(1, elapsed / duration)
+      // Slight ease-out so progress feels tactile and snappy
+      const eased = 1 - Math.pow(1 - raw, 1.4)
+      const pct = Math.min(100, Math.round(eased * 100))
       setProgress(pct)
-      if (pct < 100) {
+
+      if (raw < 1) {
         rafId = requestAnimationFrame(tick)
       } else {
         setPhase('burst')
-        timer = window.setTimeout(onComplete, 260)
+        timer = window.setTimeout(finish, 340)
       }
     }
     rafId = requestAnimationFrame(tick)
+
     return () => {
       window.removeEventListener('keydown', onKey)
       cancelAnimationFrame(rafId)
       clearTimeout(timer)
     }
-  }, [onComplete])
+  }, [])
+
+  const activeStage =
+    [...BOOT_STAGES].reverse().find((s) => progress >= s.min) ?? BOOT_STAGES[0]
+  const visibleLogs = BOOT_STAGES.filter((s) => progress >= s.min)
+  const filledSegments = Math.round((progress / 100) * TOTAL_SEGMENTS)
 
   const cornerLabels = [
     { pos: 'top-4 left-4', text: `SYS_BOOT // ${String(progress).padStart(3, '0')}%` },
     { pos: 'top-4 right-4', text: `MEM_SYNC // ${String(progress).padStart(3, '0')}%` },
     { pos: 'bottom-4 left-4', text: `JIMS_GN // ${String(progress).padStart(3, '0')}%` },
-    { pos: 'bottom-4 right-4', text: `CORE_26 // ${String(progress).padStart(3, '0')}%` },
+    { pos: 'bottom-4 right-4', text: `HASHTAG_OS // v2.6` },
   ]
 
   return (
     <motion.div
       key="loader"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Loading Hashtag Official"
       initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
       exit={{
         clipPath: 'inset(0% 0% 100% 0%)',
-        transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+        transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
       }}
-      onClick={onComplete}
+      onClick={finish}
       className="fixed inset-0 z-[100000] flex flex-col items-center justify-center p-4 bg-halftone-blue overflow-hidden select-none cursor-pointer"
     >
-      {/* Quad Corner Synchronized Telemetry Counters (NoCodeShader-inspired) */}
+      {/* Quad Corner Synchronized Telemetry Counters */}
       {phase === 'loading' &&
         cornerLabels.map((c) => (
           <span
             key={c.pos}
-            className={`hidden sm:inline-block fixed ${c.pos} font-mono text-[11px] font-bold tracking-widest bg-[#111111] text-secondary px-2.5 py-1 border border-secondary/60`}
+            aria-hidden="true"
+            className={`hidden sm:inline-block fixed ${c.pos} font-mono text-[11px] font-bold tracking-widest tabular-nums bg-[#111111] text-secondary px-2.5 py-1 border border-secondary/60 shadow-retro`}
           >
             {c.text}
           </span>
         ))}
 
-      {/* Radiating Vector/Pixel Burst on 100% */}
+      {/* Radiating Brutalist Pixel Burst on 100% */}
       {phase === 'burst' && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           {[0, 1, 2].map((ring) => (
@@ -84,7 +120,8 @@ export default function PageLoader({ onComplete }: PageLoaderProps): JSX.Element
               transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1], delay: ring * 0.05 }}
               className="absolute w-48 h-48 border-4"
               style={{
-                borderColor: ring === 0 ? 'var(--secondary)' : ring === 1 ? 'var(--tertiary)' : '#FFFFFF',
+                borderColor:
+                  ring === 0 ? 'var(--secondary)' : ring === 1 ? 'var(--tertiary)' : '#FFFFFF',
               }}
             />
           ))}
@@ -101,62 +138,115 @@ export default function PageLoader({ onComplete }: PageLoaderProps): JSX.Element
 
       {/* Retro Win95 Boot Window */}
       <motion.div
+        initial={{ scale: 0.96, opacity: 0 }}
         animate={
           phase === 'burst'
             ? { scale: 1.08, opacity: 0, transition: { duration: 0.22 } }
-            : { scale: 1, opacity: 1 }
+            : { scale: 1, opacity: 1, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }
         }
-        className="win95-window w-full max-w-md bg-[#D4D0C8] relative z-10"
+        onClick={(e) => e.stopPropagation()}
+        className="win95-window w-full max-w-md bg-[#D4D0C8] relative z-10 cursor-default"
       >
         <div className="win95-titlebar bg-primary">
-          <span className="flex items-center gap-2">
-            <span className="inline-block w-3 h-3 bg-secondary border border-[#111111]" />
-            HASHTAG_OS.EXE — Initializing
+          <span className="flex items-center gap-2 truncate">
+            <span className="inline-block w-3 h-3 bg-secondary border border-[#111111] flex-shrink-0" />
+            <span className="truncate">HASHTAG_OS v2.6 — BOOT.EXE</span>
           </span>
-          <div className="flex gap-1">
-            <span className="w-4 h-4 bg-[#D4D0C8] text-[#111111] border border-[#111111] flex items-center justify-center text-[10px] leading-none">_</span>
-            <span className="w-4 h-4 bg-[#D92B04] text-white border border-[#111111] flex items-center justify-center text-[10px] leading-none">×</span>
+          <div className="flex gap-1 flex-shrink-0">
+            <span
+              aria-hidden="true"
+              className="w-4 h-4 bg-[#D4D0C8] text-[#111111] border border-[#111111] flex items-center justify-center text-[10px] leading-none"
+            >
+              _
+            </span>
+            <span
+              aria-hidden="true"
+              className="w-4 h-4 bg-[#D4D0C8] text-[#111111] border border-[#111111] flex items-center justify-center text-[9px] leading-none"
+            >
+              □
+            </span>
+            <button
+              type="button"
+              onClick={finish}
+              aria-label="Close loader and enter site"
+              className="w-4 h-4 bg-[#D92B04] text-white border border-[#111111] flex items-center justify-center text-[10px] leading-none hover:bg-[#B80F0A]"
+            >
+              ×
+            </button>
           </div>
         </div>
 
-        <div className="p-6 bg-[#FFFDF5]">
-          <div className="bg-secondary border-2 border-[#111111] p-4 mb-5 shadow-retro text-center">
-            <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#111111] mb-1">
-              JIMS GREATER NOIDA
+        <div className="p-5 sm:p-6 bg-[#FFFDF5]">
+          {/* Brand Header Banner */}
+          <div className="bg-secondary border-2 border-[#111111] p-4 mb-4 shadow-retro text-center relative overflow-hidden">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#111111] mb-1">
+              JIMS GREATER NOIDA // TECH SOCIETY
             </p>
-            <h1 className="font-hero text-2xl sm:text-3xl text-primary tracking-tight">
+            <h1 className="font-hero text-2xl sm:text-3xl text-primary tracking-tight drop-shadow-[2px_2px_0px_#111111]">
               HASHTAG OFFICIAL
             </h1>
           </div>
 
-          <div className="font-mono text-xs text-[#111111] mb-2 flex justify-between">
-            <span>LOADING GALLERY &amp; MODULES...</span>
-            <span className="font-bold">{progress}%</span>
+          {/* Live Boot Log Terminal */}
+          <div
+            aria-hidden="true"
+            className="bg-[#111111] text-secondary border-2 border-[#111111] p-3 mb-4 font-mono text-[11px] leading-relaxed shadow-win95-in min-h-[84px]"
+          >
+            {visibleLogs.map((entry, idx) => (
+              <div key={entry.min} className="flex items-center gap-1.5 truncate">
+                <span className="text-tertiary font-bold">&gt;</span>
+                <span className="truncate">{entry.log}</span>
+                {idx === visibleLogs.length - 1 && progress < 100 && (
+                  <span className="inline-block w-2 h-3 bg-secondary animate-pulse flex-shrink-0" />
+                )}
+              </div>
+            ))}
           </div>
 
-          {/* Chunky Win95 Progress Bar */}
-          <div className="w-full h-6 bg-[#FFFFFF] border-2 border-[#111111] p-0.5 shadow-win95-in">
-            <div
-              className="h-full bg-primary transition-all duration-75"
-              style={{
-                width: `${progress}%`,
-                backgroundImage:
-                  'repeating-linear-gradient(90deg, var(--primary) 0 12px, var(--secondary) 12px 16px)',
-              }}
-            />
+          {/* Status & Percentage */}
+          <div
+            aria-live="polite"
+            className="font-mono text-xs text-[#111111] mb-2 flex items-center justify-between gap-2"
+          >
+            <span className="font-bold truncate">{activeStage.label}</span>
+            <span className="font-pixel font-bold tabular-nums flex-shrink-0">{progress}%</span>
           </div>
 
+          {/* Segmented Chunky Win95 Progress Bar */}
+          <div
+            role="progressbar"
+            aria-valuenow={progress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="w-full h-6 bg-[#FFFFFF] border-2 border-[#111111] p-1 shadow-win95-in grid gap-0.5"
+            style={{ gridTemplateColumns: `repeat(${TOTAL_SEGMENTS}, minmax(0, 1fr))` }}
+          >
+            {Array.from({ length: TOTAL_SEGMENTS }).map((_, i) => {
+              const active = i < filledSegments
+              return (
+                <div
+                  key={i}
+                  className={
+                    active
+                      ? i % 4 === 3
+                        ? 'h-full bg-secondary border border-[#111111]'
+                        : 'h-full bg-primary'
+                      : 'h-full bg-transparent'
+                  }
+                />
+              )
+            })}
+          </div>
+
+          {/* Footer Controls */}
           <div className="mt-4 flex items-center justify-between gap-2">
-            <p className="font-mono text-xs text-[#111111] truncate">
-              http://www.HASHTAGCORE&apos;26.com/
+            <p className="font-mono text-[11px] text-[#555555] truncate">
+              C:\HASHTAG\CORE_26.EXE
             </p>
             <button
               type="button"
-              onClick={(e) => {
-                e.stopPropagation()
-                onComplete()
-              }}
-              className="win95-btn px-2.5 py-1 text-xs font-bold flex-shrink-0"
+              onClick={finish}
+              className="win95-btn px-3 py-1 text-xs font-bold flex-shrink-0"
             >
               SKIP [ESC]
             </button>

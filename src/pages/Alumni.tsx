@@ -1,5 +1,17 @@
 import { useState } from 'react'
 import { Mail, Search } from 'lucide-react'
+import { Win95WindowControls } from '../components/ui/Win95Controls'
+import {
+  AsteriskPinSticker,
+  DraggableSticker,
+  PixelCursorSticker,
+  PixelFolderSticker,
+  RetroStampSticker,
+  RoleHierarchySticker,
+  StarSticker,
+  Win95StatusBar,
+  getRoleTier,
+} from '../components/ui/RetroStickers'
 
 const GitHubIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -159,10 +171,26 @@ export default function Alumni(): JSX.Element {
       {/* Hero (Calm Cream with Coloured Title Bar) */}
       <section className="win95-window overflow-hidden">
         <div className="win95-titlebar bg-primary">
-          <span>ALUMNI_ARCHIVE.EXE</span>
-          <span>{filteredAlumni.length} / {ALUMNI.length} RECORDS</span>
+          <span className="truncate">ALUMNI_ARCHIVE.EXE</span>
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <span>{filteredAlumni.length} / {ALUMNI.length} RECORDS</span>
+            <Win95WindowControls />
+          </div>
         </div>
-        <div className="bg-[#FFFDF5] text-[#111111] p-5 sm:p-10 text-center border-b-2 border-[#111111]">
+        <div className="relative bg-[#FFFDF5] text-[#111111] p-5 sm:p-10 text-center border-b-2 border-[#111111] overflow-hidden">
+          <DraggableSticker rotate={-8} className="hidden md:block absolute top-4 left-6 z-10">
+            <StarSticker color="pink" size={36} />
+          </DraggableSticker>
+          <DraggableSticker rotate={7} className="hidden md:block absolute top-5 right-6 z-10">
+            <RetroStampSticker text="HALL OF FAME" variant="lime" />
+          </DraggableSticker>
+          <DraggableSticker rotate={-5} className="hidden md:block absolute bottom-4 left-10 z-10">
+            <PixelFolderSticker />
+          </DraggableSticker>
+          <DraggableSticker rotate={6} className="hidden md:block absolute bottom-4 right-10 z-10">
+            <PixelCursorSticker />
+          </DraggableSticker>
+
           <span className="inline-block bg-secondary text-[#111111] border-2 border-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase shadow-retro mb-3 sm:mb-4">
             [ HALL OF FAME ]
           </span>
@@ -210,7 +238,8 @@ export default function Alumni(): JSX.Element {
       </section>
 
       {/* Grid */}
-      <section className="win95-window bg-notebook p-4 sm:p-6 lg:p-8">
+      <section className="win95-window bg-notebook overflow-hidden">
+        <div className="relative p-4 sm:p-6 lg:p-8 sm:pb-12">
         {filteredAlumni.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {filteredAlumni.map((person, idx) => {
@@ -233,6 +262,14 @@ export default function Alumni(): JSX.Element {
                         aria-hidden="true"
                         className="absolute inset-0 bg-primary/25 mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none"
                       />
+                      <RoleHierarchySticker
+                        roleTitle={person.role}
+                        isAlumni
+                        className="absolute top-2 left-2"
+                      />
+                      <span className="absolute bottom-2 right-2 pointer-events-none transition-transform duration-150 group-hover:rotate-12 group-hover:scale-110">
+                        <AsteriskPinSticker color={getRoleTier(person.role, true).pinColor} size={18} />
+                      </span>
                       <span className="absolute top-2 right-2 bg-[#111111] text-secondary border border-secondary px-2 py-0.5 font-mono text-xs font-bold">
                         &apos;{person.batch.slice(2)}
                       </span>
@@ -297,6 +334,19 @@ export default function Alumni(): JSX.Element {
             </button>
           </div>
         )}
+        <DraggableSticker rotate={-5} className="hidden sm:block absolute bottom-3 left-6 z-10">
+          <RetroStampSticker text="BATCH '23–'25" variant="blue" />
+        </DraggableSticker>
+        <DraggableSticker rotate={8} className="hidden sm:block absolute bottom-3 right-6 z-10">
+          <StarSticker color="lime" size={34} />
+        </DraggableSticker>
+        </div>
+
+        <Win95StatusBar
+          left="File Saved"
+          center={`ALUMNI ARCHIVE • ${filteredAlumni.length} RECORDS`}
+          right="Internet"
+        />
       </section>
     </div>
   )

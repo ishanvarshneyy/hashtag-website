@@ -1,3 +1,5 @@
+import { Win95WindowControls } from './Win95Controls'
+
 const FAQ_ROWS = [
   {
     code: 'Q-01',
@@ -30,8 +32,11 @@ export default function FaqSweepSection(): JSX.Element {
   return (
     <div className="win95-window bg-[#FFFDF5] overflow-hidden">
       <div className="win95-titlebar bg-[#111111] text-secondary">
-        <span>QUICK_INTEL.FAQ — SOCIETY GUIDE</span>
-        <span>{FAQ_ROWS.length} ENTRIES</span>
+        <span className="truncate">QUICK_INTEL.FAQ — SOCIETY GUIDE</span>
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <span>{FAQ_ROWS.length} ENTRIES</span>
+          <Win95WindowControls />
+        </div>
       </div>
 
       <div className="divide-y-2 divide-[#111111]">

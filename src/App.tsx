@@ -1,5 +1,5 @@
-import { useEffect, useState, Suspense, lazy } from 'react'
-import { BrowserRouter, Routes, Route, matchPath, useLocation } from 'react-router-dom'
+import { useEffect, useRef, useState, Suspense, lazy } from 'react'
+import { BrowserRouter, Routes, Route, matchPath, useLocation, Link } from 'react-router-dom'
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 
 import Navbar from './components/layout/Navbar'
@@ -27,24 +27,111 @@ function ContactRoute(): JSX.Element {
   return <Home />
 }
 
+function NotFound(): JSX.Element {
+  return (
+    <section className="w-full px-3 sm:px-6 py-12 sm:py-20 max-w-2xl mx-auto">
+      <div className="win95-window bg-[#FFFDF5] overflow-hidden">
+        <div className="win95-titlebar bg-accent-red text-white">
+          <span>404.EXE — FILE NOT FOUND</span>
+          <span>ERR_404</span>
+        </div>
+        <div className="p-6 sm:p-10 text-center space-y-5">
+          <div className="inline-block bg-secondary border-2 border-[#111111] px-3 py-1 font-mono text-xs font-bold uppercase shadow-retro">
+            [ SYSTEM ALERT ]
+          </div>
+          <h1 className="font-hero text-4xl sm:text-6xl text-primary drop-shadow-[3px_3px_0px_#111111]">
+            404
+          </h1>
+          <p className="font-body text-[15px] sm:text-base text-[#111111] max-w-md mx-auto">
+            The module or page you requested could not be located on the Hashtag server.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <Link to="/" className="btn-primary px-5 py-2.5 text-xs">
+              RETURN HOME
+            </Link>
+            <Link to="/events" className="btn-ghost px-5 py-2.5 text-xs">
+              EXPLORE EVENTS
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function RouteModuleFallback({ label = 'MODULE' }: { label?: string }): JSX.Element {
+  return (
+    <div className="w-full min-h-[60vh] flex items-center justify-center p-6">
+      <div className="win95-window w-full max-w-xs bg-[#FFFDF5] overflow-hidden">
+        <div className="win95-titlebar bg-primary">
+          <span>HASHTAG_OS — LOADER</span>
+          <span>WAIT</span>
+        </div>
+        <div className="p-5 flex items-center gap-4">
+          <div className="w-6 h-6 border-4 border-primary border-t-secondary animate-spin flex-shrink-0" />
+          <div className="min-w-0">
+            <p className="font-pixel text-xs text-[#111111] truncate">LOADING {label}...</p>
+            <p className="font-mono text-[11px] text-[#555555] truncate">FETCHING CHUNK.JS</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function AnimatedRoutes(): JSX.Element {
   const location = useLocation()
   const [navLoading, setNavLoading] = useState(false)
+  const isFirstRender = useRef(true)
 
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
     setNavLoading(true)
-    const t = window.setTimeout(() => setNavLoading(false), 180)
+    const t = window.setTimeout(() => setNavLoading(false), 260)
     return () => clearTimeout(t)
   }, [location.pathname])
 
+  const routeLabel =
+    location.pathname === '/'
+      ? 'HOME'
+      : location.pathname.replace(/^\//, '').toUpperCase()
+
   return (
     <>
-      {navLoading && (
-        <div
-          aria-hidden="true"
-          className="fixed top-0 left-0 right-0 h-1 z-[10000] bg-secondary animate-pulse"
-        />
-      )}
+      <AnimatePresence>
+        {navLoading && (
+          <>
+            <motion.div
+              key="nav-bar"
+              aria-hidden="true"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformOrigin: '0% 50%' }}
+              className="fixed top-0 left-0 right-0 h-1.5 z-[10000] bg-gradient-to-r from-primary via-tertiary to-secondary border-b border-[#111111]"
+            />
+            <motion.div
+              key="nav-pill"
+              role="status"
+              aria-live="polite"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              transition={{ duration: 0.16 }}
+              className="fixed bottom-4 right-4 z-[9999] win95-window bg-[#FFFDF5] px-3 py-2 flex items-center gap-2.5 pointer-events-none"
+            >
+              <span className="w-3.5 h-3.5 border-2 border-primary border-t-secondary animate-spin flex-shrink-0" />
+              <span className="font-pixel text-[11px] text-[#111111] tracking-wide">
+                OPENING // {routeLabel}
+              </span>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={location.pathname}
@@ -53,16 +140,7 @@ function AnimatedRoutes(): JSX.Element {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15, ease: 'easeOut' }}
         >
-        <Suspense
-          fallback={
-            <div className="w-full min-h-[60vh] flex items-center justify-center p-6">
-              <div className="win95-window p-6 bg-[#FFFFFF] flex items-center gap-4">
-                <div className="w-6 h-6 border-4 border-primary border-t-secondary animate-spin" />
-                <span className="font-pixel text-sm text-[#111111]">LOADING MODULE...</span>
-              </div>
-            </div>
-          }
-        >
+        <Suspense fallback={<RouteModuleFallback label={routeLabel} />}>
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
@@ -72,7 +150,7 @@ function AnimatedRoutes(): JSX.Element {
             <Route path="/alumni" element={<Alumni />} />
             <Route path="/blogs/:id" element={<BlogDetail />} />
             <Route path="/contact" element={<ContactRoute />} />
-            <Route path="*" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </motion.div>
@@ -81,14 +159,7 @@ function AnimatedRoutes(): JSX.Element {
   )
 }
 
-const BOOT_STORAGE_KEY = 'hashtag_boot_seen'
-let siteRevealedOnce =
-  (INITIAL_PATH !== '/' && INITIAL_PATH !== '') ||
-  (typeof window !== 'undefined' && Boolean(window.localStorage.getItem(BOOT_STORAGE_KEY)))
-
-if (typeof window !== 'undefined' && siteRevealedOnce) {
-  (window as any).siteRevealedOnce = true
-}
+let siteRevealedOnce = false
 
 function AppInner(): JSX.Element {
   const { pathname } = useLocation()
@@ -131,8 +202,11 @@ function AppInner(): JSX.Element {
         key="event-route-shell"
         className="w-full min-h-[100svh] flex flex-col justify-between overflow-x-clip bg-[#171322]"
       >
-        <main className="w-full flex-grow">
-          <Suspense fallback={<p className="sr-only" role="status">Loading event</p>}>
+        <a href="#main-content" className="skip-link">
+          SKIP TO MAIN CONTENT
+        </a>
+        <main id="main-content" tabIndex={-1} className="w-full flex-grow outline-none">
+          <Suspense fallback={<RouteModuleFallback label="EVENT" />}>
             <Routes>
               <Route path="/events/:id" element={<EventDetail key={pathname} />} />
             </Routes>
@@ -145,9 +219,12 @@ function AppInner(): JSX.Element {
 
   return (
     <div key="main-site-shell" className="w-full">
+      <a href="#main-content" className="skip-link">
+        SKIP TO MAIN CONTENT
+      </a>
       <div id="scroll-progress" />
       <Navbar />
-      <main className="relative z-10 w-full min-h-screen flex flex-col justify-between overflow-x-clip pt-[112px] md:pt-[118px]">
+      <main id="main-content" tabIndex={-1} className="relative z-10 w-full min-h-screen flex flex-col justify-between overflow-x-clip pt-[78px] md:pt-[84px] outline-none">
         <div className="flex-grow">
           <AnimatedRoutes />
         </div>
@@ -158,18 +235,12 @@ function AppInner(): JSX.Element {
 }
 
 export default function App(): JSX.Element {
-  const isHomeLanding = INITIAL_PATH === '/' || INITIAL_PATH === ''
-  const [loading, setLoading] = useState(isHomeLanding && !siteRevealedOnce)
+  const [loading, setLoading] = useState(!siteRevealedOnce)
 
   const handleLoaderComplete = () => {
     siteRevealedOnce = true
     if (typeof window !== 'undefined') {
       (window as any).siteRevealedOnce = true
-      try {
-        window.localStorage.setItem(BOOT_STORAGE_KEY, '1')
-      } catch {
-        // ignore storage restrictions
-      }
     }
     setLoading(false)
     setTimeout(() => {
