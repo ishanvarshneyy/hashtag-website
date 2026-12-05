@@ -225,7 +225,7 @@ function AppInner(): JSX.Element {
       </a>
       <div id="scroll-progress" />
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="relative z-10 w-full min-h-[100dvh] flex flex-col justify-between overflow-x-clip pt-[46px] pb-[64px] md:pt-[86px] md:pb-0 outline-none">
+      <main id="main-content" tabIndex={-1} className="relative z-10 w-full min-h-[100dvh] flex flex-col justify-between overflow-x-clip pt-[66px] pb-[88px] md:pt-[86px] md:pb-0 outline-none">
         <div className="flex-grow">
           <AnimatedRoutes />
         </div>

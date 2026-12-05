@@ -10,26 +10,16 @@ interface NokiaMenuItem {
 }
 
 const NOKIA_MENU_ITEMS: NokiaMenuItem[] = [
-  { code: '01', label: 'HOME', path: '/' },
-  { code: '02', label: 'ABOUT', path: '/about' },
-  { code: '03', label: 'EVENTS', path: '/events' },
-  { code: '04', label: 'TEAM', path: '/team' },
-  { code: '05', label: 'BLOGS', path: '/blogs' },
-  { code: '06', label: 'ALUMNI', path: '/alumni' },
-  { code: '07', label: 'TERMINAL', action: 'terminal' },
-  { code: '08', label: 'CONTACT', action: 'contact' },
-  { code: '09', label: 'JOIN HASHTAG', action: 'join' },
+  { code: '1', label: 'Home', path: '/' },
+  { code: '2', label: 'About', path: '/about' },
+  { code: '3', label: 'Events', path: '/events' },
+  { code: '4', label: 'Team', path: '/team' },
+  { code: '5', label: 'Blogs', path: '/blogs' },
+  { code: '6', label: 'Alumni', path: '/alumni' },
+  { code: '7', label: 'Terminal', action: 'terminal' },
+  { code: '8', label: 'Contact', action: 'contact' },
+  { code: '9', label: 'Join Hashtag', action: 'join' },
 ]
-
-function getRouteCode(pathname: string): string {
-  if (pathname === '/') return 'HOME'
-  if (pathname.startsWith('/about')) return 'ABUT'
-  if (pathname.startsWith('/events')) return 'EVNT'
-  if (pathname.startsWith('/team')) return 'TEAM'
-  if (pathname.startsWith('/blogs')) return 'BLOG'
-  if (pathname.startsWith('/alumni')) return 'ALUM'
-  return 'SYS'
-}
 
 function formatClock(date: Date): string {
   return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
@@ -50,9 +40,9 @@ export default function NokiaMobileShell({
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
   const [clock, setClock] = useState(() => formatClock(new Date()))
-  const [backlight, setBacklight] = useState<'olive' | 'ice'>(() => {
+  const [backlight, setBacklight] = useState<'olive' | 'mint'>(() => {
     if (typeof window === 'undefined') return 'olive'
-    return window.localStorage.getItem('hashtag-nokia-theme') === 'ice' ? 'ice' : 'olive'
+    return window.localStorage.getItem('hashtag-nokia-theme') === 'mint' ? 'mint' : 'olive'
   })
 
   useEffect(() => {
@@ -102,14 +92,6 @@ export default function NokiaMobileShell({
     }
   }
 
-  const handleCenterKey = () => {
-    if (menuOpen) {
-      setMenuOpen(false)
-      return
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   const handleAction = (item: NokiaMenuItem) => {
     setMenuOpen(false)
     if (item.action === 'terminal') onOpenTerminal()
@@ -121,37 +103,41 @@ export default function NokiaMobileShell({
 
   return (
     <div className="md:hidden">
-      {/* Top Nokia Status Bar */}
+      {/* Authentic Nokia 3310 Top Casing + LCD Status Bar */}
       <header
-        aria-label="Nokia mobile status bar"
-        className="fixed top-0 left-0 right-0 z-[100] h-[42px] px-3 flex items-center justify-between border-b-2 border-[var(--nokia-ink)] bg-[var(--nokia-lcd)] text-[var(--nokia-ink)] font-pixel select-none"
+        aria-label="Nokia 3310 header"
+        className="fixed top-0 left-0 right-0 z-[100] select-none"
       >
-        <div className="flex items-center gap-2 min-w-0">
-          {/* 4-Bar Signal Icon */}
-          <div className="flex items-end gap-[2px] h-3.5" aria-hidden="true">
-            <span className="w-[3px] h-1 bg-[var(--nokia-ink)]" />
-            <span className="w-[3px] h-2 bg-[var(--nokia-ink)]" />
-            <span className="w-[3px] h-2.5 bg-[var(--nokia-ink)]" />
-            <span className="w-[3px] h-3.5 bg-[var(--nokia-ink)]" />
+        {/* Midnight-Blue Nokia 3310 Earpiece & Nameplate */}
+        <div className="bg-[var(--nokia-bezel)] px-3 pt-1.5 pb-1 flex items-center justify-between border-b-2 border-[var(--nokia-chrome)]">
+          <div className="flex items-center gap-1" aria-hidden="true">
+            <span className="w-1 h-1 rounded-full bg-[#111722]" />
+            <span className="w-1 h-1 rounded-full bg-[#111722]" />
+            <span className="w-1 h-1 rounded-full bg-[#111722]" />
           </div>
-          <NavLink
-            to="/"
-            className="text-xs font-bold tracking-wider truncate"
-            aria-label="Hashtag Home"
-          >
-            #HASHTAG
-          </NavLink>
+          <span className="font-pixel text-[10px] tracking-[0.22em] text-[#e4e8f0] font-bold">
+            NOKIA
+          </span>
+          <span className="font-mono text-[9px] text-[#9aa5b8] tracking-wider">3310</span>
         </div>
 
-        <span className="text-xs font-bold tabular-nums">{clock}</span>
+        {/* Inside-LCD Status Bar */}
+        <div className="h-[34px] px-2.5 flex items-center justify-between bg-[var(--nokia-lcd)] text-[var(--nokia-ink)] border-x-4 border-[var(--nokia-chrome)] border-b border-[var(--nokia-ink)] font-pixel">
+          {/* Classic 3310 Antenna + Stepped Signal Bars */}
+          <div className="flex items-end gap-[2px] h-3.5" aria-label="Signal strength full">
+            <span className="w-[2px] h-1 bg-[var(--nokia-ink)]" />
+            <span className="w-[2px] h-1.5 bg-[var(--nokia-ink)]" />
+            <span className="w-[2px] h-2.5 bg-[var(--nokia-ink)]" />
+            <span className="w-[2px] h-3.5 bg-[var(--nokia-ink)]" />
+            <span className="ml-1 text-[10px] font-bold tracking-tight">HASHTAG</span>
+          </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] font-bold px-1 border border-[var(--nokia-ink)] bg-[var(--nokia-lcd-panel)]">
-            {getRouteCode(location.pathname)}
-          </span>
-          {/* Pixel Battery Icon */}
-          <div className="flex items-center" aria-hidden="true">
-            <div className="w-5 h-3 border-2 border-[var(--nokia-ink)] p-[1px] flex gap-[1px]">
+          <span className="text-[11px] font-bold tabular-nums">{clock}</span>
+
+          {/* Classic 3310 Battery Icon */}
+          <div className="flex items-center" aria-label="Battery full">
+            <div className="w-5 h-2.5 border border-[var(--nokia-ink)] p-[1px] flex gap-[1px]">
+              <span className="flex-1 bg-[var(--nokia-ink)]" />
               <span className="flex-1 bg-[var(--nokia-ink)]" />
               <span className="flex-1 bg-[var(--nokia-ink)]" />
               <span className="flex-1 bg-[var(--nokia-ink)]" />
@@ -161,27 +147,26 @@ export default function NokiaMobileShell({
         </div>
       </header>
 
-      {/* Nokia Numbered Menu Overlay */}
+      {/* Authentic Nokia 3310 Numbered Menu Screen */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
             id="nokia-menu-overlay"
             role="dialog"
             aria-modal="true"
-            aria-label="Nokia main menu"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.16 }}
-            className="fixed top-[42px] bottom-[52px] left-0 right-0 z-[99] bg-[var(--nokia-lcd)] text-[var(--nokia-ink)] flex flex-col justify-between overflow-y-auto px-3 py-3"
+            aria-label="Nokia 3310 menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.14 }}
+            className="fixed top-[62px] bottom-[80px] left-0 right-0 z-[99] bg-[var(--nokia-lcd)] text-[var(--nokia-ink)] border-x-4 border-[var(--nokia-chrome)] flex flex-col justify-between overflow-y-auto px-3 py-2.5"
           >
             <div>
-              <div className="flex items-center justify-between border-b-2 border-[var(--nokia-ink)] pb-1.5 mb-2 font-pixel text-xs">
-                <span>MAIN MENU</span>
-                <span>01-09</span>
+              <div className="text-center border-b border-dashed border-[var(--nokia-ink)] pb-1 mb-2 font-pixel text-xs font-bold">
+                Menu
               </div>
 
-              <nav aria-label="Mobile Nokia navigation" className="flex flex-col gap-1">
+              <nav aria-label="Nokia 3310 navigation" className="flex flex-col gap-0.5">
                 {NOKIA_MENU_ITEMS.map((item) =>
                   item.path ? (
                     <NavLink
@@ -190,85 +175,94 @@ export default function NokiaMobileShell({
                       end={item.path === '/'}
                       onClick={() => setMenuOpen(false)}
                       className={({ isActive }) =>
-                        `flex items-center justify-between px-3 py-2.5 font-pixel text-sm border-2 transition-colors ${
+                        `flex items-center justify-between px-2.5 py-2 font-pixel text-xs transition-colors ${
                           isActive
-                            ? 'bg-[var(--nokia-ink)] text-[var(--nokia-lcd)] border-[var(--nokia-ink)]'
-                            : 'bg-[var(--nokia-lcd-panel)] text-[var(--nokia-ink)] border-[var(--nokia-ink)]/40 hover:border-[var(--nokia-ink)]'
+                            ? 'bg-[var(--nokia-ink)] text-[var(--nokia-lcd)]'
+                            : 'text-[var(--nokia-ink)] hover:bg-[var(--nokia-lcd-hi)]'
                         }`
                       }
                     >
                       <span>
                         {item.code}. {item.label}
                       </span>
-                      <span aria-hidden="true">&gt;</span>
+                      <span aria-hidden="true">▸</span>
                     </NavLink>
                   ) : (
                     <button
                       key={item.code}
                       type="button"
                       onClick={() => handleAction(item)}
-                      className="flex items-center justify-between px-3 py-2.5 font-pixel text-sm border-2 border-[var(--nokia-ink)]/40 bg-[var(--nokia-lcd-panel)] text-[var(--nokia-ink)] text-left hover:border-[var(--nokia-ink)]"
+                      className="flex items-center justify-between px-2.5 py-2 font-pixel text-xs text-[var(--nokia-ink)] text-left hover:bg-[var(--nokia-lcd-hi)]"
                     >
                       <span>
                         {item.code}. {item.label}
                       </span>
-                      <span aria-hidden="true">[+]</span>
+                      <span aria-hidden="true">▸</span>
                     </button>
                   )
                 )}
               </nav>
             </div>
 
-            {/* Backlight & Device Info Footer */}
-            <div className="mt-3 pt-2 border-t-2 border-[var(--nokia-ink)] flex items-center justify-between gap-2 font-pixel text-[11px]">
-              <span className="truncate">NOKIA_OS // JIMS GN</span>
+            <div className="mt-2 pt-2 border-t border-dashed border-[var(--nokia-ink)] flex items-center justify-between font-pixel text-[10px]">
+              <span>Screen: {backlight === 'olive' ? 'Classic' : 'Mint'}</span>
               <button
                 type="button"
-                onClick={() => setBacklight((prev) => (prev === 'olive' ? 'ice' : 'olive'))}
-                className="px-2.5 py-1 border-2 border-[var(--nokia-ink)] bg-[var(--nokia-lcd-panel)] text-[var(--nokia-ink)] font-bold active:bg-[var(--nokia-ink)] active:text-[var(--nokia-lcd)]"
+                onClick={() => setBacklight((prev) => (prev === 'olive' ? 'mint' : 'olive'))}
+                className="px-2 py-1 border border-[var(--nokia-ink)] bg-[var(--nokia-lcd-hi)] text-[var(--nokia-ink)] font-bold"
               >
-                LIGHT: {backlight === 'olive' ? 'OLIVE' : 'ICE'}
+                Switch LCD
               </button>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Bottom Sticky Nokia Soft-Key Bar */}
+      {/* Authentic Nokia 3310 Bottom Soft-Key Prompt + Physical Navi Key Bar */}
       <nav
-        aria-label="Nokia soft keys"
-        className="fixed bottom-0 left-0 right-0 z-[101] border-t-2 border-[var(--nokia-ink)] bg-[var(--nokia-lcd-panel)] text-[var(--nokia-ink)] pb-[env(safe-area-inset-bottom)]"
+        aria-label="Nokia 3310 navigation keys"
+        className="fixed bottom-0 left-0 right-0 z-[101] select-none"
       >
-        <div className="grid grid-cols-3 h-[50px] divide-x-2 divide-[var(--nokia-ink)] font-pixel text-xs font-bold">
+        {/* Inside-LCD Soft-Key Label Strip */}
+        <div className="h-[24px] px-4 flex items-center justify-between bg-[var(--nokia-lcd)] text-[var(--nokia-ink)] border-x-4 border-[var(--nokia-chrome)] border-t border-[var(--nokia-ink)] font-pixel text-[11px] font-bold">
+          <span>Top</span>
+          <span className="uppercase">{menuOpen ? 'Close' : 'Menu'}</span>
+          <span>{menuOpen || isModalOpen || location.pathname !== '/' ? 'Back' : ' '}</span>
+        </div>
+
+        {/* Physical Nokia 3310 Midnight-Blue Bezel & Silver/Blue Navi Keys */}
+        <div className="bg-[var(--nokia-bezel)] border-t-2 border-[var(--nokia-chrome)] px-4 pt-2 pb-[calc(8px+env(safe-area-inset-bottom))] flex items-center justify-between gap-3">
+          {/* Up / Top Scroll Key */}
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="Scroll to top"
+            className="w-14 h-9 rounded-full bg-[#3a4358] border-2 border-[#7b879e] text-[#e4e8f0] font-pixel text-xs flex items-center justify-center active:translate-y-[1px]"
+          >
+            ▲
+          </button>
+
+          {/* Iconic Wide Nokia Navi Key (Menu / Select) */}
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-controls="nokia-menu-overlay"
-            className={`flex items-center justify-center uppercase transition-colors ${
-              menuOpen
-                ? 'bg-[var(--nokia-ink)] text-[var(--nokia-lcd)]'
-                : 'active:bg-[var(--nokia-ink)] active:text-[var(--nokia-lcd)]'
-            }`}
+            aria-label={menuOpen ? 'Close Nokia menu' : 'Open Nokia menu'}
+            className="flex-1 max-w-[160px] h-10 rounded-full bg-gradient-to-b from-[#d2dae6] to-[#8f9bb0] border-2 border-[#161b26] text-[#161b26] font-pixel text-xs font-bold flex items-center justify-center shadow-inner active:translate-y-[1px]"
           >
-            {menuOpen ? 'CLOSE' : 'MENU'}
+            <span className="w-10 h-1.5 rounded-full bg-[#2f5da8]" />
           </button>
 
-          <button
-            type="button"
-            onClick={handleCenterKey}
-            className="flex items-center justify-center uppercase active:bg-[var(--nokia-ink)] active:text-[var(--nokia-lcd)]"
-          >
-            {menuOpen ? 'DONE' : 'TOP'}
-          </button>
-
+          {/* Classic 'C' (Clear / Back) Key */}
           <button
             type="button"
             onClick={handleBack}
             disabled={!menuOpen && !isModalOpen && location.pathname === '/'}
-            className="flex items-center justify-center uppercase disabled:opacity-40 active:bg-[var(--nokia-ink)] active:text-[var(--nokia-lcd)]"
+            aria-label="Back"
+            className="w-14 h-9 rounded-full bg-[#3a4358] border-2 border-[#7b879e] text-[#e4e8f0] font-pixel text-xs font-bold flex items-center justify-center disabled:opacity-40 active:translate-y-[1px]"
           >
-            BACK
+            C
           </button>
         </div>
       </nav>

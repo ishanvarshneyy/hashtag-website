@@ -53,22 +53,24 @@
   --font-pixel:      'Silkscreen', monospace;
   --font-copy:       'JetBrains Mono', monospace;
 
-  /* Nokia 3310-era LCD Tokens (used on < 768px) */
-  --nokia-lcd:       #C7D3A7;
-  --nokia-lcd-panel: #D4DFB8;
-  --nokia-lcd-hi:    #B4C38F;
-  --nokia-ink:       #0F1F0B;
-  --nokia-ink-muted: #263B1E;
+  /* Nokia 3310 Exact 2-Tone LCD Tokens (used on < 768px) */
+  --nokia-lcd:       #9ead6f;
+  --nokia-lcd-panel: #9ead6f;
+  --nokia-lcd-hi:    #8b9a5c;
+  --nokia-ink:       #111b0b;
+  --nokia-ink-muted: #2a3620;
+  --nokia-bezel:     #262d3d;
+  --nokia-chrome:    #a9b2c3;
 
   --ease-expo:        cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-[data-nokia-theme="ice"] {
-  --nokia-lcd:       #A6CFE2;
-  --nokia-lcd-panel: #BCE0F0;
-  --nokia-lcd-hi:    #8ABBD2;
-  --nokia-ink:       #0A1926;
-  --nokia-ink-muted: #1E3548;
+[data-nokia-theme="mint"] {
+  --nokia-lcd:       #C7F0D8;
+  --nokia-lcd-panel: #C7F0D8;
+  --nokia-lcd-hi:    #AEE0C3;
+  --nokia-ink:       #22301E;
+  --nokia-ink-muted: #43523D;
 }
 
 html {
@@ -445,22 +447,63 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--tertiary);
 }
 
-/* ── Mobile Nokia Classic LCD Mode (< 768px) ────────────────── */
+/* ── Mobile Nokia 3310 Exact LCD Mode (< 768px) ──────────────── */
 @media (max-width: 767px) {
   body:has(.nokia-shell) {
     background-color: var(--nokia-lcd);
     color: var(--nokia-ink);
     background-image:
-      linear-gradient(to right, rgba(15, 31, 11, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(15, 31, 11, 0.06) 1px, transparent 1px);
-    background-size: 4px 4px;
+      linear-gradient(to right, rgba(17, 27, 11, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17, 27, 11, 0.05) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+
+  /* Enforce authentic 2-tone monochrome inside the Nokia LCD */
+  .nokia-shell :is(
+    .bg-white,
+    .bg-\[\#FFFDF5\],
+    .bg-\[\#F5F0DC\],
+    .bg-\[\#D4D0C8\],
+    .bg-\[\#C0C0C0\],
+    .bg-base,
+    .bg-container,
+    .bg-hi,
+    .bg-bright,
+    .bg-halftone-blue,
+    .bg-halftone-pink,
+    .bg-halftone-red,
+    .bg-halftone-lime
+  ) {
+    background-color: var(--nokia-lcd) !important;
+    background-image: none !important;
+    color: var(--nokia-ink) !important;
+  }
+
+  .nokia-shell :is(.bg-secondary, .bg-tertiary, .bg-primary) {
+    background-color: var(--nokia-ink) !important;
+    color: var(--nokia-lcd) !important;
+  }
+
+  .nokia-shell :is(.text-primary, .text-secondary, .text-tertiary, .text-tertiary-ink, .text-accent-red, .text-\[\#111111\], .text-\[\#2B2B2B\], .text-\[\#555555\]) {
+    color: var(--nokia-ink) !important;
+  }
+
+  .nokia-shell .bg-primary *,
+  .nokia-shell .bg-secondary *,
+  .nokia-shell .bg-tertiary *,
+  .nokia-shell .bg-\[\#111111\] * {
+    color: var(--nokia-lcd) !important;
+  }
+
+  .nokia-shell :is(.shadow-retro, .shadow-retro-lg, .shadow-win95, .shadow-win95-in) {
+    box-shadow: none !important;
   }
 
   .nokia-shell .win95-window {
-    background-color: var(--nokia-lcd-panel) !important;
+    background-color: var(--nokia-lcd) !important;
     color: var(--nokia-ink) !important;
     border: 2px solid var(--nokia-ink) !important;
-    box-shadow: 2px 2px 0px var(--nokia-ink) !important;
+    box-shadow: none !important;
   }
 
   .nokia-shell .win95-titlebar {
@@ -475,38 +518,41 @@ h1, h2, h3, h4, h5, h6 {
     background-color: var(--nokia-lcd-hi) !important;
     color: var(--nokia-ink) !important;
     border: 2px solid var(--nokia-ink) !important;
-    box-shadow: 2px 2px 0px var(--nokia-ink) !important;
+    box-shadow: none !important;
   }
 
   .nokia-shell .win95-btn:active {
     background-color: var(--nokia-ink) !important;
     color: var(--nokia-lcd) !important;
-    transform: translate(2px, 2px);
-    box-shadow: none !important;
+    transform: none !important;
   }
 
   .nokia-shell .btn-primary {
     background-color: var(--nokia-ink) !important;
     color: var(--nokia-lcd) !important;
     border: 2px solid var(--nokia-ink) !important;
-    box-shadow: 2px 2px 0px var(--nokia-ink-muted) !important;
+    box-shadow: none !important;
   }
 
   .nokia-shell .btn-ghost {
-    background-color: var(--nokia-lcd-panel) !important;
+    background-color: var(--nokia-lcd) !important;
     color: var(--nokia-ink) !important;
     border: 2px solid var(--nokia-ink) !important;
-    box-shadow: 2px 2px 0px var(--nokia-ink) !important;
+    box-shadow: none !important;
   }
 
   .nokia-shell .bg-notebook {
-    background-color: var(--nokia-lcd-panel) !important;
+    background-color: var(--nokia-lcd) !important;
     color: var(--nokia-ink) !important;
     background-image: repeating-linear-gradient(
       to bottom,
       transparent,
       transparent 27px,
-      rgba(15, 31, 11, 0.14) 28px
+      rgba(17, 27, 11, 0.16) 28px
     );
+  }
+
+  .nokia-shell img {
+    filter: grayscale(100%) contrast(120%);
   }
 }
