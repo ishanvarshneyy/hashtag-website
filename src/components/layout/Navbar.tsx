@@ -413,12 +413,12 @@ export default function Navbar(): JSX.Element {
     <>
       <header className="fixed top-0 left-0 right-0 z-[100] border-b-2 border-[#111111] bg-[#D4D0C8] text-[#111111] shadow-retro">
         {/* 1. Menu + Navigation Bar */}
-        <div className="px-3 sm:px-6 py-1.5 flex items-center justify-between border-b-2 border-[#111111] bg-[#D4D0C8]">
-          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+        <div className="px-2.5 sm:px-6 py-1.5 flex items-center justify-between gap-2 border-b-2 border-[#111111] bg-[#D4D0C8]">
+          <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0 min-w-0">
             <NavLink to="/" className="flex items-center gap-2 group flex-shrink-0" aria-label="Home">
-              <div className="bg-[#111111] border-2 border-[#111111] px-2.5 py-1 shadow-retro flex items-center gap-2 hover:bg-primary transition-colors whitespace-nowrap">
-                <img src="/hashtag-logo.png" alt="Hashtag Official" className="h-7 w-auto object-contain flex-shrink-0" />
-                <span className="font-pixel text-xs sm:text-sm font-bold text-secondary hidden sm:inline whitespace-nowrap">
+              <div className="bg-[#111111] border-2 border-[#111111] px-2 sm:px-2.5 py-1 shadow-retro flex items-center gap-1.5 sm:gap-2 hover:bg-primary transition-colors whitespace-nowrap">
+                <img src="/hashtag-logo.png" alt="Hashtag Official" className="h-6 sm:h-7 w-auto object-contain flex-shrink-0" />
+                <span className="font-pixel text-[11px] sm:text-sm font-bold text-secondary hidden min-[360px]:inline whitespace-nowrap">
                   #HASHTAG<span aria-hidden="true" className="animate-ambient-blink">_</span>
                 </span>
               </div>
@@ -428,7 +428,7 @@ export default function Navbar(): JSX.Element {
               href="https://jimsgn.org/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center bg-[#111111] border-2 border-[#111111] px-2.5 py-1 shadow-retro hover:bg-primary transition-colors flex-shrink-0"
+              className="flex items-center bg-[#111111] border-2 border-[#111111] px-2 sm:px-2.5 py-1 shadow-retro hover:bg-primary transition-colors flex-shrink-0"
               aria-label="JIMS Greater Noida"
             >
               <img src="/jims-logo.png" alt="JIMS Greater Noida" className="h-6 sm:h-7 w-auto object-contain flex-shrink-0" />
@@ -455,15 +455,16 @@ export default function Navbar(): JSX.Element {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
             <a
               href="https://www.instagram.com/hashtag.jemtec"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex btn-primary px-3 py-1.5 text-xs whitespace-nowrap"
+              className="inline-flex btn-primary px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs whitespace-nowrap"
             >
               <UserPlus size={13} className="flex-shrink-0" />
-              <span>JOIN HASHTAG</span>
+              <span className="sm:hidden">JOIN</span>
+              <span className="hidden sm:inline">JOIN HASHTAG</span>
             </a>
 
             <button
