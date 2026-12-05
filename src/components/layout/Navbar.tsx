@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Menu, Mail, Send, CheckCircle, AlertCircle, Globe, ArrowRight, UserPlus, Terminal } from 'lucide-react'
+import { X, Menu, Mail, Send, CheckCircle, AlertCircle, Globe, ArrowRight, UserPlus, Terminal, Smartphone } from 'lucide-react'
 import { Win95WindowControls } from '../ui/Win95Controls'
 import HashtagTerminal from '../ui/HashtagTerminal'
-import NokiaMobileShell from './NokiaMobileShell'
+import NokiaPhoneModal from '../ui/NokiaPhoneModal'
 import { EVENTS, BLOGS } from '../../constants/data'
 
 interface AddressSuggestion {
@@ -112,7 +112,7 @@ function ContactModal({ onClose }: { onClose: () => void }) {
       onClick={(e) => {
         if (e.target === overlayRef.current) onClose()
       }}
-      className="nokia-shell fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
     >
       <motion.div
         role="dialog"
@@ -252,6 +252,7 @@ export default function Navbar(): JSX.Element {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [contactOpen, setContactOpen] = useState(false)
   const [terminalOpen, setTerminalOpen] = useState(false)
+  const [nokiaOpen, setNokiaOpen] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
   const canonicalUrl = `http://www.HASHTAG.com${location.pathname === '/' ? '/' : `${location.pathname}/`}`
@@ -379,11 +380,14 @@ export default function Navbar(): JSX.Element {
   useEffect(() => {
     const onOpenContact = () => setContactOpen(true)
     const onOpenTerminal = () => setTerminalOpen(true)
+    const onOpenNokia = () => setNokiaOpen(true)
     window.addEventListener('open-contact-modal', onOpenContact)
     window.addEventListener('open-terminal-modal', onOpenTerminal)
+    window.addEventListener('open-nokia-modal', onOpenNokia)
     return () => {
       window.removeEventListener('open-contact-modal', onOpenContact)
       window.removeEventListener('open-terminal-modal', onOpenTerminal)
+      window.removeEventListener('open-nokia-modal', onOpenNokia)
     }
   }, [])
 
@@ -412,17 +416,7 @@ export default function Navbar(): JSX.Element {
 
   return (
     <>
-      <NokiaMobileShell
-        onOpenContact={() => setContactOpen(true)}
-        onOpenTerminal={() => setTerminalOpen(true)}
-        isModalOpen={contactOpen || terminalOpen}
-        onCloseModals={() => {
-          setContactOpen(false)
-          setTerminalOpen(false)
-        }}
-      />
-
-      <header className="hidden md:block fixed top-0 left-0 right-0 z-[100] border-b-2 border-[#111111] bg-[#D4D0C8] text-[#111111] shadow-retro">
+      <header className="fixed top-0 left-0 right-0 z-[100] border-b-2 border-[#111111] bg-[#D4D0C8] text-[#111111] shadow-retro">
         {/* 1. Menu + Navigation Bar */}
         <div className="px-3 sm:px-6 py-1.5 flex items-center justify-between gap-2 md:border-b-2 border-[#111111] bg-[#D4D0C8]">
           <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0 min-w-0">
@@ -484,6 +478,17 @@ export default function Navbar(): JSX.Element {
             >
               <Mail size={13} className="flex-shrink-0" />
               <span>CONTACT</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setNokiaOpen(true)}
+              className="win95-btn p-1.5 sm:px-2.5 sm:py-1.5 text-xs font-bold flex items-center gap-1 flex-shrink-0"
+              aria-label="Open Nokia 3310 mode"
+              title="Launch Nokia 3310 Easter Egg"
+            >
+              <Smartphone size={14} />
+              <span className="hidden sm:inline">3310</span>
             </button>
 
             <button
@@ -716,7 +721,7 @@ export default function Navbar(): JSX.Element {
             onClick={(e) => {
               if (e.target === e.currentTarget) setTerminalOpen(false)
             }}
-            className="nokia-shell fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
           >
             <motion.div
               role="dialog"
@@ -744,6 +749,11 @@ export default function Navbar(): JSX.Element {
             </motion.div>
           </motion.div>
         )}
+      </AnimatePresence>
+
+      {/* Optional Nokia 3310 Interactive Phone Easter Egg */}
+      <AnimatePresence>
+        {nokiaOpen && <NokiaPhoneModal onClose={() => setNokiaOpen(false)} />}
       </AnimatePresence>
     </>
   )

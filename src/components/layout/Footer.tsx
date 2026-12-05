@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { Mail, MapPin, Globe, FolderCheck, Terminal, ArrowUp } from 'lucide-react'
+import { Mail, MapPin, Globe, FolderCheck, Terminal, ArrowUp, Smartphone } from 'lucide-react'
 import LazyRetroShaderBg from '../visuals/LazyRetroShaderBg'
 
 function formatTaskbarTime(date: Date): string {
@@ -38,13 +38,11 @@ export default function Footer(): JSX.Element {
   }, [startOpen])
 
   return (
-    <footer className="relative mt-10 sm:mt-14 border-t-4 border-[#111111] bg-[#FFFDF5] max-md:bg-[var(--nokia-lcd)] max-md:border-[var(--nokia-ink)] overflow-visible">
-      <div className="hidden md:block">
-        <LazyRetroShaderBg variant="footer" className="absolute inset-0 z-0 overflow-hidden" />
-      </div>
+    <footer className="relative mt-10 sm:mt-14 border-t-4 border-[#111111] bg-[#FFFDF5] overflow-visible">
+      <LazyRetroShaderBg variant="footer" className="absolute inset-0 z-0 overflow-hidden" />
       {/* Acid Lime Ticker Strip (pauses on hover) */}
-      <div className="marquee-wrap bg-secondary border-b-2 border-[#111111] max-md:bg-[var(--nokia-ink)] max-md:border-[var(--nokia-ink)] py-1.5 sm:py-2 overflow-hidden">
-        <div className="animate-marquee font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-[#111111] max-md:text-[var(--nokia-lcd)]">
+      <div className="marquee-wrap bg-secondary border-b-2 border-[#111111] py-1.5 sm:py-2 overflow-hidden">
+        <div className="animate-marquee font-mono text-xs sm:text-sm font-bold uppercase tracking-widest text-[#111111]">
           {[...Array(8)].map((_, i) => (
             <span key={i} className="mx-6 flex items-center gap-6">
               <span>24/7 TECH SOCIETY</span>
@@ -152,8 +150,8 @@ export default function Footer(): JSX.Element {
         </div>
       </div>
 
-      {/* Classic Win95 Bottom Taskbar (Desktop/Tablet) */}
-      <div className="hidden md:flex relative z-20 bg-[#D4D0C8] border-t-2 border-[#111111] px-3 sm:px-6 py-2 items-center justify-between gap-3 flex-wrap">
+      {/* Classic Win95 Bottom Taskbar */}
+      <div className="relative z-20 bg-[#D4D0C8] border-t-2 border-[#111111] px-3 sm:px-6 py-2 flex items-center justify-between gap-3 flex-wrap">
         <div ref={startMenuRef} className="relative flex items-center gap-3">
           {startOpen && (
             <div
@@ -205,6 +203,17 @@ export default function Footer(): JSX.Element {
                     </NavLink>
                   ))}
                   <div className="border-t border-[#111111]/25 my-0.5" />
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setStartOpen(false)
+                      window.dispatchEvent(new CustomEvent('open-nokia-modal'))
+                    }}
+                    className="px-2.5 py-1.5 bg-[#9ead6f] text-[#111b0b] hover:bg-[#111b0b] hover:text-[#9ead6f] border border-[#111111] transition-colors flex items-center gap-2 text-left cursor-pointer"
+                  >
+                    <Smartphone size={13} /> NOKIA_3310.EXE
+                  </button>
                   <button
                     type="button"
                     role="menuitem"

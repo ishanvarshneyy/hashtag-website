@@ -95,45 +95,8 @@ export default function PageLoader({ onComplete }: PageLoaderProps): JSX.Element
         transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
       }}
       onClick={finish}
-      className="fixed inset-0 z-[100000] flex flex-col items-center justify-center p-4 bg-halftone-blue max-md:bg-[var(--nokia-lcd)] max-md:bg-none max-md:text-[var(--nokia-ink)] overflow-hidden select-none cursor-pointer"
+      className="fixed inset-0 z-[100000] flex flex-col items-center justify-center p-4 bg-halftone-blue overflow-hidden select-none cursor-pointer"
     >
-      {/* Mobile Nokia Boot Screen (< 768px) */}
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="md:hidden w-full max-w-xs border-2 border-[var(--nokia-ink)] bg-[var(--nokia-lcd-panel)] p-5 shadow-[3px_3px_0px_var(--nokia-ink)] text-[var(--nokia-ink)] cursor-default"
-      >
-        <div className="flex items-center justify-between border-b-2 border-[var(--nokia-ink)] pb-2 mb-4 font-pixel text-[11px]">
-          <span>NOKIA_OS</span>
-          <span className="tabular-nums">{String(progress).padStart(3, '0')}%</span>
-        </div>
-        <div className="text-center space-y-3 my-4">
-          <div className="inline-block px-3 py-1 bg-[var(--nokia-ink)] text-[var(--nokia-lcd)] font-pixel text-base tracking-widest">
-            #HASHTAG
-          </div>
-          <p className="font-mono text-xs font-bold uppercase tracking-wider">
-            {activeStage.label}
-          </p>
-        </div>
-        <div className="grid grid-cols-8 gap-1 border-2 border-[var(--nokia-ink)] p-1 bg-[var(--nokia-lcd)]">
-          {Array.from({ length: 8 }).map((_, idx) => (
-            <div
-              key={idx}
-              className={`h-2.5 ${
-                idx < Math.round((progress / 100) * 8)
-                  ? 'bg-[var(--nokia-ink)]'
-                  : 'bg-[var(--nokia-ink)]/15'
-              }`}
-            />
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={finish}
-          className="mt-4 w-full py-1.5 border-2 border-[var(--nokia-ink)] bg-[var(--nokia-ink)] text-[var(--nokia-lcd)] font-pixel text-xs"
-        >
-          SKIP &gt;
-        </button>
-      </div>
       {/* Quad Corner Synchronized Telemetry Counters */}
       {phase === 'loading' &&
         cornerLabels.map((c) => (
@@ -173,7 +136,7 @@ export default function PageLoader({ onComplete }: PageLoaderProps): JSX.Element
         </div>
       )}
 
-      {/* Retro Win95 Boot Window (Desktop/Tablet) */}
+      {/* Retro Win95 Boot Window */}
       <motion.div
         initial={{ scale: 0.96, opacity: 0 }}
         animate={
@@ -182,7 +145,7 @@ export default function PageLoader({ onComplete }: PageLoaderProps): JSX.Element
             : { scale: 1, opacity: 1, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }
         }
         onClick={(e) => e.stopPropagation()}
-        className="hidden md:block win95-window w-full max-w-md bg-[#D4D0C8] relative z-10 cursor-default"
+        className="win95-window w-full max-w-md bg-[#D4D0C8] relative z-10 cursor-default"
       >
         <div className="win95-titlebar bg-primary">
           <span className="flex items-center gap-2 truncate">

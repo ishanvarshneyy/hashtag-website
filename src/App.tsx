@@ -216,16 +216,14 @@ function AppInner(): JSX.Element {
   }
 
   return (
-    <div key="main-site-shell" className="nokia-shell w-full">
-      <div className="hidden md:block">
-        <AmbientRetroLayer />
-      </div>
+    <div key="main-site-shell" className="w-full">
+      <AmbientRetroLayer />
       <a href="#main-content" className="skip-link">
         SKIP TO MAIN CONTENT
       </a>
       <div id="scroll-progress" />
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="relative z-10 w-full min-h-[100dvh] flex flex-col justify-between overflow-x-clip pt-[66px] pb-[88px] md:pt-[86px] md:pb-0 outline-none">
+      <main id="main-content" tabIndex={-1} className="relative z-10 w-full min-h-[100dvh] flex flex-col justify-between overflow-x-clip pt-[56px] md:pt-[86px] outline-none">
         <div className="flex-grow">
           <AnimatedRoutes />
         </div>
